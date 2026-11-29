@@ -1,0 +1,642 @@
+SOFTWARE VERIFICATION
+    & VALIDATION
+Bài 1: Tổng quan
+Giới thiệu
+
+
+
+
+             chương trình máy <nh
+             (computer programs)
+
+
+
+
+                 dữ liệu (data)
+
+
+
+
+                 tài liệu liên quan
+                 (documenta2on)
+                                      4
+Chất lượng phần mềm
+• Quan điểm của người dùng: chất lượng là sự phù hợp với mục đích
+• Quan điểm sản xuất: chất lượng là sự phù hợp với đặc điểm kỹ thuật
+• Quan điểm sản phẩm: chất lượng gắn liền với đặc tính vốn có của sản phẩm
+• Quan điểm dựa trên giá trị (kinh tế): chất lượng phụ thuộc vào số tiền khách
+  hàng sẵn sàng chi trả
+
+Một sản phẩm phần mềm có chất lượng nghĩa là phải đáp ứng được các yêu
+cầu của nó.
+
+
+
+
+                                                                             5
+Quy trình phát triển phầm mềm
+
+
+
+
+                                6
+Quy trình phát triển phầm mềm
+
+
+
+
+                                7
+Mô hình chữ V
+
+
+
+
+                 8
+Mô hình chữ V
+• Verification (xác minh)
+    • Xác minh xem hệ thống có được xây dựng đúng hay không (verify if the
+      system is built right)
+    • Là hoạt động đánh giá phần mềm bằng cách xác định xem hệ thống có thoả
+      mãn các yêu cầu nêu ra ban đầu hay không (from perspective of
+      development team)
+• Validation (xác thực)
+    • Kiểm tra xem ta đã xây dựng đúng hệ thống hay chưa (validate if we built a
+      right system)
+    • Là hoạt động kiểm tra xem sản phẩm phần mềm có thoả mãn các yêu cầu
+      của người dùng hay không (from perspective of users)
+
+
+
+
+                                                                               9
+Software verification
+
+• Software Verification (Kiểm chứng phần mềm): là quá trình đánh
+  giá các sản phẩm trung gian và sản phẩm cuối cùng của quá
+  trình phát triển phần mềm nhằm xác định xem chúng có tuân thủ
+  các yêu cầu, đặc tả và thiết kế đã được xác định hay không.
+   • Are we building the product right?
+
+
+
+
+                                                                   10
+Software verification
+
+• Mục tiêu của Software Verification
+   • Phát hiện lỗi (Defect Detection) trong các sản phẩm phần mềm.
+   • Đảm bảo tính đúng đắn (Correctness) của chương trình.
+   • Đảm bảo sự phù hợp với đặc tả (Specification Compliance).
+   • Phát hiện sớm lỗi trong quá trình phát triển.
+   • Nâng cao độ tin cậy (Reliability), tính an toàn (Safety) và chất lượng phần
+     mềm.
+
+
+
+
+                                                                                   11
+Software verification
+
+Các đối tượng của So1ware Veriﬁca7on
+• Veriﬁca(on không chỉ thực hiện trên mã nguồn mà có thể
+  áp dụng cho nhiều sản phẩm trong vòng đời phát triển
+  phần mềm.
+   Đối tượng         Nội dung kiểm chứng
+                     Yêu cầu có đầy đủ, nhất quán và có thể kiểm tra
+   Requirements
+                     không?
+   Software Design   Thiết kế có tuân thủ yêu cầu không?
+                     Kiến trúc có đáp ứng các ràng buộc và thuộc tính chất
+   Architecture
+                     lượng không?
+   Source Code       Mã nguồn có thực hiện đúng đặc tả không?
+   Test Cases        Các ca kiểm thử có đáp ứng yêu cầu kiểm thử không?
+   Software System   Hệ thống có hoạt động đúng theo đặc tả không?
+
+
+                                                                             12
+Các kỹ thuật Software Verification
+
+Static Verification (Kiểm chứng tĩnh)
+• Là các kỹ thuật kiểm tra phần mềm mà không cần thực
+  thi chương trình.
+• Một số kỹ thuật phổ biến:
+   o Code Review: Rà soát mã nguồn.
+   o Inspection: Kiểm tra sản phẩm phần mềm theo quy trình chính
+     thức.
+   o Static Analysis: Phân tích mã nguồn để phát hiện lỗi.
+   o Formal Specification: Đặc tả hình thức các yêu cầu.
+   o Formal Verification: Chứng minh tính đúng đắn bằng phương
+     pháp toán học.
+
+
+                                                                   13
+Software Validation
+
+• Software Validation (Thẩm định phần mềm) là quá trình đánh giá
+  một sản phẩm phần mềm trong quá trình phát triển hoặc khi đã
+  hoàn thành nhằm xác định xem sản phẩm có đáp ứng nhu cầu, mục
+  đích sử dụng và kỳ vọng thực tế của người dùng hay không.
+• Câu hỏi kinh điển trong Software Engineering là:
+              Are we building the right product?
+ (Có đang xây dựng đúng sản phẩm mà người dùng thực sự cần hay
+                            không?)
+• Nói cách khác, Software Validation tập trung đánh giá liệu phần
+  mềm có giải quyết đúng bài toán thực tế và mang lại giá trị cho
+  người sử dụng hay không.
+
+
+
+                                                                    14
+Mục tiêu của Software Validation
+
+• Đảm bảo phần mềm đáp ứng nhu cầu thực tế của người dùng.
+• Đánh giá tính phù hợp của phần mềm với mục đích sử dụng
+  (Fitness for Purpose).
+• Đánh giá khả năng sử dụng (Usability).
+• Đánh giá khả năng đáp ứng các yêu cầu nghiệp vụ (Business
+  Requirements).
+• Phát hiện các thiếu sót trong yêu cầu và thiết kế thông qua phản hồi
+  thực tế.
+• Đánh giá mức độ hài lòng và chấp nhận của người dùng.
+
+
+
+
+                                                                    15
+Software Validation
+
+
+
+
+                      16
+Validation process
+
+
+
+
+                     17
+Các đối tượng của Software Validation
+
+
+  Đối tượng                     Nội dung đánh giá
+                                Phần mềm có đáp ứng nhu cầu người dùng
+  User Requirements
+                                không?
+                                Phần mềm có phù hợp quy trình nghiệp vụ
+  Business Processes
+                                không?
+  User Interface                Giao diện có dễ hiểu, dễ sử dụng không?
+                                Các chức năng có giải quyết đúng vấn đề thực tế
+  Functional Requirements
+                                không?
+                                Hiệu năng, bảo mật, độ tin cậy có phù hợp
+  Non-functional Requirements
+                                không?
+                                Sản phẩm có đáp ứng mục đích sử dụng tổng thể
+  Complete Software Product
+                                không?
+
+
+
+
+                                                                                  18
+Thảo luận
+
+
+
+
+            ...from internet
+                               19
+Thảo luận
+
+  Tiêu chí         Verification                   Validation
+                   Kiểm chứng                     Thẩm định
+                   Are we building the product    Are we building the right
+  Câu hỏi
+                   right?                         product?
+
+  Trọng tâm        Sự phù hợp với đặc tả          Sự phù hợp với nhu cầu thực tế
+
+                   Đúng theo yêu cầu đã xác
+  Đánh giá                                        Đúng với mục đích sử dụng
+                   định
+
+  Người tham gia   Developer, Tester, Verifier    Customer, End-user, Tester
+
+                   Review, Static Analysis,       UAT, Beta Testing, Usability
+  Kỹ thuật
+                   Formal Verification, Testing   Testing
+
+                                                  Xuyên suốt vòng đời, đặc biệt
+                   Xuyên suốt vòng đời phát
+  Thời điểm                                       khi đánh giá sản phẩm trong
+                   triển
+                                                  bối cảnh sử dụng
+
+
+                                                                                   20
+Software Verification and Validation with AI
+
+• Ứng dụng trí tuệ nhân tạo trong kiểm chứng và thẩm định phần
+  mềm
+• AI đang làm thay đổi đáng kể cách thực hiện Software Verification
+  and Validation (V&V). Thay vì chỉ sử dụng các kỹ thuật kiểm thử
+  truyền thống dựa trên kịch bản được viết thủ công, AI có thể hỗ trợ
+  tự động sinh test cases, phân tích yêu cầu, phát hiện lỗi, kiểm
+  chứng mã nguồn và đánh giá chất lượng phần mềm.
+
+
+
+
+                                                                    21
+Verification & Validation
+
+  Verification
+  Kiểm tra sự đúng đắn
+  Static analysis
+  Code review
+  Model checking
+  Formal verification
+
+                         Validation
+                         Kiểm tra sự phù hợp
+                         Acceptance testing
+                         User testing
+                         System testing
+                         Usability testing
+
+
+
+                                               22
+AI có thể hỗ trợ
+
+            • AI for Requirements Verification
+
+               • Phát hiện yêu cầu mơ hồ, không nhất quán.
+               • Phát hiện yêu cầu thiếu hoặc mâu thuẫn.
+               • Sinh test scenarios từ requirements.
+               • Kiểm tra traceability giữa requirements và test
+                 cases.
+
+
+            • Bài tập minh họa
+
+
+
+
+                                                                   23
+AI có thể hỗ trợ
+
+            • AI for Code Verification
+
+               • Phân tích mã nguồn.
+               • Phát hiện lỗi logic và coding bugs.
+               • Phát hiện security vulnerabilities.
+               • Hỗ trợ code review và static analysis.
+
+
+            • Bài tập minh họa
+
+
+
+
+                                                          24
+AI có thể hỗ trợ
+
+            • AI for Test Generation
+
+               • Tự động sinh test cases từ requirements.
+               • Sinh unit tests từ source code.
+               • Sinh test data.
+               • Tự động cập nhật test scripts khi phần mềm thay
+                 đổi.
+
+
+            • Bài tập minh họa
+
+
+
+
+                                                              25
+AI có thể hỗ trợ
+
+            • AI for Defect Detection
+
+               • Phân loại và dự đoán lỗi.
+               • Xác định các module có nguy cơ lỗi cao.
+               • Phân tích nguyên nhân lỗi.
+               • Hỗ trợ fault localization.
+
+
+            • Bài tập minh họa
+
+
+
+
+                                                           26
+AI có thể hỗ trợ
+
+            • AI for Formal Verification
+
+               • Hỗ trợ sinh formal specifications.
+               • Hỗ trợ tạo assertions và invariants.
+               • Hỗ trợ xây dựng mô hình kiểm chứng.
+               • Hỗ trợ tìm counterexamples và giải thích lỗi.
+
+
+            • Bài tập minh họa
+
+
+
+
+                                                                 27
+AI có thể hỗ trợ
+
+            • AI for Test Evaluation
+
+               • Ðánh giá test coverage.
+               • Phân tích chất lượng test cases.
+               • Phát hiện flaky tests.
+               • Tối ưu hóa thứ tự thực thi test.
+
+
+            • Bài tập minh họa
+
+
+
+
+                                                    28
+Các kỹ thuật AI trong Software V&V
+
+
+
+
+                                     29
+Các công cụ
+
+
+
+
+         CBMC và ESBMC là các công cụ kiểm chứng hình thức, không
+         phải công cụ AI. Tuy nhiên, có thể kết hợp chúng với LLM để xây
+         dựng quy trình AI-assisted Formal Verification.
+
+
+                                                                           30
+Quy trình Software V&V tích hợp AI
+
+
+
+
+                          Kết quả do AI sinh ra vẫn cần được kiểm
+                          tra độc lập; đặc biệt, không thể coi việc
+                          LLM trả lời rằng chương trình đúng là
+                          bằng chứng về <nh đúng đắn của
+                          chương trình.
+
+
+                                                                      31
+Các hướng nghiên cứu
+
+
+
+
+                       32
+Ví dụ đề tài
+
+• AI for Software V&V: Ứng dụng LLM, Machine
+  Learning và AI Agents trong tự động hóa và hỗ trợ kiểm
+  chứng, thẩm định phần mềm.
+• Xây dựng một hệ thống AI-assisted Software Testing,
+  trong đó:
+   • học viên sử dụng LLM để phân tích requirements, sinh test
+     cases, thực thi kiểm thử, phân tích kết quả và đánh giá test
+     coverage.
+
+
+
+
+                                                                    33
+Ví dụ đề tài
+
+• AI-assisted Model Checking có thể kết hợp LLM với
+  CBMC/ESBMC, chẳng hạn:
+
+   1.   Ðọc và phân tích mã nguồn C.
+   2.   LLM đề xuất assertions và properties.
+   3.   Chuyển properties thành đầu vào cho CBMC/ESBMC.
+   4.   Công cụ model checking thực hiện kiểm chứng.
+   5.   LLM phân tích counterexample và đề xuất sửa lỗi.
+   6.   Chạy lại kiểm chứng để xác nhận kết quả.
+
+
+
+
+                                                           34
+Thảo luận
+
+• Software Validation trong bối cảnh AI
+• Khi ứng dụng AI vào phát triển phần mềm, Validation có thêm những vấn đề
+  đáng chú ý:
+    •   AI-generated software có thực sự giải quyết đúng nhu cầu người dùng không?
+    •   Giao diện do AI sinh ra có phù hợp với trải nghiệm người dùng không?
+    •   Hệ thống AI có đưa ra kết quả hữu ích trong các tình huống thực tế không?
+    •   AI Agent có hoàn thành đúng quy trình nghiệp vụ không?
+    •   Các chức năng AI có đáp ứng yêu cầu về độ tin cậy, tính công bằng và an toàn không?
+
+• Có thể sử dụng Human-in-the-loop, User Acceptance Testing và đánh giá theo
+  kịch bản thực tế.
+
+
+
+
+                                                                                              35
+Thảo luận
+
+• Software Verification trong bối cảnh AI
+   • AI đang làm thay đổi Software Verification như thế nào?
+   • Những thách thức mới của Software Verification khi sử dụng
+     AI
+
+
+
+
+                                                                  36
+Verification of AI-generated Code
+
+
+
+
+                                    37
+Verification of AI-generated Test Cases
+
+
+
+
+                                          38
+Verification of AI-generated Specifications
+
+• AI có thể chuyển yêu cầu ngôn ngữ tự nhiên thành:
+   • Functional Requirements.
+   • Formal Specifications.
+   • Preconditions và Postconditions.
+   • LTL/CTL Properties.
+   • Hoare Triples.
+• Tuy nhiên, đặc tả được AI sinh ra cần được đánh giá về tính chính
+  xác, đầy đủ và phù hợp với ngữ nghĩa hệ thống. Chẳng hạn, điều
+  kiện trên cần giả định rằng hệ thống có tiến triển và Task không bị
+  hủy trước khi thực thi.
+
+
+
+
+                                                                        39
+Verification of AI Agents
+
+• AI Agent không chỉ sinh mã nguồn mà còn có thể:
+   • Lập kế hoạch.
+   • Gọi công cụ.
+   • Thực hiện nhiều bước.
+   • Tương tác với hệ thống bên ngoài.
+   • Tự điều chỉnh hành vi.
+
+
+
+
+                                                    40
+Verification of AI Agents
+
+• Những vấn đề cần kiểm chứng:
+
+  Thuộc <nh      Câu hỏi kiểm chứng
+  Safety         Agent có thực hiện hành động nguy hiểm không?
+  Liveness       Agent có thể hoàn thành nhiệm vụ không?
+  Correctness    Agent có thực hiện đúng yêu cầu không?
+  Security       Agent có truy cập dữ liệu trái phép không?
+                 Agent có hoạt động ổn định trong các tình huống khác
+  Reliability
+                 nhau không?
+
+
+
+
+                                                                        41
+Verification of AI-based Software Systems
+
+• Một hệ thống phần mềm hiện đại có thể tích hợp các
+  thành phần AI như:
+   • Recommendation Systems.
+   • Chatbots.
+   • Computer Vision.
+   • Machine Learning Models.
+   • LLM-based Services.
+• Khác với phần mềm truyền thống, các hệ thống này có
+  thể tạo ra kết quả không hoàn toàn xác định (non-
+  deterministic), phụ thuộc dữ liệu và mô hình học máy.
+
+
+
+                                                          42
+Verification of AI-based Software Systems
+
+• Do đó, Verification cần xem xét:
+   • Tính đúng đắn của phần mềm bao quanh mô hình AI.
+   • Tính nhất quán của đầu vào và đầu ra.
+   • Robustness.
+   • Fairness.
+   • Safety.
+   • Privacy.
+   • Reliability.
+• Không nên đồng nhất kiểm chứng chương trình truyền
+  thống với đánh giá chất lượng mô hình học máy.
+
+
+
+                                                        43
+Verification trong phát triển PM bằng AI
+• Khi AI tham gia toàn bộ quy trình Software Development Life Cycle (SDLC),
+  một vấn đề mới xuất hiện: AI có thể vừa tạo ra phần mềm, vừa tự kiểm thử và tự
+  đánh giá sản phẩm của chính nó.
+• Điều này dẫn đến nguy cơ tự xác nhận sai (Self-validation bias).
+• Ví dụ:
+    • AI nhận yêu cầu và sinh mã nguồn.
+    • AI tự sinh Test Cases.
+    • AI tự thực thi kiểm thử.
+    • AI tự phân tích kết quả.
+    • AI kết luận chương trình đúng.
+
+
+
+
+                                                                               44
+Verification trong phát triển PM bằng AI
+
+• Nhưng nếu yêu cầu ban đầu bị hiểu sai hoặc Test Oracle sai, toàn
+  bộ quy trình có thể đưa đến kết luận sai.
+• Giải pháp cần thiết:
+   • Independent Verification: Kiểm chứng độc lập.
+   • Diverse Testing: Sử dụng nhiều phương pháp kiểm thử khác nhau.
+   • Formal Verification: Chứng minh các thuộc tính quan trọng.
+   • Human Review: Con người đánh giá các kết quả quan trọng.
+   • Traceability: Truy vết từ yêu cầu đến mã nguồn và kết quả kiểm chứng.
+
+
+
+
+                                                                             45
+Verification of AI-assisted SW Development Process
+• Không chỉ kiểm chứng sản phẩm phần mềm, chúng ta còn cần đánh giá tính tin
+  cậy của chính quy trình phát triển có AI tham gia.
+• Một số câu hỏi nghiên cứu:
+    • AI có sinh ra mã nguồn tuân thủ coding standards không?
+    • AI có làm tăng số lượng lỗi phần mềm không?
+    • AI có làm giảm khả năng hiểu mã nguồn của lập trình viên không?
+    • AI-generated code có khó kiểm chứng hơn code do con người viết không?
+    • Có thể sử dụng Formal Methods để kiểm chứng mã nguồn do AI sinh ra không?
+    • Đây là một hướng kết hợp giữa Software Engineering, AI và Formal Methods.
+
+
+
+
+                                                                                  46
+Thảo luận
+
+• Nếu AI có thể sinh mã nguồn và tự kiểm thử mã nguồn, liệu có còn
+  cần Software Verification Engineer?
+• Có thể tin tưởng kết quả kiểm chứng nếu cả mô hình, đặc tả và test
+  cases đều được sinh bởi cùng một LLM không?
+• AI có thể thay thế Formal Verification trong tương lai không?
+• Làm thế nào để chứng minh mã nguồn do AI sinh ra thỏa mãn đặc
+  tả hình thức?
+• Liệu AI có thể giúp giải quyết State Space Explosion trong Model
+  Checking không?
+• Có thể sử dụng LLM để tối ưu thuật toán Directed Model Checking
+  không?
+
+
+
+                                                                     47
+Câu hỏi
+
+1. Tại sao một chương trình vượt qua toàn bộ test cases vẫn
+có thể chứa lỗi?
+2. Có thể chứng minh một phần mềm hoàn toàn không có
+lỗi hay không?
+3. Trong các hệ thống quan trọng về an toàn, nên ưu tiên
+Testing hay Formal Verification?
+
+
+
+
+                                                           48
+Tài liệu
+
+• https://greg4cr.github.io/courses/spring26dit636/index.html
+• https://testingvn.gitbook.io/genai-for-tester
+
+
+
+
+                                                                49
+

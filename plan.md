@@ -276,7 +276,7 @@ Mỗi thành viên phụ trách **1 paper khoa học** + **triển khai module t
 - **Ngôn ngữ chính:** Python 3.11+ (hệ sinh thái mạnh cho AI/LLM, `httpx`, `networkx`, `jsonschema`).
 - **LLM Integration:** `litellm` hoặc SDK chuẩn (hỗ trợ linh hoạt OpenAI GPT-4o-mini / Gemini Flash / hoặc Ollama local để tối ưu chi phí và chống phụ thuộc một nhà cung cấp).
 - **Quản lý dữ liệu & Schema:** `pydantic` v2 (định nghĩa contract chuẩn giữa các module), `prance` / `pyyaml` (đọc OpenAPI 3.0), `jsonschema` (validate response).
-- **Môi trường hệ thống mục tiêu (QAirline):** Docker Compose chạy `mongo:7` + `QAirline/backend` (port `5000`), kèm script `reset_db.py` (dùng `pymongo`).
+- **Môi trường hệ thống mục tiêu (QAirline):** Docker Compose chạy `mongo:7` + `QAirline/backend` (host port `5001`, đổi qua `BACKEND_PORT`), kèm script `reset_db.py` (dùng `pymongo`).
 
 ### 5.2. Cấu trúc thư mục Project đề xuất
 ```text
