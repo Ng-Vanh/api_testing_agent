@@ -7,7 +7,7 @@ Không bao giờ chạy test/fuzzing vào MongoDB Atlas. Mọi thứ chạy trê
 docker compose up -d --build
 pip install -r requirements.txt
 python scripts/reset_db.py
-curl localhost:5000/api/airports
+curl localhost:5001/api/airports
 ```
 
 ## Cách 2 – Mongo trong Docker, backend chạy bằng Node trên máy
