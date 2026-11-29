@@ -1,0 +1,412 @@
+                               BÀI TẬP LỚN – HƯỚNG ĐỀ TÀI 2
+                              AI-ASSISTED MODEL CHECKING
+                        Ứng dụng trí tuệ nhân tạo hỗ trợ kiểm chứng mô hình
+
+
+1. Giới thiệu và phát biểu bài toán
+Model Checking là kỹ thuật kiểm chứng hình thức, sử dụng mô hình trạng thái hữu hạn hoặc có thể
+trừu tượng hóa thành hữu hạn để kiểm tra xem hệ thống có thỏa mãn các thuộc tính được đặc tả hay
+không.
+
+1.   Xây dựng mô hình hệ thống.
+2.   Đặc tả các thuộc tính cần kiểm chứng.
+3.   Chạy thuật toán Model Checking.
+4.   Phân tích kết quả: hệ thống thỏa mãn thuộc tính hoặc tìm thấy phản ví dụ (counterexample).
+5.   Sửa mô hình/chương trình và thực hiện kiểm chứng lại.
+
+Bài toán nghiên cứu: Làm thế nào tích hợp AI/LLM vào quy trình Model Checking để hỗ trợ tự
+động hóa một hoặc nhiều công đoạn, đồng thời vẫn bảo đảm tính đúng đắn của kết quả kiểm chứng?
+
+Nguyên tắc: AI có thể hỗ trợ tạo mô hình, đặc tả thuộc tính, phân tích phản ví dụ hoặc đề xuất sửa
+lỗi; kết luận kiểm chứng cuối cùng phải được xác nhận bởi công cụ Model Checking.
+
+
+2. Mục tiêu nghiên cứu
+• Hiểu quy trình Model Checking và các thành phần: state space, transition system, temporal
+    logic, property, counterexample.
+• Tìm hiểu khả năng ứng dụng LLM trong các công đoạn của Model Checking.
+• Xây dựng quy trình hoặc công cụ thử nghiệm tích hợp AI với một Model Checker.
+• Thực nghiệm trên các chương trình hoặc mô hình cụ thể.
+• Đánh giá định lượng hiệu quả và độ tin cậy so với quy trình truyền thống.
+• Phân tích rủi ro: hallucination, đặc tả sai, mô hình không tương đương hệ thống thực và kết luận
+    kiểm chứng không được xác nhận.
+
+
+3. Các hướng nghiên cứu và nhiệm vụ cụ thể
+
+Hướng 1. AI-assisted Model Generation – Tự động sinh mô hình từ mô tả hệ thống
+Câu hỏi nghiên cứu: LLM có thể chuyển đổi mô tả hệ thống bằng ngôn ngữ tự nhiên hoặc mã nguồn
+thành mô hình hình thức phục vụ Model Checking với độ chính xác như thế nào?
+
+Nhiệm vụ (ví dụ):
+
+1. Chọn hệ thống: đèn giao thông, Producer–Consumer, mutual exclusion, thang máy hoặc quản lý
+   task trong hệ điều hành thời gian thực.
+2. Xây dựng mô hình tham chiếu thủ công bằng Promela/SPIN, NuSMV hoặc ngôn ngữ phù hợp.
+3. Sử dụng LLM sinh mô hình từ cùng mô tả đầu vào.
+4. Kiểm tra cú pháp, chạy Model Checker và so sánh với mô hình tham chiếu.
+
+Kết quả cần đạt:
+
+•    Ít nhất 3 hệ thống đầu vào với độ phức tạp khác nhau.
+•    Có mô hình tham chiếu và mô hình do AI sinh.
+•    Đo tỷ lệ mô hình biên dịch thành công và tỷ lệ thỏa mãn các thuộc tính tham chiếu.
+•    Phân tích lỗi: thiếu trạng thái/chuyển trạng thái, sai điều kiện hoặc sai đồng bộ hóa.
+
+Hướng 2. AI-assisted Property Specification – Tự động sinh thuộc tính kiểm chứng
+Câu hỏi nghiên cứu: LLM có thể chuyển đổi yêu cầu hệ thống thành các thuộc tính hình thức
+LTL/CTL chính xác hay không?
+
+Nhiệm vụ:
+
+1.   Chọn hệ thống có yêu cầu chức năng và phi chức năng.
+2.   Xây dựng tập yêu cầu bằng ngôn ngữ tự nhiên.
+3.   Xây dựng thuộc tính tham chiếu bằng LTL hoặc CTL.
+4.   Dùng LLM sinh thuộc tính tương ứng.
+5.   Kiểm tra cú pháp, chạy Model Checker và đánh giá tính tương đương ngữ nghĩa.
+
+Ví dụ yêu cầu: Nếu một tiến trình yêu cầu tài nguyên thì cuối cùng tiến trình đó phải được cấp tài
+nguyên.
+
+Biểu diễn LTL minh họa: G(request → F(grant)). G là Globally; F là Eventually. Công thức chỉ phù
+hợp khi mô hình và giả thiết lập lịch bảo đảm điều kiện fairness cần thiết.
+
+Kết quả cần đạt:
+
+•    Ít nhất 20 yêu cầu ngôn ngữ tự nhiên và các thuộc tính tham chiếu.
+•    Tập thuộc tính do LLM sinh.
+•    Đo tỷ lệ đúng cú pháp và đúng ngữ nghĩa.
+•    Phân loại lỗi: sai toán tử thời gian, lượng hóa, điều kiện hoặc giả thiết môi trường.
+
+Hướng 3. AI-assisted Counterexample Analysis – Phân tích phản ví dụ bằng AI
+Câu hỏi nghiên cứu: LLM có thể phân tích counterexample do Model Checker tạo ra để xác định
+nguyên nhân vi phạm thuộc tính và đề xuất hướng sửa lỗi hay không?
+
+Nhiệm vụ:
+
+1.   Xây dựng các mô hình có lỗi chủ động được cài đặt.
+2.   Đặc tả thuộc tính cần kiểm chứng và chạy SPIN/NuSMV.
+3.   Trích xuất counterexample (execution trace).
+4.   Chuyển trace sang định dạng dễ đọc và cung cấp cho LLM.
+5. Yêu cầu LLM giải thích diễn tiến trạng thái, xác định bước vi phạm, phân tích nguyên nhân và
+   đề xuất sửa mô hình.
+6. Kiểm chứng lại mô hình sau khi sửa.
+
+Kết quả cần đạt:
+
+•    Ít nhất 10 counterexample thuộc nhiều loại lỗi.
+•    Báo cáo phân tích do AI sinh.
+•    Đánh giá tỷ lệ xác định đúng nguyên nhân và tỷ lệ đề xuất sửa lỗi hợp lệ.
+•    Kiểm chứng lại mọi bản sửa bằng Model Checker.
+•    Phân tích trường hợp AI giải thích sai hoặc làm thay đổi hành vi mong muốn.
+
+Hướng 4. AI-assisted Model Refinement – Tinh chỉnh mô hình và giảm không gian trạng thái
+Câu hỏi nghiên cứu: AI có thể hỗ trợ phát hiện trạng thái dư thừa, đề xuất abstraction hoặc tối ưu
+hóa mô hình để giảm chi phí kiểm chứng hay không?
+
+1. Xây dựng mô hình có không gian trạng thái tương đối lớn.
+2. Đo số trạng thái, số chuyển trạng thái và thời gian kiểm chứng.
+3. Dùng LLM phân tích cấu trúc mô hình.
+4. Yêu cầu AI đề xuất loại bỏ biến không cần thiết, rút gọn trạng thái, phân hoạch trạng thái hoặc
+   abstraction.
+5. Kiểm chứng mô hình sau tinh chỉnh và so sánh.
+
+Kết quả cần đạt:
+
+•    Có mô hình ban đầu và mô hình tinh chỉnh.
+•    Có số liệu state space, thời gian và bộ nhớ nếu công cụ hỗ trợ.
+•    Đánh giá tính bảo toàn thuộc tính.
+•    Phân tích abstraction làm mất lỗi hoặc tạo phản ví dụ giả (spurious counterexample).
+
+Phải phân biệt phép biến đổi có cơ sở hình thức với việc đơn giản hóa mô hình tùy tiện theo đề xuất
+của LLM.
+
+Hướng 5. AI-assisted Model Checking Workflow – Tích hợp AI vào toàn bộ quy trình
+Câu hỏi nghiên cứu: Có thể xây dựng quy trình bán tự động trong đó AI hỗ trợ từ mô tả hệ thống
+đến kiểm chứng và phân tích kết quả hay không?
+
+1.   Natural Language Requirements
+2.   LLM phân tích yêu cầu
+3.   Sinh mô hình hình thức
+4.   Kiểm tra cú pháp và tính nhất quán
+5.   Sinh thuộc tính LTL/CTL
+6.   Model Checker: SPIN/NuSMV
+7.   Nếu thỏa mãn: sinh báo cáo; nếu vi phạm: trích counterexample
+8.   LLM phân tích phản ví dụ và đề xuất hiệu chỉnh
+9. Kiểm chứng lại
+
+Kết quả cần đạt: prototype chạy được; ít nhất 3 hệ thống thử nghiệm; log đầy đủ; kết quả được
+Model Checker xác nhận; đánh giá độ chính xác, mức tự động hóa và thời gian.
+
+
+4. Câu hỏi nghiên cứu (Research Questions)
+ Mã        Câu hỏi nghiên cứu                                      Chỉ số đánh giá gợi ý
+           LLM sinh mô hình hình thức từ mô tả tự nhiên chính
+ RQ1                                                               Model generation success rate
+           xác đến mức nào?
+           LLM sinh thuộc tính LTL/CTL đúng cú pháp và ngữ         Syntax validity, semantic
+ RQ2
+           nghĩa không?                                            accuracy
+                                                                   Root-cause identification
+ RQ3       LLM phân tích chính xác counterexample không?
+                                                                   accuracy
+           LLM đề xuất bản sửa mô hình khắc phục vi phạm
+ RQ4                                                               Repair success rate
+           không?
+           AI-assisted Model Checking giảm thời gian và công
+ RQ5                                                               Execution time, human effort
+           sức không?
+           AI hỗ trợ giảm state space mà vẫn bảo toàn tính đúng    State-space reduction, property
+ RQ6
+           đắn không?                                              preservation
+
+
+Lựa chọn ít nhất 3 RQ phù hợp. Không chỉ đánh giá mô hình chạy được: mô hình hợp lệ cú pháp
+vẫn có thể mô tả sai hệ thống; thuộc tính đúng cú pháp vẫn có thể sai ngữ nghĩa.
+
+
+5. Công cụ và môi trường thực nghiệm
+Công cụ     Vai trò                                    Tài liệu
+            Model Checking hệ thống đồng thời,
+SPIN                                                   https://spinroot.com/
+            giao thức
+NuSMV       Symbolic Model Checking, CTL/LTL           https://nusmv.fbk.eu/
+nuXmv       Symbolic và bounded model checking         https://nuxmv.fbk.eu/
+TLA+        Đặc tả và kiểm chứng hệ thống phân tán     https://lamport.azurewebsites.net/tla/tla.html
+TLC         Model Checker cho TLA+                     https://github.com/tlaplus/tlaplus
+Z3          SMT solver, hỗ trợ phân tích ràng buộc     https://github.com/Z3Prover/z3
+
+
+Công cụ AI/LLM: ChatGPT hoặc API mô hình ngôn ngữ; Claude; Gemini. Công cụ hỗ trợ: Python,
+Git/GitHub.
+
+Khuyến nghị: SPIN/Promela làm nền tảng thực nghiệm chính vì hỗ trợ mô hình hóa tiến trình, đặc tả
+LTL và phân tích counterexample. Có thể chọn TLA+/TLC cho bài toán đặc tả hệ thống phân tán.
+6. Thiết kế thực nghiệm
+
+6.1. Các phương pháp cần so sánh
+ Phương pháp         Mô tả
+ Baseline – Manual   Chuyên gia xây dựng mô hình và thuộc tính thủ công.
+ AI – Direct         LLM sinh mô hình/thuộc tính trực tiếp từ đầu vào.
+ AI – Iterative      LLM sinh, nhận phản hồi từ Model Checker rồi cải tiến.
+ AI + Human          LLM đề xuất, con người kiểm tra và hiệu chỉnh.
+
+
+Tối thiểu phải có một phương pháp AI và một baseline để so sánh.
+
+6.2. Bộ dữ liệu thực nghiệm
+• Ít nhất 3 hệ thống hoặc bài toán khác nhau.
+• Mỗi hệ thống có mô hình tham chiếu.
+• Ít nhất 10 thuộc tính kiểm chứng nếu chọn hướng sinh thuộc tính.
+• Ít nhất 10 tình huống vi phạm/counterexample nếu chọn hướng phân tích phản ví dụ.
+• Các trường hợp có độ phức tạp khác nhau.
+
+Một số bài toán: Producer–Consumer (buffer overflow/underflow, đồng bộ, deadlock); Mutual
+Exclusion (safety, liveness); Traffic Light Controller (trạng thái đèn và chuyển trạng thái); Dining
+Philosophers (deadlock, starvation); Real-time Task Scheduling (trạng thái task, lập lịch, đồng bộ và
+thời gian).
+
+6.3. Các chỉ số đánh giá
+ Chỉ số                        Ý nghĩa
+ Model validity rate           Tỷ lệ mô hình hợp lệ cú pháp và cấu trúc.
+ Model correctness             Mức tương đương với mô hình tham chiếu theo tiêu chí xác định.
+ Property accuracy             Tỷ lệ thuộc tính AI sinh đúng ngữ nghĩa.
+ Counterexample accuracy       Tỷ lệ phân tích đúng phản ví dụ.
+ Repair success rate           Tỷ lệ bản sửa được Model Checker xác nhận.
+ Verification time             Thời gian hoàn thành quy trình kiểm chứng.
+ State-space size              Số trạng thái được duyệt hoặc đạt tới.
+ Human intervention            Số lần hoặc thời gian con người phải can thiệp.
+
+
+Không dùng số token, độ dài câu trả lời hoặc đánh giá chủ quan làm thước đo chính cho độ chính
+xác kiểm chứng.
+
+
+7. Sản phẩm phải nộp
+ STT     Sản phẩm                       Yêu cầu
+ 1       Báo cáo nghiên cứu             Vấn đề, phương pháp, thực nghiệm và kết luận.
+ 2       Mã nguồn                       Có thể chạy lại thực nghiệm.
+ 3       Mô hình tham chiếu             Mô hình xây dựng và kiểm tra thủ công.
+ 4       Mô hình AI sinh                Lưu đầu ra của LLM.
+ 5        Bộ thuộc tính kiểm chứng     Có mô tả ngữ nghĩa và biểu thức hình thức.
+ 6        Kết quả Model Checking       Log, trạng thái, counterexample.
+ 7        Dữ liệu thực nghiệm          Bảng số liệu, cấu hình, prompt.
+ 8        Video/demo                   Minh họa hệ thống hoặc quy trình.
+
+
+Cần lưu tên và phiên bản LLM; prompt; tham số sinh (temperature, seed nếu có); phiên bản Model
+Checker; cấu hình chạy; đầu ra nguyên bản và đầu ra sau hiệu chỉnh.
+
+
+8. Cấu trúc báo cáo khoa học
+
+Chapter 1. Introduction
+• Bối cảnh và động lực nghiên cứu.
+• Vấn đề, mục tiêu, câu hỏi và phạm vi nghiên cứu.
+
+Chapter 2. Background and Related Work
+• Model Checking, Transition Systems, LTL/CTL.
+• Model Checker được chọn, LLM và nghiên cứu liên quan.
+
+Chapter 3. Proposed Approach
+• Kiến trúc giải pháp, vai trò LLM.
+• Quy trình tích hợp, prompt engineering và cơ chế xác nhận.
+
+Chapter 4. Experimental Design
+• Đối tượng, baseline, phương pháp so sánh.
+• Bộ dữ liệu và chỉ số đánh giá.
+
+Chapter 5. Results and Discussion
+• Kết quả, so sánh và phân tích lỗi.
+• Trường hợp AI thất bại và Threats to Validity.
+
+Chapter 6. Conclusion and Future Work
+• Kết luận, đóng góp, hạn chế và hướng tiếp theo.
+
+
+9. Thang điểm đánh giá
+ Tiêu chí                                          Điểm
+ Tổng quan nghiên cứu và cơ sở lý thuyết           1,5
+ Phát biểu bài toán và thiết kế phương pháp        1,5
+ Xây dựng mô hình và tích hợp AI                   2,0
+ Thiết kế và thực hiện thực nghiệm                 2,0
+ Phân tích kết quả và thảo luận khoa học           2,0
+ Báo cáo, mã nguồn và trình bày demo               1,0
+ Tổng                                              10,0
+Nhóm không được nhận điểm cao chỉ vì sử dụng được LLM. Phần đánh giá khoa học phải chỉ ra AI
+làm tốt ở đâu, thất bại ở đâu, nguyên nhân và cách Model Checker xác nhận kết quả.
+
+
+10. Các hướng mở rộng nghiên cứu
+1. LLM-based Model Checking Assistant: trợ lý AI tương tác với SPIN/NuSMV.
+2. Multi-agent Model Checking: các agent đảm nhiệm sinh mô hình, sinh thuộc tính, phân tích
+    counterexample và đánh giá.
+3. Retrieval-Augmented Generation for Formal Verification: dùng tài liệu, ví dụ Promela/LTL và
+    mô hình tham chiếu để giảm hallucination.
+4. LLM-guided Directed Model Checking: AI đề xuất thứ tự khám phá trạng thái hoặc hướng tìm
+    counterexample.
+5. AI-assisted Verification of Real-time Systems: ứng dụng cho hệ thống thời gian thực và cơ chế
+    lập lịch.
+6. LLM-based Counterexample-Guided Abstraction Refinement: hỗ trợ phân tích phản ví dụ giả và
+    tinh chỉnh abstraction theo CEGAR.
+
+Hướng LLM-guided Directed Model Checking và AI-assisted Verification of Real-time Systems có
+tiềm năng nghiên cứu thuật toán và thực nghiệm sâu, không chỉ dừng ở ứng dụng LLM.
+
+
+11. Tài liệu tham khảo gợi ý
+• Clarke, E. M., Grumberg, O., & Peled, D. (1999). Model Checking. MIT Press.
+• Baier, C., & Katoen, J.-P. (2008). Principles of Model Checking. MIT Press.
+• Holzmann, G. J. (2004). The SPIN Model Checker: Primer and Reference Manual. Addison-
+    Wesley.
+• Lamport, L. (2002). Specifying Systems: The TLA+ Language and Tools for Hardware and
+    Software Engineers.
+• SPIN Manual: https://spinroot.com/spin/Man/Manual.html
+• TLA+ Resources: https://lamport.azurewebsites.net/tla/tla.html
+
+Học viên cần tìm thêm công trình mới về LLM for formal methods, LLM for program verification,
+LLM-based specification generation và AI-assisted model checking; cần kiểm tra nội dung và kết
+quả trong bản gốc.
+
+
+12. Yêu cầu nghiệm thu và demo
+1. Xây dựng được một bài toán Model Checking cụ thể.
+2. Có phương pháp AI hỗ trợ rõ ràng và có thể tái lập.
+3. Có kết quả chạy thực tế từ Model Checker.
+4. Có baseline để so sánh.
+5. Có đánh giá định lượng và phân tích định tính.
+6. Có ít nhất một trường hợp AI thất bại được phân tích.
+7. Không dùng kết quả do LLM tự khẳng định thay cho kết quả kiểm chứng hình thức.
+13. Ví dụ minh họa: AI-assisted Counterexample Analysis với SPIN
+Bài toán: Kiểm tra lỗi Mutual Exclusion trong hệ thống gồm hai tiến trình.
+
+bool in_cs = false;
+
+active [2] proctype Process() {
+  /* Enter critical section */
+  if
+  :: in_cs = true;
+  fi;
+
+    /* Critical section */
+    in_cs = false;
+}
+
+Thuộc tính cần kiểm chứng: Không bao giờ có hai tiến trình cùng ở trong vùng găng. Có thể đặc tả
+G(counter ≤ 1), với counter được cập nhật đúng khi tiến trình vào/ra vùng găng. Đoạn mã trên chỉ là
+phác thảo lỗi, chưa phải mô hình thực nghiệm hoàn chỉnh; cần bổ sung biến đếm và cập nhật chính
+xác.
+
+Quy trình: xây dựng mô hình Promela lỗi → chạy SPIN → tạo counterexample → trích execution
+trace → gửi trace cho LLM → giải thích vi phạm → đề xuất sửa mô hình → chạy SPIN lại → ghi
+nhận kết quả.
+
+Prompt mẫu dành cho LLM
+Bạn là chuyên gia về Formal Methods và Model Checking.
+
+Tôi cung cấp:
+1. Mô hình Promela.
+2. Thuộc tính LTL cần kiểm chứng.
+3. Counterexample được sinh bởi SPIN.
+
+Hãy:
+1. Giải thích ý nghĩa thuộc tính LTL.
+2. Phân tích counterexample theo thứ tự các bước thực thi.
+3. Xác định trạng thái đầu tiên vi phạm thuộc tính.
+4. Giải thích nguyên nhân gây vi phạm.
+5. Đề xuất cách sửa mô hình Promela.
+6. Giải thích vì sao bản sửa có thể khắc phục lỗi.
+7. Đưa ra trường hợp kiểm tra bổ sung.
+
+Yêu cầu:
+- Không khẳng định mô hình đã đúng nếu chưa chạy Model Checker.
+- Phân biệt lỗi mô hình và lỗi đặc tả thuộc tính.
+- Không loại bỏ hành vi hợp lệ chỉ để thuộc tính được thỏa mãn.
+- Mọi đề xuất sửa phải được kiểm tra lại bằng SPIN.
+
+Trình bày:
+A. Ý nghĩa thuộc tính.
+B. Phân tích execution trace.
+C. Nguyên nhân lỗi.
+D. Đề xuất sửa mô hình.
+E. Kết quả cần kiểm chứng lại.
+
+Bảng kết quả thực nghiệm minh họa
+ Chỉ số                       Phân tích thủ công                    AI hỗ trợ
+ Số counterexample            10                                    10
+ Phân tích đúng nguyên nhân   8                                     7
+ Đề xuất sửa lỗi hợp lệ       7                                     6
+ Thời gian phân tích          120 phút                              35 phút
+
+
+Các số liệu trên chỉ là giả định để minh họa cách trình bày, không phải kết quả thực nghiệm thực tế.
+Học viên cần kiểm tra giả thuyết AI giúp giảm thời gian nhưng có thể không đạt độ chính xác bằng
+chuyên gia.
+
+
+14. Định hướng lựa chọn đề tài cho học viên
+ Hướng                      Độ khó              Giá trị nghiên cứu Sản phẩm chính
+ AI-assisted Model
+                            Trung bình          Cao                  Mô hình hình thức do AI sinh
+ Generation
+ AI-assisted Property
+                            Trung bình          Cao                  Bộ thuộc tính LTL/CTL
+ Specification
+ AI-assisted
+ Counterexample             Trung bình–cao Cao                       Công cụ phân tích phản ví dụ
+ Analysis
+ AI-assisted Model
+                            Cao                 Rất cao              Phương pháp giảm state space
+ Refinement
+ AI-assisted Model                                                   Prototype tích hợp AI + Model
+                            Cao                 Rất cao
+ Checking Workflow                                                   Checker
+Khuyến nghị: Ưu tiên hướng AI-assisted Counterexample Analysis cho bài tập lớn cao học vì phạm
+vi rõ, dễ xây dựng bộ dữ liệu lỗi, có baseline và đánh giá định lượng. Có thể kết hợp hướng sinh
+thuộc tính LTL và phân tích counterexample.
+
+Hướng nâng cao: LLM-guided Directed Model Checking for Scheduled Systems – dùng LLM phân
+tích mô hình, đề xuất heuristic khám phá trạng thái và đánh giá so với DFS/BFS hoặc heuristic
+truyền thống. Cần bảo đảm thuật toán vẫn giữ tính đầy đủ (completeness) theo phạm vi và giả thiết
+đã công bố.
+

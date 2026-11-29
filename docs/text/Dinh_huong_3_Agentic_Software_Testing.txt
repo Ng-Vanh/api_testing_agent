@@ -1,0 +1,539 @@
+BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+
+
+
+         HƯỚNG NGHIÊN CỨU
+  VÀ YÊU CẦU THỰC HIỆN BÀI TẬP LỚN
+
+       AGENTIC SOFTWARE TESTING
+  Xây dựng AI Agent tự động kiểm thử phần mềm
+
+
+
+
+  Môn học: Kiểm chứng và Thẩm định phần mềm
+              Hệ đào tạo: Cao học
+
+
+
+
+              Đề tài: Agentic Software Testing
+                         BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+MỤC LỤC NỘI DUNG
+• I. Tổng quan đề tài và các hướng nghiên cứu
+• II. Yêu cầu và kết quả cụ thể của từng hướng nghiên cứu
+• III. Bảng tổng hợp 8 hướng nghiên cứu
+• IV. Yêu cầu chung đối với bài tập lớn hệ cao học
+• V. Ba đề tài được khuyến nghị
+• VI. Phạm vi triển khai thực nghiệm đề xuất
+• VII. Khung tiêu chí đánh giá và chấm điểm
+• VIII. Kết luận và định hướng lựa chọn
+
+
+I. TỔNG QUAN ĐỀ TÀI VÀ CÁC HƯỚNG NGHIÊN CỨU
+Agentic Software Testing – Xây dựng AI Agent tự động kiểm thử phần mềm là hướng nghiên cứu kết
+hợp ba lĩnh vực: kiểm thử phần mềm (Software Testing), trí tuệ nhân tạo (Artificial Intelligence) và
+kiểm chứng – thẩm định phần mềm (Software Verification & Validation).
+Ở trình độ cao học, bài tập lớn không nên chỉ dừng ở chatbot sinh test case hoặc sinh mã kiểm thử. Cần
+hướng tới một quy trình có tính tự động và có thể kiểm chứng:
+    Phân tích yêu cầu → Lập kế hoạch → Sinh test case → Sinh mã kiểm thử → Thực thi → Phân
+                tích kết quả → Phát hiện lỗi → Báo cáo và đề xuất kiểm thử bổ sung
+
+
+Có thể chia đề tài lớn thành 8 hướng nghiên cứu độc lập hoặc các nhánh đề tài cho từng nhóm học
+viên:
+•    Hướng 1: AI Agent tự động sinh test case từ yêu cầu phần mềm (Requirements-based Testing).
+•    Hướng 2: AI Agent tự động sinh mã kiểm thử và thực thi (Automated Test Generation &
+     Execution).
+•    Hướng 3: AI Agent kiểm thử giao diện người dùng (AI-driven GUI Testing).
+•    Hướng 4: AI Agent kiểm thử API (Intelligent API Testing).
+•    Hướng 5: AI Agent tự động phát hiện và phân tích lỗi (Automated Bug Detection & Diagnosis).
+•    Hướng 6: Multi-Agent Software Testing – nhiều Agent phối hợp kiểm thử.
+•    Hướng 7: AI Agent kiểm thử hồi quy thông minh (Intelligent Regression Testing).
+•    Hướng 8: Đánh giá hiệu quả và độ tin cậy của AI Agent Testing (Evaluation of Agentic Software
+     Testing).
+
+
+II. YÊU CẦU VÀ KẾT QUẢ CỤ THỂ CỦA TỪNG HƯỚNG NGHIÊN CỨU
+
+Hướng 1. AI Agent tự động sinh test case từ yêu cầu phần mềm
+Mục tiêu nghiên cứu: Xây dựng AI Agent đọc tài liệu đặc tả yêu cầu phần mềm (SRS), phân tích yêu
+cầu chức năng và phi chức năng, sau đó tự động sinh test case.
+Yêu cầu cần thực hiện:
+•    Nhập tài liệu yêu cầu dạng PDF, DOCX hoặc văn bản.
+
+                                       Đề tài: Agentic Software Testing
+                           BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+•    Phân tích và trích xuất yêu cầu chức năng; xác định đầu vào, đầu ra và điều kiện ràng buộc.
+•    Sinh test case cho từng yêu cầu, bao gồm trường hợp đúng, sai và giá trị biên.
+•    Kiểm tra sự trùng lặp, tính đầy đủ và liên kết test case với yêu cầu (Traceability Matrix).
+•    Xuất kết quả ra Excel hoặc JSON.
+
+
+Ví dụ: chức năng đăng nhập gồm username và password. Nếu thông tin chính xác thì đăng nhập thành
+công; nếu sai mật khẩu thì báo lỗi; nếu bỏ trống thì yêu cầu nhập đầy đủ.
+    ID      Dữ liệu đầu vào                        Kết quả mong đợi                 Loại kiểm thử
+    TC01    Username và password đúng              Đăng nhập thành công             Positive
+    TC02    Sai password                           Hiển thị thông báo lỗi           Negative
+    TC03    Username rỗng                          Yêu cầu nhập username            Negative
+    TC04    Password rỗng                          Yêu cầu nhập password            Negative
+    TC05    Cả hai trường rỗng                     Báo thiếu thông tin              Negative
+    TC06    Username không tồn tại                 Báo lỗi phù hợp                  Negative
+    TC07    Password ở độ dài tối thiểu            Xử lý theo đặc tả                Boundary
+                                                   Từ chối hoặc xử lý theo đặc
+    TC08    Password vượt độ dài tối đa                                             Boundary
+                                                   tả
+
+
+Kết quả cần đạt:
+•    Xây dựng Agent đọc và phân tích được yêu cầu.
+•    Sinh tối thiểu 30–50 test case cho một hệ thống thử nghiệm (mục tiêu gợi ý).
+•    Phân loại test case và tạo ma trận liên kết yêu cầu – test case.
+•    Đánh giá tỷ lệ yêu cầu được bao phủ; so sánh với bộ test do người kiểm thử xây dựng.
+Chỉ số đánh giá: Requirement Coverage, Test Case Coverage, Test Case Validity, Test Case
+Redundancy và thời gian sinh test case.
+
+Hướng 2. AI Agent tự động sinh mã kiểm thử và thực thi
+Mục tiêu nghiên cứu: Xây dựng Agent chuyển test case hoặc yêu cầu kiểm thử thành mã nguồn kiểm
+thử, tự động thực thi trên phần mềm thực tế và phân tích kết quả.
+Yêu cầu cần thực hiện:
+•    Tiếp nhận test case hoặc yêu cầu kiểm thử; phân tích cấu trúc phần mềm.
+•    Lựa chọn framework phù hợp: Selenium, Playwright, Pytest hoặc JUnit.
+•    Tự động sinh mã kiểm thử; kiểm tra cú pháp và tính hợp lệ.
+•    Thực thi trong môi trường được kiểm soát; thu thập Pass/Fail.
+•    Phân tích lỗi cú pháp, locator, assertion và phân biệt lỗi mã test với lỗi phần mềm.
+•    Có thể tự sửa mã kiểm thử khi lỗi phát sinh từ mã test, không phải từ phần mềm.
+Ví dụ: kiểm thử chức năng đăng nhập website bán hàng bằng Playwright. Agent sinh mã thực hiện truy
+cập trang login, nhập tài khoản hợp lệ, nhấn nút đăng nhập và xác nhận dashboard hiển thị.
+from playwright.sync_api import sync_playwright
+
+
+                                          Đề tài: Agentic Software Testing
+                          BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+def test_login():
+  with sync_playwright() as p:
+     browser = p.chromium.launch(headless=True)
+     page = browser.new_page()
+     page.goto("http://localhost:3000/login")
+     page.fill("#username", "admin")
+     page.fill("#password", "123456")
+     page.click("#login-button")
+     assert page.locator("#dashboard").is_visible()
+     browser.close()
+Kết quả cần đạt: Agent sinh được mã test, thực thi trên ứng dụng, lưu kết quả, phát hiện lỗi trong mã
+test và tạo báo cáo.
+Chỉ số đánh giá: Code Generation Success Rate, Test Execution Success Rate, Test Pass/Fail
+Accuracy, Execution Time và Human Intervention Rate.
+
+Hướng 3. AI Agent tự động kiểm thử giao diện người dùng (GUI Testing)
+Mục tiêu nghiên cứu: Xây dựng Agent quan sát giao diện, nhận diện thành phần UI, tự động thao tác
+và đánh giá kết quả. Agent có thể kết hợp ảnh chụp màn hình, DOM và ngữ cảnh để quyết định hành
+động.
+Yêu cầu cần thực hiện:
+•   Nhận diện button, textbox, dropdown, checkbox và các thành phần giao diện.
+•   Phân tích bố cục, lập kế hoạch thao tác; tự động click, nhập dữ liệu và cuộn trang.
+•   Kiểm tra trạng thái sau thao tác; phát hiện lỗi giao diện và lỗi chức năng.
+•   Chụp ảnh màn hình làm bằng chứng; xử lý khi vị trí hoặc cấu trúc giao diện thay đổi.
+Ví dụ: kiểm thử quy trình đặt hàng trên website thương mại điện tử: mở website, tìm Laptop, chọn sản
+phẩm, thêm vào giỏ, đổi số lượng thành 2, kiểm tra tổng tiền, thanh toán và xác nhận đặt hàng thành
+công.
+Các lỗi cần phát hiện: nút thêm giỏ hàng không hoạt động; tổng tiền không cập nhật; sản phẩm bị thêm
+trùng; nút thanh toán không phản hồi; thông tin đơn hàng hiển thị sai.
+Kết quả cần đạt: Agent tự động thao tác được ít nhất 3–5 kịch bản nghiệp vụ; phát hiện một số lỗi
+GUI/chức năng; lưu ảnh chụp và log; đánh giá khả năng thích ứng khi giao diện thay đổi.
+Chỉ số đánh giá: tỷ lệ hoàn thành kịch bản, tỷ lệ thao tác thành công, lỗi phát hiện, thời gian thực thi và
+khả năng phục hồi khi UI thay đổi.
+
+Hướng 4. AI Agent tự động kiểm thử API
+Mục tiêu nghiên cứu: Xây dựng Agent phân tích tài liệu API, tự động sinh request, kiểm tra response
+và phát hiện lỗi.
+Yêu cầu cần thực hiện:
+•   Đọc Swagger/OpenAPI; phân tích endpoint, method và parameters.
+•   Sinh dữ liệu đầu vào hợp lệ, không hợp lệ và dữ liệu biên.
+
+                                         Đề tài: Agentic Software Testing
+                           BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+•     Tự động gửi HTTP request; kiểm tra status code và cấu trúc JSON.
+•     Kiểm tra dữ liệu phản hồi, các trường hợp biên và dữ liệu bất thường.
+•     Phát hiện lỗi, lưu request/response và xuất báo cáo.
+Ví dụ: API tạo người dùng POST /api/users với username, email, age.
+    Trường hợp                       Dữ liệu kiểm thử                       Kết quả mong đợi
+    Hợp lệ                           Username, email, age hợp lệ            HTTP 201
+    Thiếu email                      Không truyền email                     HTTP 400
+    Email sai định dạng              abc123                                 HTTP 400
+    Age âm                           -5                                     HTTP 400
+    Age quá lớn                      1000                                   Từ chối theo quy tắc nghiệp vụ
+    Username trùng                   Username đã tồn tại                    HTTP 409 hoặc theo đặc tả
+    SQL injection                    ' OR '1'='1                            Không gây truy cập trái phép
+
+
+Kết quả cần đạt: đọc được tài liệu API; sinh tối thiểu 30–50 trường hợp kiểm thử (mục tiêu gợi ý); tự
+động thực thi; đánh giá status code/response body; phát hiện sai lệch so với đặc tả.
+Chỉ số đánh giá: API Endpoint Coverage, Test Case Validity, Response Validation Accuracy, Defect
+Detection Rate và thời gian kiểm thử.
+
+Hướng 5. AI Agent tự động phát hiện và phân tích lỗi phần mềm
+Mục tiêu nghiên cứu: Phân tích kết quả kiểm thử, log, stack trace và exception để xác định nguyên
+nhân lỗi. Cần phân biệt lỗi phần mềm, lỗi test case, lỗi môi trường và lỗi dữ liệu đầu vào.
+Yêu cầu cần thực hiện:
+•     Thu thập log và kết quả kiểm thử.
+•     Phân tích thông báo lỗi; nhóm các lỗi có cùng nguyên nhân.
+•     Xác định vị trí có khả năng gây lỗi và đưa ra giả thuyết nguyên nhân.
+•     Đề xuất phương án khắc phục; có thể chạy lại test để xác minh giả thuyết.
+•     Tạo báo cáo lỗi (Bug Report) có bằng chứng và mức độ nghiêm trọng.
+Ví dụ: hệ thống quản lý sinh viên chấp nhận điểm thi bằng 12 dù thang điểm là 0–10. Test case
+TC_SCORE_05 có input score=12; expected là validation error; actual là HTTP 200 – Update
+successful.
+Phân tích mong đợi của Agent: loại lỗi Boundary Validation Defect; vị trí nghi vấn là hàm cập nhật
+điểm; nguyên nhân có thể là thiếu điều kiện score <= 10; mức độ nghiêm trọng tùy ảnh hưởng; đề xuất
+kiểm tra miền giá trị trước khi cập nhật cơ sở dữ liệu.
+Kết quả cần đạt: phân tích log tự động, phân loại lỗi, đưa ra chẩn đoán có căn cứ, tạo báo cáo chuẩn và
+đánh giá độ chính xác.
+Chỉ số đánh giá: Bug Classification Accuracy, Root Cause Localization Accuracy, Precision, Recall,
+F1-score và thời gian chẩn đoán.
+
+
+
+
+                                         Đề tài: Agentic Software Testing
+                          BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+Hướng 6. Multi-Agent Software Testing – Nhiều AI Agent phối hợp kiểm thử
+Mục tiêu nghiên cứu: Xây dựng hệ thống nhiều Agent chuyên biệt, phối hợp để hoàn thành quy trình
+kiểm thử. Đây là hướng thể hiện rõ tính Agentic AI thông qua phân công nhiệm vụ, trao đổi kết quả và
+điều chỉnh chiến lược.
+Các Agent tối thiểu đề xuất:
+    Agent                                                Nhiệm vụ
+    Requirement Analysis Agent                           Phân tích yêu cầu phần mềm
+    Test Planning Agent                                  Lập kế hoạch và sinh test case
+    Test Execution Agent                                 Sinh mã và thực thi kiểm thử
+    Test Analysis Agent                                  Phân tích Pass/Fail, phát hiện lỗi
+
+
+Có thể bổ sung Test Reviewer Agent để đánh giá chất lượng test case; Bug Diagnosis Agent để chẩn
+đoán nguyên nhân; Report Agent để tổng hợp báo cáo.
+Ví dụ: kiểm thử chức năng thêm sinh viên. Agent 1 trích xuất trường mã sinh viên, họ tên, ngày sinh,
+email; Agent 2 sinh test case hợp lệ, thiếu dữ liệu, email sai và mã trùng; Agent 3 sinh mã và chạy test;
+Agent 4 phân tích kết quả, xác định lỗi và độ bao phủ; hệ thống tổng hợp báo cáo.
+Kết quả cần đạt: kiến trúc Multi-Agent; nhiệm vụ và đầu vào/đầu ra rõ ràng; cơ chế trao đổi; quy trình
+từ yêu cầu đến báo cáo; xử lý kết quả Agent không hợp lệ; so sánh Multi-Agent với Single-Agent.
+Chỉ số đánh giá: Task Completion Rate, Agent Collaboration Success Rate, Test Case Coverage,
+Defect Detection Rate, Execution Time và Token/API Cost.
+
+Hướng 7. AI Agent kiểm thử hồi quy thông minh (Intelligent Regression Testing)
+Mục tiêu nghiên cứu: Phân tích thay đổi mã nguồn, xác định chức năng có khả năng bị ảnh hưởng và
+tự động lựa chọn test case cần thực thi. Mục tiêu là giảm số test phải chạy nhưng vẫn duy trì khả năng
+phát hiện lỗi.
+Yêu cầu cần thực hiện:
+•     Thu thập mã nguồn phiên bản cũ và mới; phân tích Code Diff.
+•     Xác định module, hàm và chức năng bị ảnh hưởng.
+•     Phân tích quan hệ giữa chức năng và test case.
+•     Xếp hạng ưu tiên, lựa chọn và thực thi test case.
+•     Đánh giá khả năng phát hiện lỗi và mức tiết kiệm thời gian.
+Ví dụ: thay đổi hàm calculate_total(price, quantity, discount) trong website thương mại điện tử. Agent
+xác định các chức năng có nguy cơ ảnh hưởng gồm tổng tiền giỏ hàng, mã giảm giá, thanh toán và lưu
+đơn hàng; ưu tiên chạy các test liên quan.
+    Test case                       Mức ưu tiên                            Lý do
+    TC01 – Tính tổng tiền           Cao                                    Kiểm tra trực tiếp hàm thay đổi
+    TC02 – Áp dụng giảm giá         Cao                                    Liên quan đến discount
+    TC03 – Thanh toán               Cao                                    Sử dụng tổng tiền
+    TC04 – Lưu đơn hàng             Cao                                    Phụ thuộc kết quả tính tiền
+    TC05 – Đăng nhập                Thấp                                   Không có quan hệ phụ thuộc
+
+                                        Đề tài: Agentic Software Testing
+                            BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+                                                                             trực tiếp
+    TC06 – Tìm kiếm                   Thấp                                   Không bị ảnh hưởng trực tiếp
+
+
+Kết quả cần đạt: Agent phân tích thay đổi mã, liên kết thay đổi với test case, tự lựa chọn bộ test, giảm
+thời gian so với chạy toàn bộ test suite và đánh giá lỗi bị bỏ sót.
+Chỉ số đánh giá: Test Selection Ratio, Regression Test Coverage, Fault Detection Rate, Test Execution
+Time Reduction và Missed Defect Rate.
+
+Hướng 8. Đánh giá hiệu quả và độ tin cậy của AI Agent Testing
+Mục tiêu nghiên cứu: Đánh giá toàn diện chất lượng và độ tin cậy của AI Agent trong kiểm thử phần
+mềm. Hướng này tập trung vào Verification & Validation thay vì chỉ phát triển một Agent mới.
+Yêu cầu cần thực hiện:
+•     Lựa chọn AI Agent và xây dựng bộ dữ liệu kiểm thử chuẩn.
+•     Xây dựng ứng dụng có lỗi cài đặt có chủ đích (seeded defects).
+•     Thiết kế tiêu chí đánh giá; so sánh Agent với kiểm thử thủ công hoặc công cụ tự động.
+•     Đánh giá độ ổn định qua nhiều lần chạy và rủi ro kết luận sai.
+•     Đề xuất quy trình thẩm định kết quả do AI tạo ra.
+Ví dụ: ứng dụng đăng nhập có 10 lỗi cài đặt chủ đích: không kiểm tra username rỗng; không kiểm tra
+password rỗng; chấp nhận mật khẩu sai; không giới hạn số lần đăng nhập; không kiểm tra định dạng
+email; không xử lý tài khoản khóa; có nguy cơ SQL injection; lỗi session; đăng xuất không đúng;
+không xử lý lỗi máy chủ.
+So sánh ba phương pháp: kiểm thử thủ công, automation bằng bộ test viết sẵn và AI Agent.
+    Tiêu chí                 Thủ công                      Automation                AI Agent
+    Số lỗi phát hiện         7/10                          8/10                      9/10
+    Thời gian (phút)         60                            15                        20
+    Số test case             20                            25                        35
+    Khả năng tự thích ứng    Trung bình                    Thấp                      Cao
+    Can thiệp của con
+                             Cao                           Thấp                      Trung bình
+    người
+
+Lưu ý: các số liệu trong bảng chỉ là số liệu giả định minh họa cách trình bày thực nghiệm, không phải
+kết quả nghiên cứu đã đo lường.
+Kết quả cần đạt: bộ tiêu chí và dữ liệu thực nghiệm; kết quả so sánh định lượng; phân tích ưu/nhược
+điểm và giới hạn; đề xuất phương pháp nâng cao độ tin cậy.
+Chỉ số đánh giá: Precision = TP/(TP+FP); Recall = TP/(TP+FN); F1 =
+2×Precision×Recall/(Precision+Recall); Defect Detection Rate; Test Coverage; False Positive Rate =
+FP/(FP+TN); chi phí/thời gian trên mỗi lỗi phát hiện.
+
+
+III. BẢNG TỔNG HỢP 8 HƯỚNG NGHIÊN CỨU
+ Hướng nghiên cứu        Sản phẩm phần mềm bắt                               Kết quả thực nghiệm
+                                          Đề tài: Agentic Software Testing
+                          BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+                                    buộc
+                                                                           Độ bao phủ yêu cầu, chất lượng
+ 1. Sinh test case                  Agent đọc SRS và sinh test case
+                                                                           test case
+ 2. Sinh mã và thực thi             Agent sinh và chạy mã test             Tỷ lệ mã chạy được, Pass/Fail
+ 3. GUI Testing                     Agent thao tác giao diện               Số kịch bản, lỗi GUI phát hiện
+                                                                           Số API được kiểm thử, lỗi phát
+ 4. API Testing                     Agent kiểm thử REST API
+                                                                           hiện
+                                                                           Độ chính xác chẩn đoán, phân
+ 5. Bug Diagnosis                   Agent phân tích log và lỗi
+                                                                           loại lỗi
+                                                                           Hiệu quả phối hợp, chất lượng
+ 6. Multi-Agent                     Hệ thống nhiều Agent phối hợp
+                                                                           kiểm thử
+                                                                           Tỷ lệ giảm test, thời gian tiết
+ 7. Regression Testing              Agent lựa chọn test hồi quy
+                                                                           kiệm
+                                                                           Precision, Recall, F1, chi phí,
+ 8. Agent Evaluation                Bộ công cụ đánh giá Agent
+                                                                           độ tin cậy
+
+
+
+IV. YÊU CẦU CHUNG ĐỐI VỚI BÀI TẬP LỚN HỆ CAO HỌC
+
+1. Yêu cầu về nghiên cứu khoa học
+• Trình bày tổng quan Agentic AI và Software Testing.
+• Phân tích phương pháp kiểm thử hiện có và hạn chế của phương pháp truyền thống.
+• Đề xuất giải pháp sử dụng AI Agent; xác định câu hỏi nghiên cứu (Research Questions).
+• Có giả thuyết hoặc mục tiêu nghiên cứu có thể kiểm chứng.
+Ví dụ câu hỏi nghiên cứu: RQ1 – AI Agent sinh test case đạt độ bao phủ yêu cầu đến mức nào? RQ2 –
+Agent thực thi test mà không cần can thiệp của con người đến mức nào? RQ3 – Multi-Agent có cải
+thiện hiệu quả so với Single-Agent không? RQ4 – Agent phát hiện lỗi chính xác đến đâu?
+
+2. Yêu cầu về kiến trúc hệ thống
+ Thành phần                                              Công nghệ tham khảo
+                                                         GPT, Claude, Gemini hoặc mô hình mã nguồn
+ LLM
+                                                         mở
+ Agent Framework                                         LangGraph, CrewAI
+ Test Generation                                         LLM Prompting, RAG
+ Test Execution                                          Pytest, JUnit
+ GUI Testing                                             Playwright, Selenium
+ API Testing                                             Postman, REST Assured, Requests
+ Code Analysis                                           Tree-sitter, AST, Git Diff
+ Database                                                PostgreSQL, SQLite
+ Reporting                                               HTML Report, Allure
+ Frontend                                                Streamlit, React
+
+Không cần sử dụng tất cả công nghệ; nhóm lựa chọn theo phạm vi đề tài và năng lực triển khai.
+
+
+                                        Đề tài: Agentic Software Testing
+                        BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+3. Yêu cầu về sản phẩm thực nghiệm
+• Một ứng dụng phần mềm cụ thể làm đối tượng kiểm thử.
+• Một AI Agent hoặc hệ thống Multi-Agent chạy được.
+• Bộ test case và dữ liệu thực nghiệm.
+• Cơ chế thực thi kiểm thử thực tế.
+• Dữ liệu, log và báo cáo tổng hợp kết quả.
+Không nên chỉ trình diễn chatbot hoặc đưa ra test case do LLM sinh mà không thực thi.
+
+4. Yêu cầu về kiểm chứng và thẩm định
+• Agent có thực hiện đúng chức năng được thiết kế không?
+• Test case sinh ra có hợp lệ và bao phủ yêu cầu không?
+• Mã kiểm thử có thực thi đúng không?
+• Kết quả Pass/Fail có chính xác không; Agent có bỏ sót lỗi không?
+• Kết quả có ổn định qua nhiều lần chạy không?
+• Agent có hallucination hoặc kết luận sai không?
+Cần có kết quả chuẩn (ground truth) được xác định độc lập để đối chiếu.
+
+5. Yêu cầu về thực nghiệm so sánh
+Nên thiết kế các phương pháp đối chứng phù hợp: (1) kiểm thử thủ công hoặc test case do chuyên gia
+xây dựng; (2) công cụ tự động truyền thống; (3) AI Agent đề xuất. Tối thiểu cần có một phương pháp
+đối chứng phù hợp với câu hỏi nghiên cứu.
+
+6. Sản phẩm bàn giao
+ STT Sản phẩm                                  Yêu cầu
+ 1       Báo cáo khoa học                      Cơ sở lý thuyết, phương pháp, thực nghiệm
+ 2       Tài liệu thiết kế                     Kiến trúc, sơ đồ hoạt động, thiết kế Agent
+ 3       Mã nguồn                              Có thể chạy và tái lập thực nghiệm
+ 4       Bộ dữ liệu kiểm thử                   Test case, input, expected output
+ 5       Báo cáo thực nghiệm                   Số liệu, biểu đồ, so sánh
+ 6       Video demo                            Minh họa hoạt động thực tế
+ 7       Hướng dẫn sử dụng                     Cài đặt và vận hành hệ thống
+
+
+7. Cấu trúc báo cáo (tham khảo)
+PHẦN MỞ ĐẦU
+   •   Tóm tắt
+   •   Danh mục từ viết tắt
+   •   Danh mục hình và bảng
+CHƯƠNG 1. GIỚI THIỆU ĐỀ TÀI
+       1.1. Bối cảnh và đặt vấn đề
+       1.2. Mục tiêu nghiên cứu
+
+                                       Đề tài: Agentic Software Testing
+                       BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+     1.3. Câu hỏi nghiên cứu
+     1.4. Đối tượng và phạm vi
+     1.5. Phương pháp nghiên cứu
+     1.6. Đóng góp
+CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ TỔNG QUAN NGHIÊN CỨU
+     2.1. Tổng quan kiểm thử phần mềm
+     2.2. Verification và Validation
+     2.3. LLM và Agentic AI
+     2.4. Kiến trúc AI Agent
+     2.5. Các nghiên cứu liên quan
+     2.6. Khoảng trống nghiên cứu
+CHƯƠNG 3. PHÂN TÍCH BÀI TOÁN VÀ PHƯƠNG PHÁP ĐỀ XUẤT
+     3.1. Mô tả bài toán
+     3.2. Phân tích yêu cầu
+     3.3. Mô hình và phương pháp đề xuất
+     3.4. Thuật toán xử lý
+     3.5. Thiết kế thực nghiệm
+CHƯƠNG 4. THIẾT KẾ VÀ XÂY DỰNG HỆ THỐNG
+     4.1. Kiến trúc tổng thể
+     4.2. Thiết kế các Agent
+     4.3. Thiết kế luồng xử lý
+     4.4. Thiết kế Prompt và Tool Calling
+     4.5. Thiết kế cơ chế phản hồi
+     4.6. Công nghệ triển khai
+     4.7. Kết quả xây dựng hệ thống
+CHƯƠNG 5. KIỂM CHỨNG VÀ THẨM ĐỊNH
+     5.1. Chiến lược kiểm thử
+     5.2. Kiểm thử đơn vị
+     5.3. Kiểm thử tích hợp
+     5.4. Kiểm thử hệ thống
+     5.5. Kiểm thử độ tin cậy
+     5.6. Đánh giá Verification & Validation
+CHƯƠNG 6. THỰC NGHIỆM VÀ ĐÁNH GIÁ
+
+                                       Đề tài: Agentic Software Testing
+                         BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+       6.1. Môi trường thực nghiệm
+       6.2. Bộ dữ liệu và kịch bản
+       6.3. Tiêu chí đánh giá
+       6.4. Kết quả thực nghiệm
+       6.5. So sánh với phương pháp đối chứng
+       6.6. Phân tích và thảo luận
+CHƯƠNG 7. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+       7.1. Kết quả đạt được
+       7.2. Đóng góp nghiên cứu
+       7.3. Hạn chế
+       7.4. Hướng phát triển
+TÀI LIỆU THAM KHẢO
+PHỤ LỤC
+   •   Mã nguồn chính
+   •   Bộ test case
+   •   Kết quả thực nghiệm chi tiết
+   •   Hướng dẫn cài đặt và sử dụng
+
+
+
+
+V. MỘT SỐ ĐỀ TÀI ĐƯỢC KHUYẾN NGHỊ
+
+Ưu tiên 1. Hệ thống Multi-Agent tự động kiểm thử phần mềm dựa trên yêu cầu
+Tên tiếng Anh: Multi-Agent-Based Autonomous Software Testing System.
+Tính nghiên cứu: cao; độ khó: cao. Sản phẩm: hệ thống 4–5 Agent phối hợp. Giá trị: nghiên cứu hiệu
+quả phối hợp, chất lượng test case và khả năng tự động hóa toàn quy trình.
+
+Ưu tiên 2. AI Agent tự động sinh và thực thi kiểm thử API dựa trên đặc tả OpenAPI
+Tên tiếng Anh: LLM-based Autonomous API Testing Agent.
+Tính nghiên cứu: khá cao; độ khó: trung bình – cao. Sản phẩm: Agent phân tích Swagger, sinh test,
+chạy API và báo cáo. Giá trị: dễ tổ chức thực nghiệm, tạo dữ liệu đối chứng và đánh giá định lượng.
+
+Ưu tiên 3. Cơ chế tự đánh giá và cải tiến chất lượng kiểm thử của AI Agent thông qua vòng lặp
+phản hồi
+Tên tiếng Anh: Self-Reflective and Self-Improving AI Testing Agent.
+Tính nghiên cứu: cao; độ khó: cao. Sản phẩm: Agent tự đánh giá test case, phát hiện test chưa hiệu quả
+và sinh test bổ sung. Giá trị: nghiên cứu Self-Reflection, tự cải tiến và kiểm soát độ tin cậy.
+
+
+                                       Đề tài: Agentic Software Testing
+                         BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+VI. PHẠM VI TRIỂN KHAI THỰC NGHIỆM ĐỀ XUẤT
+Khuyến nghị chọn một hệ thống nhỏ nhưng có đủ nghiệp vụ, chẳng hạn Hệ thống quản lý sinh viên
+(Student Management System).
+ STT       Chức năng                         Loại kiểm thử
+ 1         Đăng nhập                         Positive, Negative, Boundary
+ 2         Thêm sinh viên                    Functional, Validation
+ 3         Sửa thông tin                     Functional, Boundary
+ 4         Xóa sinh viên                     Functional, Security
+ 5         Tìm kiếm                          Functional, Input Validation
+ 6         Quản lý điểm                      Boundary, Equivalence Partitioning
+ 7         Thống kê                          Functional, Data Validation
+
+
+Quy mô thực nghiệm đề xuất (mục tiêu thiết kế, không phải kết quả bắt buộc): 7 chức năng nghiệp vụ;
+40–60 test case; 10–15 lỗi cài đặt có chủ đích; tối thiểu 3 lần chạy cho mỗi cấu hình để đánh giá độ ổn
+định.
+
+
+VII. KHUNG TIÊU CHÍ ĐÁNH GIÁ VÀ CHẤM ĐIỂM
+ Tiêu chí đánh giá                                Điểm
+ Tổng quan nghiên cứu, phân tích bài toán         15
+ Đề xuất phương pháp và kiến trúc AI Agent        15
+ Thiết kế và triển khai hệ thống                  25
+ Thiết kế thực nghiệm và đối chứng                15
+ Phân tích kết quả định lượng                     15
+ Đánh giá độ tin cậy, hạn chế và hướng phát triển 10
+ Báo cáo và trình bày demo                        5
+ TỔNG CỘNG                                        100
+
+Lưu ý: cần tránh tình trạng chỉ gọi API của LLM mà không có phương pháp kiểm chứng. Giá trị
+nghiên cứu phải thể hiện ở giải pháp, cơ chế Agent, quy trình kiểm thử và kết quả thực nghiệm.
+
+
+VIII. KẾT LUẬN VÀ ĐỊNH HƯỚNG LỰA CHỌN
+ Mức độ        Nội dung                                                    Phù hợp
+ Cơ bản        Một Agent sinh test case và thực thi                        Nhóm mới tiếp cận Agentic AI
+               Agent lập kế hoạch, thực thi, phản hồi và tự sửa
+ Nâng cao                                                                  Bài tập lớn cao học
+               lỗi
+               Multi-Agent phối hợp, tự đánh giá, tự cải tiến              Nhóm có năng lực nghiên cứu
+ Chuyên sâu
+               và kiểm chứng                                               tốt
+
+
+Khuyến nghị: “Nghiên cứu và xây dựng hệ thống Multi-Agent tự động kiểm thử phần mềm có khả
+năng lập kế hoạch, sinh test case, thực thi và tự đánh giá kết quả kiểm thử”.
+Ba đóng góp nghiên cứu có thể hướng tới:
+
+                                        Đề tài: Agentic Software Testing
+                        BÀI TẬP LỚN CAO HỌC | KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+1. Đề xuất kiến trúc Multi-Agent chuyên biệt cho kiểm thử phần mềm.
+2. Xây dựng cơ chế phản hồi và tự cải tiến test case dựa trên kết quả thực thi.
+3. Đề xuất phương pháp đánh giá độ chính xác, độ bao phủ và độ tin cậy của hệ thống.
+Hướng này có sản phẩm phần mềm cụ thể, thực nghiệm định lượng và nội dung kiểm chứng – thẩm
+định phù hợp trọng tâm môn học.
+
+
+
+
+                                      Đề tài: Agentic Software Testing
+
