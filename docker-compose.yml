@@ -1,0 +1,31 @@
+# Môi trường thực nghiệm local: MongoDB + QAirline backend (không dùng Atlas).
+#   docker compose up -d --build
+#   python scripts/reset_db.py      # xóa sạch + seed dữ liệu nền
+services:
+  mongo:
+    image: mongo:7
+    container_name: qairline-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./QAirline/backend
+    container_name: qairline-backend
+    environment:
+      MONGO_URI: mongodb://mongo:27017/qairline
+      PORT: "5000"
+    ports:
+      - "5000:5000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo_data:
