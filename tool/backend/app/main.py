@@ -1,6 +1,8 @@
 import os
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api import router_for
@@ -10,7 +12,7 @@ from app.runs.manager import Manager
 
 def create_app(manager=None):
     manager = manager or Manager()
-    application = FastAPI(title="API Testing Tool", version="0.4.0")
+    application = FastAPI(title="API Testing Tool", version="0.5.0")
     application.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     application.add_middleware(
         LocalBoundary,
@@ -28,11 +30,14 @@ def create_app(manager=None):
     def health():
         return {
             "status": "ok",
-            "milestone": "M3",
+            "milestone": "M4",
             "contract_version": "1",
             "worker": manager.worker_status(),
         }
 
+    frontend = Path(__file__).resolve().parents[2] / "frontend/dist"
+    if os.getenv("APITEST_SERVE_UI") == "true" and frontend.is_dir():
+        application.mount("/", StaticFiles(directory=frontend, html=True), name="web-ui")
     return application
 
 

@@ -7,7 +7,8 @@ import RunDetail, { Badge } from './components/RunDetail';
 export default function App() {
   const [catalog, setCatalog] = useState({ profiles: [], specs: [], scenarios: [], runs: [] });
   const [health, setHealth] = useState(null);
-  const [specId, setSpecId] = useState('qairline');
+  const [specId, setSpecId] = useState('');
+  const [capabilities, setCapabilities] = useState(null);
   const [operations, setOperations] = useState([]);
   const [runId, setRunId] = useState(() => new URLSearchParams(window.location.search).get('run'));
   const [error, setError] = useState('');
@@ -18,9 +19,10 @@ export default function App() {
     let timer;
     async function refresh() {
       try {
-        const [profiles, specs, scenarios, runs, current] = await Promise.all([
-          api('/profiles'), api('/specs'), api('/scenarios'), api('/runs'), api('/health')]);
-        if (!disposed) { setCatalog({ profiles, specs, scenarios, runs }); setHealth(current); setError(''); }
+        const [profiles, specs, runs, current, caps] = await Promise.all([
+          api('/profiles'), api('/specs'), api('/runs'), api('/health'), api('/capabilities')]);
+        if (!disposed) { setCatalog(value => ({ ...value, profiles, specs, runs })); setCapabilities(caps); setHealth(current); setError('');
+          setSpecId(value => specs.some(s => s.id === value) ? value : specs[0]?.id || ''); }
       } catch (e) { if (!disposed) { setError(e.message); setHealth(null); } }
       if (!disposed) timer = setTimeout(refresh, 2000);
     }
@@ -30,7 +32,8 @@ export default function App() {
   useEffect(() => {
     let disposed = false;
     setOperations([]);
-    api(`/specs/${specId}`).then(data => { if (!disposed) setOperations(data.operations); })
+    if (!specId) return;
+    Promise.all([api(`/specs/${specId}`), api(`/scenarios?spec_id=${encodeURIComponent(specId)}`)]).then(([data, scenarios]) => { if (!disposed) { setOperations(data.operations); setCatalog(value => ({ ...value, scenarios })); } })
       .catch(e => { if (!disposed) setError(e.message); });
     return () => { disposed = true; };
   }, [specId]);
@@ -55,7 +58,7 @@ export default function App() {
         <span>{health?.worker.active ? 'Worker đang hoạt động' : 'Worker chưa hoạt động'}</span></div></header>
     {error && <p className="error" role="alert">Không tải được dữ liệu: {error}</p>}
     {health && !health.worker.active && <p className="notice" role="status">Chưa có worker hoạt động. Lượt kiểm thử mới sẽ chờ trong hàng đợi.</p>}
-    <div className="workspace"><aside><RunForm {...catalog} operations={operations} specId={specId} setSpecId={setSpecId} onRun={start} onUpload={upload} busy={busy} />
+    <div className="workspace"><aside><RunForm {...catalog} capabilities={capabilities} operations={operations} specId={specId} setSpecId={setSpecId} onRun={start} onUpload={upload} busy={busy} />
       <section className="panel history"><h2>Lượt chạy gần đây</h2>{catalog.runs.length === 0 ? <p className="muted">Chưa có lịch sử kiểm thử.</p> :
         <ul>{catalog.runs.map(run => <li key={run.run_id}><button className={run.run_id === runId ? 'selected' : ''} onClick={() => selectRun(run.run_id)}>
           <code>{run.run_id.slice(0, 12)}</code><Badge value={run.status} /><small>{new Date(run.created_at).toLocaleString('vi-VN')}</small></button></li>)}</ul>}</section>

@@ -1,0 +1,1112 @@
+{
+  "version": "1",
+  "recorded_at": "2026-11-30",
+  "author": "Codex",
+  "review": "draft",
+  "approved": 0,
+  "endpoint_observations": {
+    "PASS": 73,
+    "FAIL": 3
+  },
+  "records": [
+    {
+      "id": "createAircraft.valid",
+      "sample_sha256": "1b08cd6650493711974c4f7beb1cbe8f1816e53a4a211e7b70f7de8d2fd152ab",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createAircraft.valid.json",
+        "sha256": "624d3265c872162488294039926bca6e814226cdd12fa9f550dd63342cc274a3"
+      }
+    },
+    {
+      "id": "createAircraft.missing_code",
+      "sample_sha256": "3ac3013914baa1644d5fa5579729c72d3569812ceead09e9c4d5ef6669f51efc",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createAircraft.missing_code.json",
+        "sha256": "2da84b4329237a4ac72182dd328df4aea8de336537884f2fa0ab49e96c74aece"
+      }
+    },
+    {
+      "id": "deleteAircraft.valid",
+      "sample_sha256": "8d50a5d295ff638d3d68745cd3b8c6a184977536736365c808ecaaa598916e88",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/deleteAircraft.valid.json",
+        "sha256": "9a66adfd1bf528d741d9a40618fb971129a8dd5cd9ec3a62e4c5a077bc975448"
+      }
+    },
+    {
+      "id": "deleteAircraft.unknown_id",
+      "sample_sha256": "76bb310b4453a86429e97b6f131599a25aad11b388cbce185dee6ed074397724",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/deleteAircraft.unknown_id.json",
+        "sha256": "6ac80b1904a9d80195a86ef5464b4950e49a4479c5f08c87ad16a4f6521ef169"
+      }
+    },
+    {
+      "id": "getAircraft.valid",
+      "sample_sha256": "ad3e9fb64b5e64fcdfbd12e1817e80e405f6e41af8981c59cc40bd54bfc35640",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getAircraft.valid.json",
+        "sha256": "b811da00c723010af40a38492b2c26b1b6a9cabaff5c74227ce6d7ee768198a1"
+      }
+    },
+    {
+      "id": "getAircraft.unknown_id",
+      "sample_sha256": "7aa47e24d0f2426d9800d71f709f0bbec50061dbb35444b6e95c78ff69b6e5a5",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getAircraft.unknown_id.json",
+        "sha256": "fa6e708e49fd211d783d6ef7f08e87a737e413b8f3bddfc00c027acda80a36d3"
+      }
+    },
+    {
+      "id": "getAircraftsByType.valid",
+      "sample_sha256": "5521e6a896129d66214a8fd82b09a309df47c4d23ff86f4e12338f4759d7e78f",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getAircraftsByType.valid.json",
+        "sha256": "51d37c6d32a340f0410e03d61a2f25f87a39f3798186cee06312e6d6b0547e16"
+      }
+    },
+    {
+      "id": "getAircraftsByType.unknown_type",
+      "sample_sha256": "ea48315c55930d2dca4a494ca2baaf1cc79fa8e7b77e8f50b4a841812a9915a0",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getAircraftsByType.unknown_type.json",
+        "sha256": "ba6fbb9dbf873ada605caad76313482981c62fac56e1739a642dcb92227ff765"
+      }
+    },
+    {
+      "id": "listAircrafts.valid",
+      "sample_sha256": "6e92f8dcb260ca649179453be10a9835380957fb721b5efc0f12bb8ff4531c5a",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/listAircrafts.valid.json",
+        "sha256": "3d795d243a29a4eeb99d80bce32950e91e941ea582a829972bc01cfb6f075b44"
+      }
+    },
+    {
+      "id": "updateAircraft.valid",
+      "sample_sha256": "32a8865cf53df0ff90df1fed8cf1202d8b798c180f45f07cb50c99219fb29031",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateAircraft.valid.json",
+        "sha256": "a9ad543e5e7b537a52644054fb2b2c26ae22e4af6cd4701a581d7a01563f4d08"
+      }
+    },
+    {
+      "id": "updateAircraft.unknown_id",
+      "sample_sha256": "22d09c810eec7e089e94deb5ff88d3927f18c504c82edfa841116a7ec5a2994a",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateAircraft.unknown_id.json",
+        "sha256": "6aa6eba472d82bff4cab7fe5575d610c3b8379900080df6c7c305bfc307e290f"
+      }
+    },
+    {
+      "id": "createAirport.valid",
+      "sample_sha256": "968950543471bceffb1a039c492948a3f6760a4de4b776bb030813711c768cce",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createAirport.valid.json",
+        "sha256": "4412aaf261d2891eb92d2deec767e94259fe40ee7c9ebd545c3a015290d19e1a"
+      }
+    },
+    {
+      "id": "createAirport.missing_code",
+      "sample_sha256": "41441323ac917ad16281b6a972ecc9018e9c2792dd50677786e3a55a390388ec",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createAirport.missing_code.json",
+        "sha256": "b0676fa7e5bcb1f6d9009528fcf206a69c77048caddb075f9296583dc7ff9f78"
+      }
+    },
+    {
+      "id": "createAirport.duplicate_code",
+      "sample_sha256": "2ee72e548632bc7a503e66bfc32937a006bfc2754be76447cd949a9e079b6aba",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createAirport.duplicate_code.json",
+        "sha256": "5661c88cfc46f0793139b08b613409ad87a22b788e6c4b9534c4d9ff0fa255ae"
+      }
+    },
+    {
+      "id": "deleteAirport.valid",
+      "sample_sha256": "a91e882458036a88fdda6d95dff386470bec97af5edcefc7ebbb11cacaaeeb6a",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/deleteAirport.valid.json",
+        "sha256": "0d13752040ef2d8a314acc86e1ce4556a8183ce978e55c5a5565f655d7fa2143"
+      }
+    },
+    {
+      "id": "deleteAirport.unknown_id",
+      "sample_sha256": "c1c5f7a9be24e7fc0556adefc58196a99cc02787d0629746785e590da6572104",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/deleteAirport.unknown_id.json",
+        "sha256": "b39a0b3bda040258d051a6c9b5bd418a197c862743c6c12cd44469228080deff"
+      }
+    },
+    {
+      "id": "getAirport.valid",
+      "sample_sha256": "cb8212d9b2de338ea78a3cb7840b234f2415b58266a1fb75cdff9ad3090e3756",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getAirport.valid.json",
+        "sha256": "46fb27e28d8925f4ec1e50d023d2bfad2c8be28ba62798490e39e3324f06171d"
+      }
+    },
+    {
+      "id": "getAirport.unknown_id",
+      "sample_sha256": "100f1642ebe77105e81d4416a11422d1398d6c56eee58b5b77444e6c3eee95be",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getAirport.unknown_id.json",
+        "sha256": "f2f996bf1cfddaadf0b728917669046a2fa1cc953a31855d2b38f08f5e787f7d"
+      }
+    },
+    {
+      "id": "listAirports.valid",
+      "sample_sha256": "19e32c34b8e82f782ee60e2a7626abee30e32382e47af0880abebc80201cfb06",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/listAirports.valid.json",
+        "sha256": "dc7af5045bd46f70708523a670596d73e3f2d1084eaf5065724298a8112e8187"
+      }
+    },
+    {
+      "id": "updateAirport.valid",
+      "sample_sha256": "20b9f17626b1e48603d2f6e1ce117ec4281ed1d538031a129d7f6999e5192abe",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateAirport.valid.json",
+        "sha256": "b189fb322334f1ae8f5a678086c40739b9fd8963a1996434c0b2e953e987bd65"
+      }
+    },
+    {
+      "id": "updateAirport.unknown_id",
+      "sample_sha256": "49cd737072891c840e570fb94b0f64bb4c23b455298efefa4bbbcecc822e0b46",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateAirport.unknown_id.json",
+        "sha256": "2e31edab3069211ca9cffeed4b53568fff998b5aab80d6459f1100c72cf5b705"
+      }
+    },
+    {
+      "id": "updateAirport.empty_update",
+      "sample_sha256": "67d7ccdba1ef5aa851717e69e3270a272d9865458695356d7941b6724c8818e6",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateAirport.empty_update.json",
+        "sha256": "bb4d72afa98b1ca4dfddc01277e13858aa53e51767bf5c08826878e645d14c80"
+      }
+    },
+    {
+      "id": "createBooking.valid",
+      "sample_sha256": "72cd8c0b26439187cf58062c924fadad7806528ae1dd61b0a5c5ebcf68b0e33a",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createBooking.valid.json",
+        "sha256": "f10eb837475f924c6dc9e6e63e1f05d99be7af0397c43304bdde38f8d00e2e05"
+      }
+    },
+    {
+      "id": "createBooking.missing_flightID",
+      "sample_sha256": "b748252707b48e54c99df2acfb49eea26675165dbf5fdb00b9f3cb8558149c1e",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createBooking.missing_flightID.json",
+        "sha256": "df56f17f1375d98e063d09f2d9b16eebd52d3f3a7d8e5c79c2f23dc6e9c67827"
+      }
+    },
+    {
+      "id": "createBooking.mismatched_passenger_count",
+      "sample_sha256": "8660267916fe5f66954c5028cfb12468146c1409176beda04f0af6429309b6ae",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createBooking.mismatched_passenger_count.json",
+        "sha256": "9a406a02c11349add006a219e7bd3b2fb1a250d6276ef7c809a2da2fe3f33be1"
+      }
+    },
+    {
+      "id": "createBooking.invalid_flight_class",
+      "sample_sha256": "8d48cf07a49b071b47c3baf5f1b7437f620e31a2a77c7d1db7482d6ead393bc2",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createBooking.invalid_flight_class.json",
+        "sha256": "5bd678e5a7856ed17f80280659229abfa2537e4879a2a3ebeb051fdeb0c58728"
+      }
+    },
+    {
+      "id": "createBooking.insufficient_seats",
+      "sample_sha256": "0190601f1ecb1ca5070af44eb785586829c3adf5c817b1cf73104264517f9dbc",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createBooking.insufficient_seats.json",
+        "sha256": "c5c33b632f2b3763f250583eeeeb917ff2bd1e0ba84e9ec9b3154ec86e4a8429"
+      }
+    },
+    {
+      "id": "createBooking.price_and_seats",
+      "sample_sha256": "880bdcd6a887d5608870efc46537472a9367c3fd94d8828702bd019061affa7d",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createBooking.price_and_seats.json",
+        "sha256": "b0792857ef675a0bcf72887c91f3f11985c096b71c42e13f175ce54edc715c77"
+      }
+    },
+    {
+      "id": "deleteBooking.valid",
+      "sample_sha256": "cdbc634a5d0b1bc13bbd3d82f74ac091183074d7163156f4d8213e4817a305ec",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/deleteBooking.valid.json",
+        "sha256": "ad3975562e93c6fc3f6acb7a13560d7296a0776f3e85f23b405a1e9d47b1e9f3"
+      }
+    },
+    {
+      "id": "deleteBooking.unknown_id",
+      "sample_sha256": "b181777a8c91274a32e6ffd3ce93f8248dedd7c080485bb59a8cfdf9278dfde6",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/deleteBooking.unknown_id.json",
+        "sha256": "7f9074e964efa8e07bedfb9e3ac0b715b413813e463c6a5f0569da53afeedaca"
+      }
+    },
+    {
+      "id": "deleteBooking.restore_seats",
+      "sample_sha256": "8cf8078efeb05ad9acf5c4af014735a2d49b83820eec077a9f8afad2c8e6682d",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/deleteBooking.restore_seats.json",
+        "sha256": "52d6d26a97845fb8f5445079e161b6b809113c478308585e8e605e1233846d43"
+      }
+    },
+    {
+      "id": "getBooking.valid",
+      "sample_sha256": "a6451a1dd1e1f3228d681b87ff6f18cb66540d77921d6d15215dd4e059b61365",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getBooking.valid.json",
+        "sha256": "7bb0cea9b8df0c8a06dd5668be88cd6b453befb3a2a01e1cbc2a389a3d740d07"
+      }
+    },
+    {
+      "id": "getBooking.unknown_id",
+      "sample_sha256": "d753111e870ebc0b1ee9929b8323a97b44c2b31784bc5a16a47c9e6462947d7d",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getBooking.unknown_id.json",
+        "sha256": "5a7d9f7ee41e43d33ba9fc76e16e884c575928c820e424d03bfdfbbf6af26df0"
+      }
+    },
+    {
+      "id": "listBookings.valid",
+      "sample_sha256": "8e917037a248abd023a89b8e29a1070e84df9efa71befd5e2b6eff4846422e11",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/listBookings.valid.json",
+        "sha256": "c69fd221f8a02dde1f21519d7b391341b630d648aeb54238c7bac070a88a660e"
+      }
+    },
+    {
+      "id": "listPopularFlights.valid",
+      "sample_sha256": "5fcf5b929bf8217bd24ecd054c281361dc8468fb1ba5de864cd4ea7b30ec687a",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/listPopularFlights.valid.json",
+        "sha256": "97983f7c5c1d258294f4433ea8fd1275796c677ee28b66bed937ede51cd99fea"
+      }
+    },
+    {
+      "id": "listUserBookings.valid",
+      "sample_sha256": "f30b6dac596b7a56e371ce1040162a9a17eff0493ee6db433614a438a940175f",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/listUserBookings.valid.json",
+        "sha256": "10a4a93ac03396f9b8da416aae87b04cab7f079b7b7bac6f45825253f013f1f0"
+      }
+    },
+    {
+      "id": "listUserBookings.invalid_filter",
+      "sample_sha256": "cbcc58914b687d97f24e1ef1bb199003b45256759043e8193c897f9b4747bcec",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/listUserBookings.invalid_filter.json",
+        "sha256": "8807a5c51608400143d3dea848e41cc87464eabafedb7070f42e24fc73317317"
+      }
+    },
+    {
+      "id": "updateBooking.valid",
+      "sample_sha256": "0afe33e57024b51b469289c7a0e7481edc040f7a8b9ec2cc37696a710cd31cea",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateBooking.valid.json",
+        "sha256": "c3f9aba6154a4b1eab09f57cce09222006e12dc71ae117488a1ba47e80ca6715"
+      }
+    },
+    {
+      "id": "updateBooking.unknown_id",
+      "sample_sha256": "bd45e0f969abc181302a3ba900ec6050a8cf8ecc16975df6deb19d5031d771b6",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateBooking.unknown_id.json",
+        "sha256": "40f6403348b9865085e836041ee6a896b45bbd4910c1f62d1be412f599f7f580"
+      }
+    },
+    {
+      "id": "updateBooking.failed_move_atomic",
+      "sample_sha256": "8131f9531447d6951f401cbeecfa586bc2376cb0ce44593052d62af6ca46cb7c",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "FAIL",
+      "reason": "Approved unchanged-state invariant violated",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateBooking.failed_move_atomic.json",
+        "sha256": "2f48021c129e230a287fd185d9336f2288243554ed15683232e4b5e5660c07d3"
+      }
+    },
+    {
+      "id": "createFlight.valid",
+      "sample_sha256": "28c5d595771f25610cffee660dbf92982dc780cdcb7c281bda1043b3a15cb73c",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createFlight.valid.json",
+        "sha256": "0219f6107d65c094b6a71835a1bc3a8d17711ff1461d83eb14b3675c09424381"
+      }
+    },
+    {
+      "id": "createFlight.missing_flightCode",
+      "sample_sha256": "2cf7907a0492924f9d39a69244cbf4d332b1a72fd8c26ee3c3c59adb7ffd540f",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createFlight.missing_flightCode.json",
+        "sha256": "be62970a35f5105670ab43f89399765fbcc6af11104e92ed88c71446c6964f34"
+      }
+    },
+    {
+      "id": "createFlight.arrival_before_departure",
+      "sample_sha256": "f686af0606a3baf72cc49607f358fed0cb0329c4ec178316e1b0839308ae835a",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createFlight.arrival_before_departure.json",
+        "sha256": "70eac224a41af42c1cf15b8e984e2137100ec756af74a3635d07efcf6eb0afa0"
+      }
+    },
+    {
+      "id": "deleteFlight.valid",
+      "sample_sha256": "3e4527cfeadd5d0f3de1aab453428abe2533c974f2113c7f979ab3ad7e2ccc4b",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/deleteFlight.valid.json",
+        "sha256": "d83f892d546430b77218573f55739711f242dc16a875cde3f6c37a35ebbd7461"
+      }
+    },
+    {
+      "id": "deleteFlight.unknown_id",
+      "sample_sha256": "acd94cf530b69c36d3e6d9fd6857052ca01806fecef605b939a8b95b771699b5",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/deleteFlight.unknown_id.json",
+        "sha256": "09ce6337ed3dcc49d788c171d0a19fb166867fa50ea829a4ead8c9c1056cb053"
+      }
+    },
+    {
+      "id": "getFlight.valid",
+      "sample_sha256": "b1f46198d05adf7cfa953a0879a09e1e61b3535919c505f0374ff6fe48a45be2",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getFlight.valid.json",
+        "sha256": "35aa3aeb2c4499a27d55ea9035963046e5ea49c6d130232dbb0a652e9c7c444f"
+      }
+    },
+    {
+      "id": "getFlight.unknown_id",
+      "sample_sha256": "be0bfc985e7194b95e1be47e8761969b1ae90755e28834234f23c16a3fc46f44",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getFlight.unknown_id.json",
+        "sha256": "ad1fbaa9f5346eb6cd03b6ea8c69cdf0e0cca11915d95b969a0ecfa83c15efec"
+      }
+    },
+    {
+      "id": "getFlightByCode.valid",
+      "sample_sha256": "ff0659a810604b7ccdbe438e2ca1734a7d3429e5cb4ebd65aca12fcd989ff95f",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getFlightByCode.valid.json",
+        "sha256": "873dfdf20897c4d10e55807e64c417d95724af3086360f0a77533b28f573479d"
+      }
+    },
+    {
+      "id": "getFlightByCode.unknown_code",
+      "sample_sha256": "b76585d15d3d356c64f1f20adba4bc930e37c98e78f01d2c79b950b8477804c6",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getFlightByCode.unknown_code.json",
+        "sha256": "c146445bd88b6345d09388b4907aab2d712977f4416e2e11beba04ef726f19d5"
+      }
+    },
+    {
+      "id": "listFlights.valid",
+      "sample_sha256": "0249a7f1e8ce6ee76624e231462d48e09dbdfa2c8ff415ef29cda880c527cda4",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/listFlights.valid.json",
+        "sha256": "3d88a9179e01001f5748127a58ddbaa81a44ed0b5f82df8ff6dfadf87d64b620"
+      }
+    },
+    {
+      "id": "searchFlights.valid",
+      "sample_sha256": "7ae2867b4774913d9c37e4501dca80e78805ed7bf9e94ef1fd8a960176ca3556",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/searchFlights.valid.json",
+        "sha256": "c6252c967be771e210d809f9cb6a8906646b54dc73357a9c407a174fe8cad062"
+      }
+    },
+    {
+      "id": "searchFlights.missing_departureCity",
+      "sample_sha256": "c86480eac04e3ed266006cdb94323882b44b22b2eece5777fc20b1cedffcab71",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/searchFlights.missing_departureCity.json",
+        "sha256": "9f67625a47ef26339e2105ae233cfd63adbdb32c14ee8f5d96047df4ce8c5188"
+      }
+    },
+    {
+      "id": "searchFlights.zero_passenger_count",
+      "sample_sha256": "893c61caf83e9120dcd72d14aa313f761ce94f69b1b3dcc219c2fa622c9ea400",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/searchFlights.zero_passenger_count.json",
+        "sha256": "7a74d61576613c95b8251123cbceecc041b56d362d213779e1a092689d7c332b"
+      }
+    },
+    {
+      "id": "searchFlights.result_matches_search",
+      "sample_sha256": "911e5c5c352be869801cf6f512d1fa9bc69dcfafadd84ffb25ec7a7643bd29eb",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/searchFlights.result_matches_search.json",
+        "sha256": "f3a8e4eb3d042f2c6bf7a9e1c43bc71e0d1851d21ade9db54a872e62145f147e"
+      }
+    },
+    {
+      "id": "updateFlight.valid",
+      "sample_sha256": "42a6cb249f673f7c979614fe8e5347b59b23701e84488910a3fd43c953b301fd",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateFlight.valid.json",
+        "sha256": "fb4abfa8c5a6b55233dc0b32670fbf46d68da8a4c084b17c27273d213ce51d8a"
+      }
+    },
+    {
+      "id": "updateFlight.unknown_id",
+      "sample_sha256": "7d4d95e0e05e6bdf7578902ecd2d12f696fbb7f616f9f63de47907664c498724",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateFlight.unknown_id.json",
+        "sha256": "a84e2e7a9458828b139265fb6eb95237d2024649a669d4dc1218406eaae8c53a"
+      }
+    },
+    {
+      "id": "createPassenger.valid",
+      "sample_sha256": "40276f08b51076518438c4cded8fd6f527a7379f102521848cc58ee45474f5c0",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createPassenger.valid.json",
+        "sha256": "2247ee2419412025b1dbc4899a72f0bd4642088a12266e1207b3acb50cd1611f"
+      }
+    },
+    {
+      "id": "createPassenger.missing_email",
+      "sample_sha256": "a10a870b0eb83c51be9577ec222ca739669a3672772b2c69863b6c8add6cff30",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createPassenger.missing_email.json",
+        "sha256": "6274cf0c540cd27965ce63a6be4a5281f135c05b62daef629d2b1ca55bb9884b"
+      }
+    },
+    {
+      "id": "createPassenger.bad_email",
+      "sample_sha256": "d20b3b47312cf170088e2106bc151ae1a7f55fb29cb5f23e9e052b314f46f563",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createPassenger.bad_email.json",
+        "sha256": "1400ee4453da8637473b522428d04eee575d912352e9180f05ec2982d8c55bfb"
+      }
+    },
+    {
+      "id": "getPassenger.valid",
+      "sample_sha256": "9e5084cffd1b406c878840c3206f3a4c803fcd538ebe62622580e0f5ef68cef7",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getPassenger.valid.json",
+        "sha256": "2aecbeebe1650f8375d2cab5fdf0b18100703892fefb8f9f67c9891ff3e8f520"
+      }
+    },
+    {
+      "id": "getPassenger.unknown_id",
+      "sample_sha256": "7ff42b55dc95ebf917cfe78f9ef6491ff859984e2163ddf11fe157eb549ee4c5",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getPassenger.unknown_id.json",
+        "sha256": "7b8febc250d56d7704a402587b9a42c3acc45443b7c76dd919add138887dc42a"
+      }
+    },
+    {
+      "id": "listPassengers.valid",
+      "sample_sha256": "caee8e4aac2d78588c154cc428a715bd70fa9e8d7d2b60adb7c9df6829db079b",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/listPassengers.valid.json",
+        "sha256": "89ea7429dfb0eba46c09225fdf71b5edc1cfea59266ac85074a3c3e2622482b9"
+      }
+    },
+    {
+      "id": "createUser.valid",
+      "sample_sha256": "41a65d1b83bcc150e3c3a2052e99c11cf92b30c51db4185da6009c3464be4fd5",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createUser.valid.json",
+        "sha256": "acb3fa8756a86c8afb34a84db3ec983348f6ac7703dec35d174c1ecb9dfc5514"
+      }
+    },
+    {
+      "id": "createUser.missing_username",
+      "sample_sha256": "6a15c941b282013a704101c6d132a1a85ad122247f6ee1e0648cd686af3f6e4a",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createUser.missing_username.json",
+        "sha256": "a435fc0f648b5a829fdd7e6a1e29d67e9645b43ca848ab0b5d2481b14def7c3e"
+      }
+    },
+    {
+      "id": "createUser.duplicate_username",
+      "sample_sha256": "1f2334064681b2cc46ea7322dccb338c406a2a61934738a58ae17dfde369edc7",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/createUser.duplicate_username.json",
+        "sha256": "2db341cec603a32f89a4fa3ddde4474416947cff599c00f2cc0ce9376d1b2200"
+      }
+    },
+    {
+      "id": "deleteUser.valid",
+      "sample_sha256": "a54d13b2fa7df16bbdcc8a45d6d9749cea52e313b1d44e452b4f99587d737a84",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/deleteUser.valid.json",
+        "sha256": "30a89569553b3a12bb7bde8b634c29a6f70928856cb4517c2cd7e5aa02e1e1f6"
+      }
+    },
+    {
+      "id": "deleteUser.unknown_id",
+      "sample_sha256": "d97f17b91525e8a392e8896032033060305312fca644bcca9ebf3ae5b1bf51b9",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/deleteUser.unknown_id.json",
+        "sha256": "ada5747bc59392371b1213e6154a1cb895122d178b1f9778ca1b6372db3bdddf"
+      }
+    },
+    {
+      "id": "getUser.valid",
+      "sample_sha256": "e30b58f11b90249809a17ab2eccfdd39849b030a6f815e11e009321d6b08296f",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getUser.valid.json",
+        "sha256": "925481340946a3c551933b23ebfd831c4ddfb1e0460dae330652327d8d3ad930"
+      }
+    },
+    {
+      "id": "getUser.unknown_id",
+      "sample_sha256": "3ec528dcd3a16155b357d972c2a8415bf01a5016096efae7bba7f6c33ab5c883",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getUser.unknown_id.json",
+        "sha256": "84bcf6a0f0f79be523b5273ecae7d1071dc852dfb146059d0ce0cbf0c05a4edf"
+      }
+    },
+    {
+      "id": "getUser.no_password_hash",
+      "sample_sha256": "a8b3c1b782b71fed4ee7e2ffa5e4e647a461a5d29cf5de9bb493d697fbfcd866",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "FAIL",
+      "reason": "Forbidden response field is present",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/getUser.no_password_hash.json",
+        "sha256": "21d22b14c94b36c73308454924b8f0d82a7c81d90934bc939682ff6578ac787c"
+      }
+    },
+    {
+      "id": "listUsers.valid",
+      "sample_sha256": "d8d10a507203f74f70bcd97b7aa28678c1ec657b78e4c0a03382439df83cba11",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "FAIL",
+      "reason": "Response differs from approved schema",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/listUsers.valid.json",
+        "sha256": "0529f81e41b69451ae81064057a7b9acb79dea79079abf7b895c60d19cc4ab62"
+      }
+    },
+    {
+      "id": "loginUser.valid",
+      "sample_sha256": "7ff8193af978018f779680bf0167aa14230e5a983b64295ebde8ee1a4c628aad",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/loginUser.valid.json",
+        "sha256": "0194c79ebb7e060a62732c1dbed87cc11c27281803538fe85d0b0d179d816f5d"
+      }
+    },
+    {
+      "id": "loginUser.missing_username",
+      "sample_sha256": "6bb8a8c902371e0f49def025497e6f6cadd95920721f0e6fa63a4f9179f482b9",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/loginUser.missing_username.json",
+        "sha256": "22bb5c98008c65780e8f6f24768b15a17d9b93aeb7f1efe3e7f200629e93bb8f"
+      }
+    },
+    {
+      "id": "loginUser.wrong_password",
+      "sample_sha256": "832ae17ce45002ca00264f772258940f9191fd3fa07f5d063126a422d66be611",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/loginUser.wrong_password.json",
+        "sha256": "0f91ee56338438a70947251c8360dd0d509d4c8925bc2ba010a21c38e0e64d0f"
+      }
+    },
+    {
+      "id": "updateUser.valid",
+      "sample_sha256": "1701e25b95d50d60b30ce2f82e21f6e60dbdc9d0cefd8dbf6116d0ef33bf7a20",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateUser.valid.json",
+        "sha256": "02eb9647c4c3e94d4895827d1b98250a4a68948ed8717e9c88bd68169bf6e69f"
+      }
+    },
+    {
+      "id": "updateUser.unknown_id",
+      "sample_sha256": "e7abfddfdef712c7a1ca87cbb98129fe8112a4ca5c2095e54c11fd3e121e1220",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "observation": "PASS",
+      "reason": "",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "evidence": {
+        "path": "tool/data/m4-reference-181ad9af/reference-review/updateUser.unknown_id.json",
+        "sha256": "5712c9137f2f1d5e2fe500875cbfa149e6cf68f43bcd88799b7a38fa5a47d8d2"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "booking.create_cancel_restores_state",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "author": "Codex",
+      "sample_sha256": "d69b1a0042f125fe37d01f9a935604510755a8342af594a89c529486e7ec8c1a",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "observation": "PASS",
+      "evidence": {
+        "path": "tool/data/m4-reference-4fcfb193/reference-review/booking.create_cancel_restores_state.json",
+        "sha256": "5e329809740f04512d5f5e12f873d3b50ba026cc7d90c6602abdce411fc4e646"
+      }
+    },
+    {
+      "id": "booking.failed_transfer_keeps_state",
+      "review": "draft",
+      "classification": "pending_independent_review",
+      "author": "Codex",
+      "sample_sha256": "5ea69124eedd0b2fc9d37943b080672d9c9569abfe49963ce63cc04c020b1060",
+      "seed_snapshot": "853321794a16297529ec68bebfc0ebfe21755a545aee1f2eb7629adf9f389734",
+      "source_version": "0f67a8c99c560efbb7be1f4ed0e4c946d1c4bbbfa806a284bee08182dd1e615e",
+      "observation": "FAIL",
+      "evidence": {
+        "path": "tool/data/m4-reference-4fcfb193/reference-review/booking.failed_transfer_keeps_state.json",
+        "sha256": "81ffa388812c4ccb17b10a4bc4eb05cf89b2a84d8027e2ad6f169a346a2858e6"
+      }
+    }
+  ],
+  "fault_verification": {
+    "path": "tool/data/m4-faults-50cad8a7/verification.json",
+    "sha256": "029644b111dd2932ca3608a1a82bab741d1f853138c8ccf430579da14efe2564"
+  },
+  "note": "Index of observed draft comparisons, not approved ground truth. Runtime evidence is gitignored: regenerate or share the redacted review pack independently."
+}

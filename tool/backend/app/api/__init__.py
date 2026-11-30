@@ -1,4 +1,6 @@
 import json
+import os
+from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
@@ -43,7 +45,18 @@ def router_for(manager):
 
     @router.get("/health")
     def health():
-        return {"status": "ok", "milestone": "M3", "worker": manager.worker_status()}
+        return {"status": "ok", "milestone": "M4", "worker": manager.worker_status()}
+
+    @router.get("/capabilities")
+    def capabilities():
+        from app.adapters.llm import LLMConfig
+
+        try:
+            config = LLMConfig.from_env()
+            llm = {"configured": True, "model": config.model}
+        except ValueError as exc:
+            llm = {"configured": False, "reason": str(exc)}
+        return {"modes": ["schema-only", "agent-assisted", "one-shot-llm"], "llm": llm}
 
     @router.get("/profiles")
     def profiles():
@@ -68,8 +81,12 @@ def router_for(manager):
         return invoke(lambda: manager.describe_spec(spec_id))
 
     @router.get("/scenarios")
-    def scenarios():
-        return [{"id": key, "name": key.replace("-", " ")} for key in manager.scenarios()]
+    def scenarios(spec_id: str | None = None):
+        return invoke(
+            lambda: [
+                {"id": key, "name": key.replace("-", " ")} for key in manager.scenarios(spec_id)
+            ]
+        )
 
     @router.post("/runs", status_code=202)
     def enqueue(body: RunInput):
@@ -124,5 +141,35 @@ def router_for(manager):
             media_type="text/markdown",
             headers={"Content-Disposition": f'attachment; filename="run-{run_id}.md"'},
         )
+
+    @router.post("/runs/{run_id}/evaluate")
+    def evaluate_run(run_id: str):
+        from app.benchmark.service import evaluate_run
+        from app.runs.manager import REPO
+
+        invoke(lambda: manager.detail(run_id))
+        job = invoke(lambda: manager._job(run_id))
+        if job["status"] in ("queued", "running"):
+            raise HTTPException(409, "Complete the run before benchmark evaluation")
+        root = Path(os.getenv("APITEST_BENCHMARK_DIR", REPO / "benchmark/qairline"))
+        if job["payload"].get("spec_id") != "qairline" and not os.getenv("APITEST_BENCHMARK_DIR"):
+            raise HTTPException(422, "Configure a benchmark catalog for this specification")
+        return invoke(
+            lambda: evaluate_run(
+                manager.directory, run_id, spec_path=job["payload"]["spec"], catalog_root=root
+            )
+        )
+
+    @router.get("/runs/{run_id}/evaluation")
+    def evaluation(run_id: str):
+        from app.benchmark.service import latest_evaluation
+
+        invoke(lambda: manager.detail(run_id))
+        try:
+            return latest_evaluation(manager.directory, run_id)
+        except FileNotFoundError:
+            raise HTTPException(404, "No benchmark evaluation yet") from None
+        except ValueError:
+            raise HTTPException(409, "Evaluation integrity check failed") from None
 
     return router

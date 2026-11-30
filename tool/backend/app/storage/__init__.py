@@ -22,6 +22,7 @@ RecordKind = Literal[
     "report",
     "decision",
     "environment",
+    "llm",
 ]
 KINDS = {
     "case",
@@ -33,6 +34,7 @@ KINDS = {
     "report",
     "decision",
     "environment",
+    "llm",
 }
 SENSITIVE = {
     "authorization",

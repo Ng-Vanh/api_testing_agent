@@ -19,6 +19,7 @@ from app.engine.preflight import check
 from app.engine.reporting import write_report
 from app.engine.reporting.metrics import runtime_metrics
 from app.engine.spec import analyze
+from app.orchestration.assistance import Assistance
 from app.orchestration.planner import choose_next, feedback_route
 from app.storage import Store
 
@@ -37,6 +38,7 @@ class SuiteState(TypedDict, total=False):
     stop_reason: str
     selected: str
     report: dict
+    proposal_template: dict | None
 
 
 def run_suite(
@@ -49,6 +51,9 @@ def run_suite(
     scenarios=(),
     cancelled=lambda: False,
     replay=None,
+    model_client=None,
+    model_config=None,
+    observer=None,
 ):
     store = Store(directory)
     manifest = store.finish_run(run_id, "running")
@@ -60,6 +65,7 @@ def run_suite(
     by_id = {t.target_id: t for t in targets}
     scenario_map = dict(scenarios)
     seed = manifest.seed
+    assistance = Assistance(store, run_id, options, client=model_client, model_config=model_config)
     readiness = {}
     for target in targets:
         if not target.selectable:
@@ -138,8 +144,43 @@ def run_suite(
             readiness=readiness,
         )
         decision({k: (v.target_id if k == "target" else v) for k, v in choice.items()})
+        if choice["action"] != "stop" and assistance.client:
+            candidates = [
+                choice["target"],
+                *[
+                    t
+                    for t in targets
+                    if t.selectable
+                    and t.target_id != choice["target"].target_id
+                    and t.target_id not in {c["target_id"] for c in cases}
+                ],
+            ]
+            try:
+                proposal = assistance.select(
+                    candidates, cases, definitions, profile.time_budget_seconds - elapsed()
+                )
+                if not proposal["target_id"]:
+                    return {"selected": "", "stop_reason": proposal["reason"]}
+                decision(
+                    {
+                        "action": "model_select",
+                        "target": proposal["target_id"],
+                        "reason": proposal["reason"],
+                    }
+                )
+                return {
+                    "selected": proposal["target_id"],
+                    "proposal_template": proposal["request_template"],
+                }
+            except ValueError as exc:
+                decision({"action": "llm_fallback", "reason": str(exc)})
+                if assistance.mode == "one-shot-llm":
+                    return {
+                        "selected": "",
+                        "stop_reason": "One-shot LLM failed; no hidden schema fallback",
+                    }
         return (
-            {"selected": choice["target"].target_id}
+            {"selected": choice["target"].target_id, "proposal_template": None}
             if choice["action"] != "stop"
             else {"selected": "", "stop_reason": choice["reason"]}
         )
@@ -176,6 +217,29 @@ def run_suite(
                         target, definitions[target.operation_id], profile, seed=seed
                     )
                     plan = generated["plan"]
+                    if state.get("proposal_template"):
+                        try:
+                            plan, patch_reason = assistance.apply(
+                                plan,
+                                target,
+                                definitions[target.operation_id],
+                                state["proposal_template"],
+                            )
+                            decision(
+                                {
+                                    "action": "model_data",
+                                    "target": target.target_id,
+                                    "reason": patch_reason,
+                                }
+                            )
+                        except ValueError as exc:
+                            decision(
+                                {
+                                    "action": "model_data_rejected",
+                                    "target": target.target_id,
+                                    "reason": str(exc),
+                                }
+                            )
                     primary = next(
                         s
                         for s in plan.steps
@@ -217,7 +281,14 @@ def run_suite(
                 update={"time_budget_seconds": max(0, profile.time_budget_seconds - elapsed())}
             )
             outcome = execute_scenario(
-                plan, endpoints, limited, store, run_id, cancelled=cancelled, scope_steps=True
+                plan,
+                endpoints,
+                limited,
+                store,
+                run_id,
+                cancelled=cancelled,
+                scope_steps=True,
+                observer=observer,
             )
         case = {
             **existing,
@@ -234,6 +305,7 @@ def run_suite(
             case["verdict"],
             repairs,
             repair_available=safe
+            and assistance.mode != "one-shot-llm"
             and repairs < min(len(alternatives), profile.max_repairs)
             and len(latest_cases(store, run_id))
             < min(options.get("max_cases", profile.max_cases), profile.max_cases),
@@ -364,6 +436,12 @@ def run_suite(
         )
         if cancelled() and not cases:
             verdict = "SKIPPED"
+        elif (
+            not cases
+            and assistance.mode == "one-shot-llm"
+            and any(d.get("action") == "llm_fallback" for d in store.records(run_id, "decision"))
+        ):
+            verdict = "ERROR"
         current = store.finish_run(
             run_id, "cancelled" if cancelled() else "failed" if verdict == "ERROR" else "completed"
         )
@@ -421,7 +499,7 @@ def run_suite(
             reasons=[state.get("stop_reason", "Completed")],
             duration_seconds=elapsed(),
             report_file=f"artifacts/{run_id}/report.json",
-            metrics=runtime_metrics(cases, traces, coverage, elapsed()),
+            metrics={**runtime_metrics(cases, traces, coverage, elapsed()), **assistance.metrics()},
         )
         return {"report": write_report(store, result)}
 

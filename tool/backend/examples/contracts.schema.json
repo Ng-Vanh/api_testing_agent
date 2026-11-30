@@ -1083,7 +1083,8 @@
         "default": "schema-only",
         "enum": [
           "schema-only",
-          "agent-assisted"
+          "agent-assisted",
+          "one-shot-llm"
         ],
         "title": "Mode",
         "type": "string"
@@ -1348,7 +1349,8 @@
             "default": "schema-only",
             "enum": [
               "schema-only",
-              "agent-assisted"
+              "agent-assisted",
+              "one-shot-llm"
             ],
             "title": "Mode",
             "type": "string"
@@ -1706,6 +1708,30 @@
         "default": false,
         "title": "Reset Before Run",
         "type": "boolean"
+      },
+      "mode": {
+        "default": "schema-only",
+        "enum": [
+          "schema-only",
+          "agent-assisted",
+          "one-shot-llm"
+        ],
+        "title": "Mode",
+        "type": "string"
+      },
+      "llm_max_calls": {
+        "default": 10,
+        "maximum": 100,
+        "minimum": 1,
+        "title": "Llm Max Calls",
+        "type": "integer"
+      },
+      "llm_token_budget": {
+        "default": 16000,
+        "maximum": 200000,
+        "minimum": 1000,
+        "title": "Llm Token Budget",
+        "type": "integer"
       }
     },
     "title": "SuiteOptions",

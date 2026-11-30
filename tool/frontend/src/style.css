@@ -104,4 +104,6 @@ input[type=number] { width: 100%; font: inherit; border: 1px solid #a5b7c2; bord
 .target-list li { padding: 12px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 .target-list small { display: block; color: var(--muted); margin: 6px 0; }
 a { color: #126258; text-underline-offset: 3px; }
+.benchmark-results .actions { margin-top: 16px; }
+.benchmark-results table { min-width: 480px; }
 @media (max-width: 540px) { .case-filters { grid-template-columns: 1fr; } .case-card summary { gap: 8px; } }

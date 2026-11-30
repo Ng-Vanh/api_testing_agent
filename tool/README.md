@@ -1,6 +1,8 @@
-# API Testing Tool — M3
+# API Testing Tool — M4
 
-Tool hiện có CLI và **Web UI → API → hàng đợi SQLite → worker → engine → báo cáo JSON/Markdown**. M3 bổ sung sinh ca valid/invalid/boundary, planner LangGraph xác định, oracle có nguồn, coverage runtime, phát hiện/replay lỗi và UI xem bằng chứng. QAirline có môi trường reset/seed riêng; CLI và UI dùng chung engine/kho kết quả. [Kế hoạch](../tasks/plan.md), [checklist](../tasks/todo.md) và [bằng chứng M3](../tasks/evidence/m3.md).
+Hướng dẫn chạy ngắn gọn: [README ở gốc repo](../README.md).
+
+Tool hiện có CLI và **Web UI → API → hàng đợi SQLite → worker → engine → báo cáo JSON/Markdown**. M4 bổ sung LLM tùy chọn, evaluator benchmark sau run, Catalog API độc lập, verifier reference/mutant, thực nghiệm lặp và image Docker chứa UI. QAirline có môi trường reset/seed riêng; CLI và UI dùng chung engine/kho kết quả. Xem [hướng dẫn M4](docs/m4-evaluation.md), [kế hoạch](../tasks/plan.md), [checklist](../tasks/todo.md) và [bằng chứng M4](../tasks/evidence/m4.md). Checkpoint M4 còn chờ independent review, LLM thật và Windows; chưa có số liệu chứng minh Agent tốt hơn baseline.
 
 ## Cài đặt bằng conda
 
@@ -17,7 +19,7 @@ python -m pip install -r requirements-dev.lock
 
 Windows: dùng **Anaconda Prompt** hoặc shell đã chạy `conda init`, sau đó dùng cùng lệnh `conda activate apitesting`, `cd tool/backend` và `python -m pip install -r requirements-dev.lock`. Nếu chưa có môi trường: `conda create -n apitesting python=3.12`, rồi activate. Cài runtime bằng `requirements.lock` nếu không cần pytest/ruff. Không cài riêng `requirements.txt` khi cần tái lập chính xác bản dependency.
 
-`requirements.txt` là danh sách trực tiếp; `requirements.lock` khóa dependency runtime, `requirements-dev.lock` khóa bản phát triển. M3 dùng các dependency đã khóa, không cần cài thêm package Python. `requirements-llm.txt` là đầu vào cho tích hợp LLM ở T25, chưa cần cài cho M3. Khi cập nhật dependency, dùng `pip-compile` trong conda Python 3.12 và chạy lại test trước khi thay lockfile.
+`requirements.txt` là danh sách trực tiếp; `requirements.lock` khóa dependency runtime, `requirements-dev.lock` khóa bản phát triển. Cài lại lockfile sau khi cập nhật repo để có `python-dotenv` cho cơ chế tự nạp `.env`. `requirements-llm.txt` tham chiếu runtime lock; adapter dùng `httpx`, không yêu cầu SDK bổ sung. Khi cập nhật dependency, dùng `pip-compile` trong conda Python 3.12 và chạy lại test trước khi thay lockfile.
 
 ## Chạy API, UI và kiểm tra storage
 
@@ -48,9 +50,9 @@ conda activate apitesting
 python -m app.worker --check
 ```
 
-Lệnh `--check` tạo/kiểm `tool/data/tool.sqlite` và `checkpoints.sqlite`, rồi thoát. Để xử lý lượt chạy của UI, mở terminal conda tại `tool/backend` và chạy **`python -m app.worker`**. Dùng `--once` để xử lý tối đa một job. Chỉ một worker được giữ lock cùng lúc; worker mới kiểm tra journal trước khi tiếp tục job bị gián đoạn. `APITEST_DATA_DIR` có thể đặt qua biến môi trường (đường dẫn tuyệt đối được khuyến nghị); `.env.example` chỉ là mẫu, ứng dụng chưa tự đọc `.env`. Data, artifact, secret và build output đã được gitignore.
+Lệnh `--check` tạo/kiểm `tool/data/tool.sqlite` và `checkpoints.sqlite`, rồi thoát. Để xử lý lượt chạy của UI, mở terminal conda tại `tool/backend` và chạy **`python -m app.worker`**. Dùng `--once` để xử lý tối đa một job. Chỉ một worker được giữ lock cùng lúc; worker mới kiểm tra journal trước khi tiếp tục job bị gián đoạn. Tại `tool/backend`, chạy `cp .env.example .env` rồi sửa cấu hình; API/worker/CLI tự nạp file này khi khởi động, không phụ thuộc thư mục gọi lệnh. Biến môi trường đã export được ưu tiên. `APITEST_DATA_DIR` nên dùng đường dẫn tuyệt đối khi đổi mặc định. Khởi động lại API/worker sau khi sửa `.env`. Data, artifact, secret và build output đã được gitignore.
 
-Docker là tùy chọn: tại `tool`, chạy `docker compose up --build api worker`; `docker compose run --rm worker python -m app.worker --check` kiểm storage. API/worker dùng chung `/data`. Cấu hình Compose đã được kiểm tra cú pháp; Docker build/E2E chưa được xác nhận. Profile loopback do lệnh `serve` bên dưới tạo dành cho API/worker chạy trực tiếp bằng conda trên host; khi dùng container, cần profile host/IP phù hợp với mạng container. Compose của tool không cài QAirline.
+Docker là tùy chọn: tại `tool`, chạy `docker compose up --build api worker`; `docker compose run --rm worker python -m app.worker --check` kiểm storage. API/worker dùng chung `/data`; mở UI nhúng ở `http://127.0.0.1:8111`. M4 đã kiểm image build và API/worker/UI trên storage mới trong Linux container. Profile loopback do lệnh `serve` bên dưới tạo dành cho API/worker chạy trực tiếp bằng conda trên host; khi dùng container, cần profile host/IP phù hợp với mạng container. Compose của tool không cài QAirline hoặc môi trường Docker/Node để reset QAirline; hướng dẫn thực nghiệm dùng conda trên host.
 
 ## Kiểm tra spec và môi trường QAirline
 

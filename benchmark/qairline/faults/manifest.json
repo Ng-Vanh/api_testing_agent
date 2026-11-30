@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "review": "draft",
+  "faults": [
+    {"id": "booking-price", "operation_id": "createBooking", "trigger": "valid economy booking", "expected": "passengerCount multiplied by selected fare", "mutation": "stored and returned totalPrice increased by 100", "review": "draft"},
+    {"id": "cancel-seats", "operation_id": "deleteBooking", "trigger": "cancel an existing booking", "expected": "seats increase by cancelled passengerCount", "mutation": "undo the seat restoration after successful cancellation", "review": "draft"},
+    {"id": "passenger-shape", "operation_id": "listPassengers", "trigger": "list seeded passengers", "expected": "JSON array conforming to OpenAPI", "mutation": "wrap array in a passengers object", "review": "draft"}
+  ],
+  "implementation": "tool/fixtures/qairline-mutants.cjs",
+  "verify_command": "conda activate apitesting; cd tool/backend; python -m scripts.verify_m4_faults",
+  "note": "Never provide this manifest or verification labels to the generation engine. Independent review is required before formal Defect Detection Rate."
+}

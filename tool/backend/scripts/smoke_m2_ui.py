@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import ExitStack
 from pathlib import Path
 from urllib.request import urlopen
 from uuid import uuid4
@@ -34,11 +35,15 @@ def stop(process):
             process.wait()
 
 
-def main(milestone="m2"):
+def main(milestone="m2", extra_setup=None):
     directory = DATA_DIR / (milestone + "-browser-" + uuid4().hex[:8])
     api_port, ui_port = free_port(), free_port()
     children = []
-    with IsolatedQAirline(directory) as environment, tempfile.TemporaryFile() as log:
+    with (
+        IsolatedQAirline(directory) as environment,
+        tempfile.TemporaryFile() as log,
+        ExitStack() as extras,
+    ):
         env = {
             **os.environ,
             "APITEST_DATA_DIR": str(directory),
@@ -48,6 +53,8 @@ def main(milestone="m2"):
             "APITEST_UI_ORIGIN": f"http://127.0.0.1:{ui_port}",
             "CHROME_BIN": os.getenv("CHROME_BIN") or shutil.which("google-chrome") or "",
         }
+        if extra_setup:
+            env.update(extras.enter_context(extra_setup(directory)))
         node, npm = shutil.which("node"), shutil.which("npm")
         vite = TOOL / "frontend/node_modules/vite/bin/vite.js"
         try:

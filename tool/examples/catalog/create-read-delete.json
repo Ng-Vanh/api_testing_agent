@@ -1,0 +1,8 @@
+{
+  "case_id": "catalog-create-read-delete",
+  "steps": [
+    {"step_id": "add", "role": "action", "operation_id": "addProduct", "capture": {"number": "/number"}},
+    {"step_id": "fetch", "role": "observation", "operation_id": "fetchProduct", "depends_on": ["add"], "bindings": {"path.number": "add.number"}},
+    {"step_id": "remove", "role": "cleanup", "operation_id": "removeProduct", "depends_on": ["add"], "bindings": {"path.number": "add.number"}}
+  ]
+}

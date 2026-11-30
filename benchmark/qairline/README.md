@@ -166,3 +166,13 @@ Khi đó cập nhật riêng oracle của obligation đã duyệt, chẳng hạn
 ```
 
 Nếu backend **fail** một oracle đã được xác nhận là đúng, vẫn có thể phê duyệt oracle và ghi nhận ứng viên lỗi. Nếu chính quy tắc mong đợi còn tranh cãi, giữ `draft`. Sau mỗi lần sửa dataset, chạy `node benchmark/qairline/catalog.test.js`; kiểm tra này xác nhận cấu trúc và tham chiếu, **không thay thế** việc duyệt nghiệp vụ hoặc chạy thử.
+
+### 5. Công cụ hỗ trợ review và chấm đã có ở M4
+
+Tại `tool/backend`, dùng `conda activate apitesting`, chạy `python -m scripts.verify_m4_reference`. Verifier dùng backend/MongoDB tạm riêng và reset từng sample; tạo `data/m4-reference-<id>/reference-review/<obligation-id>.json`, gồm request/response đã che secret, snapshot, version và sample hash. `--limit 0` chỉ chạy hai scenario. Không dùng DB ứng dụng đang chạy để reset.
+
+Đã thực thi 76 nghĩa vụ core và hai scenario; **tất cả oracle vẫn draft**. Ba nghĩa vụ có sai khác so với expected đề xuất và một scenario failed-transfer cũng khác; reviewer phải đối chiếu yêu cầu trước khi kết luận. [Chỉ mục evidence](../../tasks/evidence/m4-review-index.json) và [bằng chứng M4](../../tasks/evidence/m4.md) phân biệt rõ quan sát với phê duyệt.
+
+Reviewer độc lập dùng `python -m app.benchmark.review --help` sau khi thực sự đọc bằng chứng. Lệnh kiểm sample hash và người review, sao chép evidence vào catalog, ghi `approved_by`, `approved_at`, `verification_evidence`, `definition_sha256`; không tự chạy trong verifier hoặc engine. Sample đã sửa cần review lại, không tái dùng evidence cũ.
+
+`python -m app.cli evaluate --help` chấm report sau run bằng semantic target; chỉ approved-ready vào mẫu số, thiếu nhãn trả `null`. Generator không đọc catalog này. Fault pack ở [faults/manifest.json](faults/manifest.json) có ba mutant đã kiểm đối chứng, vẫn draft; xác nhận injection không đồng nghĩa agent đã phát hiện lỗi. Hướng dẫn cấu hình, mapping evidence, công thức metric và thực nghiệm: [M4 evaluation](../../tool/docs/m4-evaluation.md).

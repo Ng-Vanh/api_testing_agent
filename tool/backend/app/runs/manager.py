@@ -34,7 +34,8 @@ SAFE_ID = re.compile(r"^[a-zA-Z0-9_-]{1,100}$")
 
 
 class Manager:
-    def __init__(self, directory=DATA_DIR, *, profiles_dir=None):
+    def __init__(self, directory=DATA_DIR, *, profiles_dir=None, case_observer=None):
+        self.case_observer = case_observer
         self.directory = Path(directory).resolve()
         self.profiles_dir = Path(
             profiles_dir or os.getenv("APITEST_PROFILES_DIR", self.directory / "profiles")
@@ -56,7 +57,8 @@ class Manager:
         return value
 
     def profiles(self):
-        result = {"qairline-local": TOOL / "examples/qairline/profile.json"}
+        builtin = TOOL / "examples/qairline/profile.json"
+        result = {"qairline-local": builtin} if builtin.is_file() else {}
         if self.profiles_dir.exists():
             result.update(
                 {p.stem: p for p in self.profiles_dir.glob("*.json") if SAFE_ID.fullmatch(p.stem)}
@@ -141,7 +143,12 @@ class Manager:
             rows = db.execute(
                 "SELECT payload FROM runtime WHERE id LIKE 'spec:%' ORDER BY rowid DESC"
             ).fetchall()
-        return [{"id": "qairline", "name": "QAirline OpenAPI"}, *[json.loads(r[0]) for r in rows]]
+        builtins = (
+            [{"id": "qairline", "name": "QAirline OpenAPI"}]
+            if (REPO / "QAirline/specs/qairline_openapi.json").is_file()
+            else []
+        )
+        return [*builtins, *[json.loads(r[0]) for r in rows]]
 
     def describe_spec(self, identifier):
         endpoints = analyze(self.spec_path(identifier))
@@ -154,9 +161,16 @@ class Manager:
             "dependencies": dependency_edges(endpoints),
         }
 
-    def scenarios(self):
-        folder = TOOL / "examples/scenarios"
-        return {p.stem: p for p in folder.glob("*.json")} if folder.exists() else {}
+    def scenarios(self, spec_id=None):
+        result = {}
+        if spec_id in (None, "qairline"):
+            folder = TOOL / "examples/scenarios"
+            result.update({p.stem: p for p in sorted(folder.glob("*.json"))})
+        if spec_id:
+            self.identifier(spec_id)
+            folder = self.directory / "scenarios" / spec_id
+            result.update({p.stem: p for p in sorted(folder.glob("*.json"))})
+        return result
 
     def suite_catalog(self, spec_id, profile, options):
         endpoints = analyze(self.spec_path(spec_id))
@@ -165,7 +179,7 @@ class Manager:
             raise ValueError("Unknown suite operation")
         scenarios = []
         for key in options.scenario_ids:
-            path = self.scenarios().get(self.identifier(key))
+            path = self.scenarios(spec_id).get(self.identifier(key))
             if not path:
                 raise ValueError("Unknown suite scenario")
             plan = ExecutionPlan.model_validate_json(path.read_text(encoding="utf-8"))
@@ -236,7 +250,12 @@ class Manager:
         spec, digest = self.snapshot_spec(self.spec_path(spec_id))
         endpoints = analyze(spec)
         options = SuiteOptions.model_validate(suite) if suite is not None else None
+        llm_config = None
         if options:
+            if options.mode != "schema-only":
+                from app.adapters.llm import LLMConfig
+
+                llm_config = LLMConfig.from_env().model_dump()
             if operation_id or scenario_id or plan:
                 raise ValueError("Choose suite, operation or scenario")
             if options.reset_before_run and not (
@@ -245,7 +264,7 @@ class Manager:
                 raise PermissionError("Reset requires an owned isolated profile")
             _, suite_scenarios, _ = self.suite_catalog(spec_id, profile, options)
         if scenario_id:
-            path = self.scenarios().get(self.identifier(scenario_id))
+            path = self.scenarios(spec_id).get(self.identifier(scenario_id))
             if path is None:
                 raise KeyError("Unknown scenario")
             plan = ExecutionPlan.model_validate_json(path.read_text(encoding="utf-8"))
@@ -272,6 +291,7 @@ class Manager:
             "spec_id": spec_id,
             "profile_id": profile_id,
             "replay_of": replay_of,
+            "llm_config": llm_config,
         }
         if redact(payload) != payload:
             raise ValueError(
@@ -283,11 +303,12 @@ class Manager:
             base_url=profile.base_url,
             versions={
                 "python": platform.python_version(),
-                "tool": "M3",
+                "tool": "M4",
                 "target": profile.target_version or "unknown",
             },
             config_snapshot=payload["profile"],
             seed=options.seed if options else 0,
+            mode=options.mode if options else "schema-only",
         )
         with self.store.connect() as db:
             db.execute(
@@ -389,6 +410,8 @@ class Manager:
             "cases": latest_cases(self.store, run_id),
             "coverage": coverage,
             "defects": self.store.records(run_id, "defect"),
+            "benchmark_available": job.get("payload", {}).get("spec_id") == "qairline"
+            or bool(os.getenv("APITEST_BENCHMARK_DIR")),
             "decisions": self.store.records(run_id, "decision"),
             "replay_available": bool(
                 job.get("payload", {}).get("suite", {})
@@ -538,6 +561,8 @@ class Manager:
                         ],
                         cancelled=cancelled,
                         replay=replay_context,
+                        model_config=payload.get("llm_config"),
+                        observer=self.case_observer,
                     )
                 if payload["plan"]:
                     return run_scenario(

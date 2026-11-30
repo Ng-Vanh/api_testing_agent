@@ -180,10 +180,10 @@ Agent chỉ nhận OpenAPI và cấu hình chạy. [Benchmark QAirline](../../be
 | Đã có | Còn thiếu trước khi đo chính thức |
 |---|---|
 | Backend QAirline và hướng dẫn chạy local; OpenAPI cho 48 operation | Sửa/duyệt các `contract_gap` giữa OAS và response thực tế |
-| Bộ seed có importer và dữ liệu mẫu | Lệnh reset DB cô lập trước từng run; kiểm soát scheduler và ngày bay |
-| Benchmark 48 dataset + hai scenario, kiểm tra cấu trúc catalog | Duyệt oracle `draft`, tạo fixture còn thiếu và runner chấm `coverage_target` |
-| Tài liệu thiết kế phương pháp/paper; M0/M1 có CLI `spec/preflight/run/show`, LangGraph một ca GET, executor, contract validator, SQLite/JSONL và report | Scenario/data generation đầy đủ, coverage/planner thích nghi, web API/UI quản lý run, benchmark evaluator và baseline |
-| Backend tool cổng 8111; M3 có sinh ca/intent, planner xác định, oracle có nguồn, coverage runtime, replay và UI; 68 test backend + 8 test Chrome đạt | M4 tiếp tục ground truth/benchmark/LLM; T01 còn Windows; xem [bằng chứng M3](../../tasks/evidence/m3.md) |
+| Bộ seed/importer; adapter MongoDB cô lập reset từng run, scheduler tắt và clock kiểm soát | Xác minh trên Windows; bảo đảm thành viên thực nghiệm dùng môi trường cô lập |
+| Benchmark 48 dataset + hai scenario; M4 đã chạy 76 core và hai scenario, có review pack/hash và evaluator semantic độc lập | Duyệt oracle draft, xử lý ba sai khác core và một scenario, review ba mutant đối chứng trước khi đo chính thức |
+| CLI/Web API/UI dùng chung engine: sinh ca, intent guard, scenario/capture/cleanup, coverage runtime, replay, SQLite/JSONL/report; API cổng 8111 | Mở rộng oracle theo nghiệp vụ target khác khi cần; không bảo đảm bao phủ mọi logic chỉ bằng OpenAPI |
+| M4 có LLM optional/one-shot, budget/output guard, Catalog API độc lập và Docker chứa UI; 11 test Chrome đạt | LLM provider thật chưa cấu hình; harness mới chạy 3 schema-only, 6 LLM unavailable; Windows fresh install chưa xác minh. Xem [bằng chứng M4](../../tasks/evidence/m4.md) |
 
 Vì `import-seed.sh` chỉ thêm bản ghi thiếu, **không dùng nó như lệnh reset**. Việc duyệt oracle phải phân biệt hành vi backend hiện tại với yêu cầu mong muốn; một ca làm backend fail vẫn có thể có oracle đúng.
 

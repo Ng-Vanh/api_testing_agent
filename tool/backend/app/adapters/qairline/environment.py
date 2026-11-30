@@ -166,7 +166,10 @@ def reset(
 
 
 class IsolatedQAirline:
-    def __init__(self, directory=DATA_DIR, clock=None):
+    def __init__(self, directory=DATA_DIR, clock=None, *, mutant=None):
+        if mutant not in (None, "booking-price", "cancel-seats", "passenger-shape"):
+            raise ValueError("Unknown controlled test mutant")
+        self.mutant = mutant
         self.directory = Path(directory)
         self.clock = (
             clock
@@ -214,6 +217,12 @@ class IsolatedQAirline:
                 "base_url": f"http://127.0.0.1:{port}",
                 "source_digest": source_digest(),
             }
+            if self.mutant:
+                preload = REPO / "tool/fixtures/qairline-mutants.cjs"
+                self.manifest["mutant"] = self.mutant
+                self.manifest["source_digest"] = hashlib.sha256(
+                    (self.manifest["source_digest"] + self.mutant + preload.read_text()).encode()
+                ).hexdigest()
             folder = self.directory / "environments"
             folder.mkdir(parents=True, exist_ok=True)
             (folder / f"{self.identifier}.json").write_text(
@@ -226,9 +235,20 @@ class IsolatedQAirline:
                 "MONGO_URI": self.manifest["mongo_uri"],
                 "PORT": str(port),
                 "QAIRLINE_SCHEDULER_ENABLED": "false",
+                "APITEST_ENVIRONMENT_ID": self.identifier,
+                "APITEST_ISOLATED_MONGO_VERIFIED": "true",
             }
+            command = ["node", "server.js"]
+            if self.mutant:
+                env["APITEST_MUTANT_ID"] = self.mutant
+                command = [
+                    "node",
+                    "--require",
+                    str(REPO / "tool/fixtures/qairline-mutants.cjs"),
+                    "server.js",
+                ]
             self.backend = subprocess.Popen(
-                ["node", "server.js"],
+                command,
                 cwd=REPO / "QAirline/backend",
                 env=env,
                 stdout=self.log,

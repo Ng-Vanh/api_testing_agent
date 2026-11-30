@@ -1,5 +1,9 @@
 services:
   api:
+    environment:
+      APITEST_LLM_MODEL: ${APITEST_LLM_MODEL:-}
+      APITEST_LLM_BASE_URL: ${APITEST_LLM_BASE_URL:-https://api.openai.com/v1}
+      APITEST_LLM_API_KEY: ${APITEST_LLM_API_KEY:-}
     build:
       context: ..
       dockerfile: tool/backend/Dockerfile
@@ -8,6 +12,10 @@ services:
     volumes:
       - ./data:/data
   worker:
+    environment:
+      APITEST_LLM_MODEL: ${APITEST_LLM_MODEL:-}
+      APITEST_LLM_BASE_URL: ${APITEST_LLM_BASE_URL:-https://api.openai.com/v1}
+      APITEST_LLM_API_KEY: ${APITEST_LLM_API_KEY:-}
     build:
       context: ..
       dockerfile: tool/backend/Dockerfile

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { api } from '../api/client';
 import SuiteResults from './SuiteResults';
+import BenchmarkResults from './BenchmarkResults';
 import { Badge } from './Badge';
 export { Badge } from './Badge';
 
@@ -46,6 +47,7 @@ export default function RunDetail({ detail, report, error, onSelectRun }) {
       <div><span>Bước đã xử lý</span><strong>{detail.steps.length || detail.traces.filter(t => t.delivery === 'response_received').length}</strong></div><div><span>Kết luận</span><strong><Badge value={report?.verdict} /></strong></div></div>
     {report?.reasons.map((reason, i) => <p className="notice" key={i}>{reason}</p>)}
     <SuiteResults detail={detail} report={report} filters={filters} setFilters={setFilters} onSelectRun={onSelectRun} />
+    <BenchmarkResults detail={detail} report={report} />
     {detail.steps.length > 0 && <><h3>Các bước trong kịch bản</h3><ol className="steps">{detail.steps.map(step =>
       <li key={step.step_id}><span><small>{roles[step.role]}</small><code>{step.step_id}</code></span><Badge value={step.verdict} />
         {step.reason && <p>{step.reason}</p>}</li>)}</ol></>}

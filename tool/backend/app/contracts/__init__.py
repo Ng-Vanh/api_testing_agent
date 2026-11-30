@@ -57,6 +57,9 @@ class SuiteOptions(Contract):
     max_cases: int = Field(default=30, ge=1, le=500)
     seed: int = 0
     reset_before_run: bool = False
+    mode: Literal["schema-only", "agent-assisted", "one-shot-llm"] = "schema-only"
+    llm_max_calls: int = Field(default=10, ge=1, le=100)
+    llm_token_budget: int = Field(default=16000, ge=1000, le=200000)
 
 
 class BusinessRule(Contract):
@@ -184,7 +187,7 @@ class RunManifest(Contract):
     run_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,100}$")
     spec_digest: str
     base_url: str
-    mode: Literal["schema-only", "agent-assisted"] = "schema-only"
+    mode: Literal["schema-only", "agent-assisted", "one-shot-llm"] = "schema-only"
     seed: int = 0
     status: Literal["queued", "running", "completed", "failed", "cancelled"] = "queued"
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))

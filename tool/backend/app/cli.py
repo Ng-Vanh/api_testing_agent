@@ -41,6 +41,11 @@ def main():
     enqueue.add_argument("--max-cases", type=int, default=30)
     enqueue.add_argument("--seed", type=int, default=0)
     enqueue.add_argument("--reset-before-run", action="store_true")
+    enqueue.add_argument(
+        "--mode", choices=["schema-only", "agent-assisted", "one-shot-llm"], default="schema-only"
+    )
+    enqueue.add_argument("--llm-max-calls", type=int, default=10)
+    enqueue.add_argument("--llm-token-budget", type=int, default=16000)
     enqueue.add_argument("--output", type=Path, default=DATA_DIR)
     cancel = commands.add_parser("cancel", help="Request cancellation of a queued/worker run")
     cancel.add_argument("run_id")
@@ -52,6 +57,16 @@ def main():
     )
     replay.add_argument("run_id")
     replay.add_argument("--output", type=Path, default=DATA_DIR)
+    evaluation = commands.add_parser(
+        "evaluate", help="Evaluate against approved independent benchmark labels"
+    )
+    evaluation.add_argument("run_id")
+    evaluation.add_argument("--benchmark", type=Path, required=True)
+    evaluation.add_argument("--spec", type=Path, required=True)
+    evaluation.add_argument("--observations", type=Path)
+    evaluation.add_argument("--faults", type=Path)
+    evaluation.add_argument("--scope", choices=["core", "all"], default="core")
+    evaluation.add_argument("--output", type=Path, default=DATA_DIR)
     args = parser.parse_args()
     try:
         if args.command == "spec":
@@ -92,6 +107,9 @@ def main():
                     "max_cases": args.max_cases,
                     "seed": args.seed,
                     "reset_before_run": args.reset_before_run,
+                    "mode": args.mode,
+                    "llm_max_calls": args.llm_max_calls,
+                    "llm_token_budget": args.llm_token_budget,
                 }
                 if args.suite
                 else None,
@@ -101,6 +119,19 @@ def main():
             print(
                 json.dumps({"run_id": Manager(args.output).replay(args.run_id), "status": "queued"})
             )
+        elif args.command == "evaluate":
+            from app.benchmark.service import evaluate_run
+
+            result = evaluate_run(
+                args.output,
+                args.run_id,
+                spec_path=args.spec,
+                catalog_root=args.benchmark,
+                observations=json.loads(args.observations.read_text()) if args.observations else {},
+                faults=json.loads(args.faults.read_text()) if args.faults else [],
+                scope=args.scope,
+            )
+            print(json.dumps(result, ensure_ascii=False, indent=2))
         elif args.command == "cancel":
             print(
                 json.dumps(Manager(args.output).cancel(args.run_id), ensure_ascii=False, indent=2)

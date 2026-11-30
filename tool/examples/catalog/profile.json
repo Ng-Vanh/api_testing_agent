@@ -1,0 +1,9 @@
+{
+  "base_url": "http://127.0.0.1:5111",
+  "allowed_origins": ["http://127.0.0.1:5111"],
+  "allowed_ips": ["127.0.0.1"],
+  "probe_path": "/health",
+  "allow_writes": true,
+  "request_budget": 100,
+  "max_cases": 40
+}

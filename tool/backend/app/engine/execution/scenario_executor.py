@@ -23,6 +23,7 @@ def execute_scenario(
     *,
     cancelled: Callable[[], bool] = lambda: False,
     scope_steps: bool = False,
+    observer=None,
 ):
     registry = ResourceRegistry(profile.fixtures)
     definitions = {e.operation_id: e for e in endpoints}
@@ -134,6 +135,25 @@ def execute_scenario(
                     limited = profile.model_copy(
                         update={"timeout_seconds": min(profile.timeout_seconds, remaining)}
                     )
+                    observe = (
+                        observer
+                        and step.role == "action"
+                        and (
+                            not plan.intent_target
+                            or endpoint.operation_id == plan.intent_target.operation_id
+                        )
+                    )
+                    observation = {
+                        "run_id": run_id,
+                        "case_id": plan.case_id,
+                        "step_id": journal_id,
+                        "operation_id": endpoint.operation_id,
+                        "request": request.model_dump(mode="json"),
+                    }
+                    if observe:
+                        from app.storage import redact
+
+                        observer("before", redact(observation))
                     trace = execute(
                         request,
                         limited,
@@ -143,6 +163,10 @@ def execute_scenario(
                         store=store,
                     )
                     view = public_trace(trace)
+                    if observe:
+                        observer(
+                            "after", {**observation, "request": view["request"], "trace": view}
+                        )
                     outcome["traces"] = [view]
                     checked = endpoint.model_copy(
                         update={

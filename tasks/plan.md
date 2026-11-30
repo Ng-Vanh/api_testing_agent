@@ -1,6 +1,6 @@
 # Kế hoạch triển khai chi tiết API Testing Tool
 
-Trạng thái: **M0/M1 đã kiểm chứng local Linux; M2 hoàn thành queue/worker, môi trường cô lập và scenario có recovery; M3 hoàn thành T15–T21 với sinh ca, oracle, coverage, replay và UI** (2026-11-30). Tổng 20/28 bước; T01 còn xác minh cài mới trên Windows, M4 còn ground truth/benchmark/LLM. Xem [bằng chứng M0](evidence/m0.md), [M1](evidence/m1.md), [M2](evidence/m2.md) và [M3](evidence/m3.md). Tài liệu này chia [thiết kế và phạm vi sản phẩm](../docs/research/04-api-testing-method-and-build-plan.md) thành các bước code có thể kiểm tra. Cập nhật tiến độ tại [todo.md](todo.md); chỉ đánh dấu xong khi đạt tiêu chí và lưu bằng chứng. Không sửa hoặc thay thế [`plan.md` nghiên cứu ở gốc repo](../plan.md).
+Trạng thái (2026-11-30): **M0–M3 đã kiểm chứng Linux; M4 đã triển khai evaluator, LLM tùy chọn, API độc lập, reference/mutant verifier, harness thực nghiệm và đóng gói**. Tổng 23/28 bước; T01/T28 còn Windows, T22/T23 còn review độc lập, T27 còn model thật và nhãn approved. Chưa đóng checkpoint M4. Xem [bằng chứng M0](evidence/m0.md), [M1](evidence/m1.md), [M2](evidence/m2.md), [M3](evidence/m3.md), [M4](evidence/m4.md) và [hướng dẫn M4](../tool/docs/m4-evaluation.md). Tài liệu này chia [thiết kế và phạm vi sản phẩm](../docs/research/04-api-testing-method-and-build-plan.md) thành các bước code có thể kiểm tra. Cập nhật tiến độ tại [todo.md](todo.md); chỉ đánh dấu xong khi đạt tiêu chí và lưu bằng chứng. Không sửa hoặc thay thế [`plan.md` nghiên cứu ở gốc repo](../plan.md).
 
 ## 1. Phạm vi và quyết định kỹ thuật
 
@@ -166,6 +166,8 @@ Lệnh bên dưới là **hợp đồng lệnh dự kiến**, được tạo và
 
 ### M4 — Benchmark, AI Agent và đánh giá
 
+**Triển khai hiện tại:** `app/benchmark/`, `app/adapters/llm.py`, `app/orchestration/assistance.py`, `fixtures/catalog_api.py` và `backend/scripts/*m4*.py`. T24–T26 đạt kiểm thử implementation; các phụ thuộc nhãn T22/T23 vẫn cần trước phép đo QAirline chính thức. Reference đã chạy 76 sample + 2 scenario, không tự duyệt. Harness chỉ có ba lượt schema-only thật; không có số liệu LLM giả định. Chi tiết gate còn mở tại [todo](todo.md) và [evidence M4](evidence/m4.md).
+
 #### T22. Duyệt ground truth QAirline và fixture
 
 **Phụ thuộc:** T09, T18. **Phạm vi file:** `benchmark/qairline/`, fixture QAirline và bằng chứng review. Hiện có **34 file core với 76 nghĩa vụ đều `draft`**, cùng hai scenario `draft`; đối chiếu từng expected với spec, source, nghiệp vụ và backend trên DB reset. Duyệt chéo theo [quy trình benchmark](../benchmark/qairline/README.md); mục chưa đủ chứng cứ để `draft`/`needs_fixture` với lý do.
@@ -198,7 +200,7 @@ Lệnh bên dưới là **hợp đồng lệnh dự kiến**, được tạo và
 
 #### T27. Baseline, ablation và thực nghiệm
 
-**Phụ thuộc:** T21, T24–T26. **Phạm vi file:** `tool/scripts/`, cấu hình thí nghiệm, báo cáo kết quả. Cùng spec, DB reset/seed, model/prompt version, seed và ngân sách cho `schema-only`, One-shot LLM, full Agent; thêm `Full - dependency graph` và `Full - feedback` nếu muốn quy công riêng. Chạy tối thiểu ba lần mỗi nhánh.
+**Phụ thuộc:** T21, T24–T26. **Phạm vi file:** `tool/backend/scripts/`, cấu hình thí nghiệm, báo cáo kết quả. Cùng spec, DB reset/seed, model/prompt version, seed và ngân sách cho `schema-only`, One-shot LLM, full Agent; thêm `Full - dependency graph` và `Full - feedback` nếu muốn quy công riêng. Chạy tối thiểu ba lần mỗi nhánh.
 
 **Hoàn thành khi:** năm metric có mẫu số, dữ liệu gốc, trung vị/độ biến thiên; kết luận chỉ dựa trên nhãn approved; trường hợp không so được được nêu rõ. **Kiểm tra:** một lệnh sinh lại bảng số từ run artifact; đối chiếu thủ công một sample mỗi metric.
 

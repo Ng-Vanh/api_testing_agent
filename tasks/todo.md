@@ -1,13 +1,13 @@
 # Checklist tiến độ API Testing Tool
 
-Nguồn chi tiết và tiêu chí kiểm tra: [plan.md](plan.md). M0/M1 đã được kiểm chứng Linux; M2 có queue/worker và scenario an toàn; M3 đã chốt sinh ca, oracle, coverage, replay và UI. T01 vẫn chờ xác nhận cài mới trên Windows trực tiếp; ground truth/LLM/benchmark độc lập tiếp tục ở M4. Với mỗi Txx, điền `owner`, liên kết PR/commit hoặc file, lệnh kiểm tra và kết quả vào ô **evidence** trước khi đánh dấu `[x]`. Một checkpoint chỉ được đánh dấu khi các bước phụ thuộc và luồng thật tương ứng đã đạt.
+Nguồn chi tiết và tiêu chí kiểm tra: [plan.md](plan.md). M0–M3 đã kiểm chứng Linux. M4 có evaluator, adapter LLM và API độc lập; đã chạy reference/mutant và đóng gói Linux. Còn chờ reviewer độc lập, thực nghiệm model thật và Windows nên chưa đóng M4. Với mỗi Txx, điền `owner`, liên kết PR/commit hoặc file, lệnh kiểm tra và kết quả vào ô **evidence** trước khi đánh dấu `[x]`. Một checkpoint chỉ được đánh dấu khi các bước phụ thuộc và luồng thật tương ứng đã đạt.
 
 | Trường theo dõi | Giá trị |
 |---|---|
 | Ngày bắt đầu | 2026-11-25 |
 | Phiên bản Python | conda apitesting — Python 3.12.16 |
 | Tổng bước | 28 |
-| Đã hoàn thành | 20/28 (T02–T21); T01 đã code/test Linux, chờ kiểm tra Windows |
+| Đã hoàn thành | 23/28 (T02–T21, T24–T26); T01, T22, T23, T27, T28 còn gate nghiệm thu |
 | Người điều phối | Chưa gán |
 
 ## M0 — Khung sản phẩm và hợp đồng
@@ -49,14 +49,14 @@ Nguồn chi tiết và tiêu chí kiểm tra: [plan.md](plan.md). M0/M1 đã đ�
 
 ## M4 — Ground truth, AI Agent và đánh giá
 
-- [ ] **T22** Duyệt 76 nghĩa vụ core + 2 scenario, bổ sung fixture — phụ thuộc: T09, T18; owner: ___; reviewer: ___; evidence: ___
-- [ ] **T23** Tập lỗi chuẩn ít nhất 3 lỗi để đo detection — phụ thuộc: T09, T18, T22; owner: ___; reviewer: ___; evidence: ___
-- [ ] **T24** Benchmark Evaluator độc lập, 5 metric — phụ thuộc: T20, T22, T23; owner: ___; evidence: ___
-- [ ] **T25** Agent-assisted, LLM feedback có giới hạn — phụ thuộc: T17, T18; owner: ___; evidence: ___
-- [ ] **T26** OpenAPI local thứ hai, không adapter QAirline — phụ thuộc: T20; owner: ___; evidence: ___
-- [ ] **T27** Baseline/ablation, tối thiểu 3 lần lặp — phụ thuộc: T21, T24–T26; owner: ___; evidence: ___
-- [ ] **T28** Fresh install Linux/Windows, đóng gói và hướng dẫn — phụ thuộc: T21, T24–T27; owner: ___; evidence: ___
-- [ ] **Checkpoint M4:** hệ thống hoàn chỉnh, benchmark độc lập, kết quả và tài liệu có thể tái lập; evidence: ___
+- [ ] **T22** Duyệt 76 nghĩa vụ core + 2 scenario, bổ sung fixture — owner: Codex; reviewer: chưa gán; [evidence](evidence/m4.md); đã chạy 76 + 2, có review pack/hash và CLI approval, **chờ review độc lập**, approved=0.
+- [ ] **T23** Tập lỗi chuẩn ít nhất 3 lỗi để đo detection — owner: Codex; reviewer: chưa gán; [evidence](evidence/m4.md); ba mutant và đối chứng đã xác minh hiện diện; manifest oracle còn draft.
+- [x] **T24** Benchmark Evaluator độc lập, 5 metric — owner: Codex; [evidence](evidence/m4.md); matcher/dedup/abstention/integrity và API/CLI/UI đạt trên fixture approved; metric QAirline chính thức còn chờ T22/T23.
+- [x] **T25** Agent-assisted, LLM feedback có giới hạn — owner: Codex; [evidence](evidence/m4.md); typed proposal, budget, timeout, giữ negative và không sửa oracle; mock provider + HTTP target local đạt; model thật chờ T27.
+- [x] **T26** OpenAPI local thứ hai, không adapter QAirline — owner: Codex; [evidence](evidence/m4.md); Catalog 16 ca valid/invalid/boundary, binding integer/cleanup; không MongoDB/QAirline adapter; UI cùng engine đạt.
+- [ ] **T27** Baseline/ablation, tối thiểu 3 lần lặp — owner: Codex; [evidence](evidence/m4.md); harness/summary đã có, ba schema-only đã chạy; sáu lượt LLM unavailable; chưa có approved labels/số liệu so sánh.
+- [ ] **T28** Fresh install Linux/Windows, đóng gói và hướng dẫn — owner: Codex; [evidence](evidence/m4.md); Linux image build, API/worker/UI trên storage mới và tài liệu đạt; chờ Windows fresh install và gate T22/T23/T27.
+- [ ] **Checkpoint M4:** còn review độc lập, model thật và Windows; không coi số code/test đạt là hoàn tất các gate này. [Evidence](evidence/m4.md).
 
 ## Nhật ký kiểm tra
 
@@ -66,3 +66,4 @@ Nguồn chi tiết và tiêu chí kiểm tra: [plan.md](plan.md). M0/M1 đã đ�
 | 2026-11-25 | T06–T08, cổng 8111 | Codex | [Bằng chứng M1](evidence/m1.md) | CLI end-to-end và QAirline cô lập đạt PASS; API 8111/proxy 5173 đạt; T01 Windows vẫn mở. |
 | 2026-11-27 | T09–T14 | Codex | [Bằng chứng M2](evidence/m2.md) | 47 test backend, 5 test Chrome, build UI và smoke QAirline reset/Booking/recovery/cancel đạt; nghiệp vụ còn oracle UNKNOWN như thiết kế. |
 | 2026-11-30 | T15–T21 | Codex | [Bằng chứng M3](evidence/m3.md) | 68 test backend, 8 test Chrome, build; 16 ca Booking/60 request, thiếu ghế và replay đạt; chưa duyệt ground truth hoặc tích hợp LLM M4. |
+| 2026-11-30 | T22–T28 | Codex | [Bằng chứng M4](evidence/m4.md), [hướng dẫn](../tool/docs/m4-evaluation.md) | 91 test backend, 11 Chrome, build/lint/catalog/package đạt; T24–T26 xong implementation; reference 76 + 2 và 3 mutant đã chạy, còn review độc lập/LLM thật/Windows. |

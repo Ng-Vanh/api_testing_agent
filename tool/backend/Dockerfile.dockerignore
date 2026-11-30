@@ -6,8 +6,17 @@
 !tool/backend/app/**
 !tool/examples/
 !tool/examples/**
+!tool/frontend/
+!tool/frontend/**
+!benchmark/
+!benchmark/qairline/
+!benchmark/qairline/**
 !QAirline/
 !QAirline/specs/
 !QAirline/specs/**
 **/__pycache__/
 *.pyc
+**/node_modules/
+**/test-results/
+**/playwright-report/
+**/dist/
