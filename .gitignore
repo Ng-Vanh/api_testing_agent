@@ -29,6 +29,9 @@ env/
 .coverage
 .coverage.*
 coverage/
+# Runtime coverage engine is source code, not a test coverage artifact.
+!tool/backend/app/engine/coverage/
+!tool/backend/app/engine/coverage/*.py
 coverage.xml
 htmlcov/
 

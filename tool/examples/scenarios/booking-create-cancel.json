@@ -1,0 +1,217 @@
+{
+  "case_id": "booking-create-read-cancel",
+  "intent": "stateful",
+  "guards": [
+    {
+      "before_step": "create",
+      "left": "flight_before.seats",
+      "op": "ge",
+      "right": 1,
+      "intents": [
+        "valid",
+        "stateful"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "user",
+      "role": "setup",
+      "operation_id": "getUser",
+      "assertions": [
+        {
+          "assertion_id": "user.status",
+          "kind": "status",
+          "expected": [
+            200
+          ],
+          "oracle": {
+            "basis": "contract",
+            "source": "QAirline/specs/qairline_openapi.json#operationId=getUser"
+          }
+        }
+      ],
+      "bindings": {
+        "path.id": "fixture.user_id"
+      },
+      "capture": {
+        "id": "/_id"
+      }
+    },
+    {
+      "step_id": "flight_before",
+      "role": "setup",
+      "operation_id": "getFlight",
+      "assertions": [
+        {
+          "assertion_id": "flight_before.status",
+          "kind": "status",
+          "expected": [
+            200
+          ],
+          "oracle": {
+            "basis": "contract",
+            "source": "QAirline/specs/qairline_openapi.json#operationId=getFlight"
+          }
+        }
+      ],
+      "bindings": {
+        "path.id": "fixture.flight_id"
+      },
+      "capture": {
+        "id": "/_id",
+        "seats": "/flightClass/economy/seatsAvailable"
+      }
+    },
+    {
+      "step_id": "create",
+      "role": "action",
+      "operation_id": "createBooking",
+      "assertions": [
+        {
+          "assertion_id": "create.status",
+          "kind": "status",
+          "expected": [
+            201
+          ],
+          "oracle": {
+            "basis": "contract",
+            "source": "QAirline/specs/qairline_openapi.json#operationId=createBooking"
+          }
+        }
+      ],
+      "depends_on": [
+        "user",
+        "flight_before"
+      ],
+      "bindings": {
+        "body.userID": "user.id",
+        "body.flightID": "flight_before.id",
+        "body.passengerIDs": "fixture.passenger_ids"
+      },
+      "request_template": {
+        "body": {
+          "flightClass": "economy",
+          "passengerCount": 1
+        }
+      },
+      "capture": {
+        "id": "/booking/_id"
+      }
+    },
+    {
+      "step_id": "read",
+      "role": "observation",
+      "operation_id": "getBooking",
+      "assertions": [
+        {
+          "assertion_id": "read.status",
+          "kind": "status",
+          "expected": [
+            200
+          ],
+          "oracle": {
+            "basis": "contract",
+            "source": "QAirline/specs/qairline_openapi.json#operationId=getBooking"
+          }
+        }
+      ],
+      "depends_on": [
+        "create"
+      ],
+      "bindings": {
+        "path.id": "create.id"
+      }
+    },
+    {
+      "step_id": "cancel",
+      "role": "action",
+      "operation_id": "deleteBooking",
+      "assertions": [
+        {
+          "assertion_id": "cancel.status",
+          "kind": "status",
+          "expected": [
+            200
+          ],
+          "oracle": {
+            "basis": "contract",
+            "source": "QAirline/specs/qairline_openapi.json#operationId=deleteBooking"
+          }
+        }
+      ],
+      "depends_on": [
+        "read"
+      ],
+      "bindings": {
+        "path.id": "create.id"
+      }
+    },
+    {
+      "step_id": "flight_after",
+      "role": "observation",
+      "operation_id": "getFlight",
+      "assertions": [
+        {
+          "assertion_id": "flight_after.status",
+          "kind": "status",
+          "expected": [
+            200
+          ],
+          "oracle": {
+            "basis": "contract",
+            "source": "QAirline/specs/qairline_openapi.json#operationId=getFlight"
+          }
+        },
+        {
+          "assertion_id": "restored_seats",
+          "kind": "state",
+          "expected": "same seat count as before booking",
+          "oracle": {
+            "basis": "business_rule",
+            "source": "QAirline BookingController deleteBooking + method plan; pending independent review",
+            "approved": false
+          },
+          "parameters": {
+            "left": "flight_after.seats",
+            "right": "flight_before.seats"
+          }
+        }
+      ],
+      "depends_on": [
+        "cancel"
+      ],
+      "bindings": {
+        "path.id": "fixture.flight_id"
+      },
+      "capture": {
+        "seats": "/flightClass/economy/seatsAvailable"
+      }
+    },
+    {
+      "step_id": "cleanup",
+      "role": "cleanup",
+      "operation_id": "deleteBooking",
+      "assertions": [
+        {
+          "assertion_id": "cleanup.status",
+          "kind": "status",
+          "expected": [
+            200,
+            404
+          ],
+          "oracle": {
+            "basis": "contract",
+            "source": "QAirline/specs/qairline_openapi.json#operationId=deleteBooking"
+          }
+        }
+      ],
+      "depends_on": [
+        "create"
+      ],
+      "bindings": {
+        "path.id": "create.id"
+      }
+    }
+  ]
+}

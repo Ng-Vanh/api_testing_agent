@@ -1,0 +1,28 @@
+{
+  "case_id": "booking-insufficient-seats",
+  "intent": "invalid",
+  "guards": [{"before_step": "create", "left": "empty.seats", "op": "lt", "right": 1, "intents": ["invalid"]}],
+  "steps": [
+    {"step_id": "user", "role": "setup", "operation_id": "getUser", "bindings": {"path.id": "fixture.user_id"}},
+    {
+      "step_id": "flight_before", "role": "setup", "operation_id": "getFlight",
+      "depends_on": ["user"], "bindings": {"path.id": "fixture.flight_id"},
+      "capture": {"classes": "/flightClass", "price": "/flightClass/economy/price", "business": "/flightClass/business"}
+    },
+    {
+      "step_id": "empty", "role": "setup", "operation_id": "updateFlight", "depends_on": ["flight_before"],
+      "bindings": {"path.id": "fixture.flight_id"},
+      "request_template": {"body": {"flightClass": {"economy": {"price": "${flight_before.price}", "seatsAvailable": 0}, "business": "${flight_before.business}"}}},
+      "capture": {"seats": "/flight/flightClass/economy/seatsAvailable"}
+    },
+    {
+      "step_id": "create", "role": "action", "operation_id": "createBooking", "depends_on": ["empty"],
+      "request_template": {"body": {"userID": "${fixture.user_id}", "flightID": "${fixture.flight_id}", "flightClass": "economy", "passengerCount": 1, "passengerIDs": "${fixture.passenger_ids}"}},
+      "assertions": [{"assertion_id": "insufficient-seats", "kind": "status", "expected": [400], "oracle": {"basis": "business_rule", "source": "Proposed overbooking rejection policy; independent review pending", "approved": false}}]
+    },
+    {
+      "step_id": "restore", "role": "cleanup", "operation_id": "updateFlight", "depends_on": ["flight_before"],
+      "bindings": {"path.id": "fixture.flight_id", "body.flightClass": "flight_before.classes"}
+    }
+  ]
+}

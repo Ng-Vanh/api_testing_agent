@@ -1,13 +1,16 @@
 services:
   api:
-    build: ./backend
+    build:
+      context: ..
+      dockerfile: tool/backend/Dockerfile
     ports:
       - '127.0.0.1:8111:8111'
     volumes:
       - ./data:/data
-  worker-check:
-    build: ./backend
-    profiles: [storage-check]
-    command: [python, -m, app.worker, --check]
+  worker:
+    build:
+      context: ..
+      dockerfile: tool/backend/Dockerfile
+    command: [python, -m, app.worker]
     volumes:
       - ./data:/data

@@ -14,7 +14,7 @@ SPEC = Path(__file__).resolve().parents[3] / "QAirline/specs/qairline_openapi.js
 
 
 def test_health():
-    assert TestClient(app).get("/health").json()["status"] == "ok"
+    assert TestClient(app, base_url="http://127.0.0.1").get("/health").json()["status"] == "ok"
 
 
 def test_plan_roundtrip_and_ordered_binding():

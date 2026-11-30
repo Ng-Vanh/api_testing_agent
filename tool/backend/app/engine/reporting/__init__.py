@@ -4,10 +4,13 @@ import json
 from pathlib import Path
 
 from app.contracts import RunReport
+from app.engine.reporting.markdown import render_markdown
 from app.storage import Store
 
 
 def write_report(store: Store, report: RunReport) -> dict:
+    if report.operation_id == "generated-suite":
+        report.markdown_file = f"artifacts/{report.run.run_id}/report.md"
     payload = report.model_dump(mode="json")
     # Store performs the final redaction; use exactly that view for JSON export and stdout.
     store.append(report.run.run_id, "report", "final", payload)
@@ -16,6 +19,9 @@ def write_report(store: Store, report: RunReport) -> dict:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x", encoding="utf-8") as stream:
         json.dump(payload, stream, ensure_ascii=False, indent=2)
+    if payload.get("markdown_file"):
+        with (store.directory / payload["markdown_file"]).open("x", encoding="utf-8") as stream:
+            stream.write(render_markdown(payload))
     return payload
 
 
@@ -35,4 +41,13 @@ def read_report(directory: Path, run_id: str) -> dict:
     file = store.directory / expected_path
     if not file.is_file() or json.loads(file.read_text(encoding="utf-8")) != payload:
         raise ValueError("Report export is missing or differs from its immutable record")
+    if payload.get("markdown_file"):
+        markdown_path = f"artifacts/{run_id}/report.md"
+        if (
+            payload["markdown_file"] != markdown_path
+            or not (store.directory / markdown_path).is_file()
+            or (store.directory / markdown_path).read_text(encoding="utf-8")
+            != render_markdown(payload)
+        ):
+            raise ValueError("Markdown report is missing or differs from immutable record")
     return payload

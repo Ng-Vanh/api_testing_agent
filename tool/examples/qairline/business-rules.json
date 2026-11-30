@@ -1,0 +1,36 @@
+[
+  {
+    "rule_id": "booking-total-price",
+    "operation_id": "createBooking",
+    "kind": "compare",
+    "source": "QAirline/backend/controllers/BookingController.js#createBooking; proposed rule: passengerCount * selected class price",
+    "review": "draft",
+    "parameters": {
+      "left": { "response": "/booking/totalPrice" },
+      "op": "close",
+      "right": { "multiply": [{ "request": "/body/passengerCount" }, { "resource": "flight_before.price" }] },
+      "tolerance": 0.01
+    }
+  },
+  {
+    "rule_id": "cancel-restores-economy-seats",
+    "operation_id": "getFlight",
+    "kind": "compare",
+    "source": "Proposed invariant after create/cancel: economy seats equal before. BookingController.js#deleteBooking; independent review pending",
+    "review": "draft",
+    "intent": "stateful",
+    "parameters": {
+      "left": { "resource": "flight_after.seats" },
+      "op": "eq",
+      "right": { "resource": "flight_before.seats" }
+    }
+  },
+  {
+    "rule_id": "user-response-no-credentials",
+    "operation_id": "getUser",
+    "kind": "no_sensitive_fields",
+    "source": "Proposed response policy: never return password/token fields. Policy needs product-owner review, independent of observed implementation",
+    "review": "draft",
+    "parameters": { "fields": ["password", "access_token", "refresh_token"] }
+  }
+]

@@ -214,6 +214,173 @@
     "title": "CoverageSnapshot",
     "type": "object"
   },
+  "CoverageTarget": {
+    "additionalProperties": false,
+    "properties": {
+      "contract_version": {
+        "const": "1",
+        "default": "1",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "target_id": {
+        "title": "Target Id",
+        "type": "string"
+      },
+      "operation_id": {
+        "title": "Operation Id",
+        "type": "string"
+      },
+      "intent": {
+        "enum": [
+          "valid",
+          "invalid",
+          "boundary",
+          "stateful"
+        ],
+        "title": "Intent",
+        "type": "string"
+      },
+      "description": {
+        "title": "Description",
+        "type": "string"
+      },
+      "dimension": {
+        "enum": [
+          "operation",
+          "parameter",
+          "boundary",
+          "intent",
+          "status",
+          "sequence"
+        ],
+        "title": "Dimension",
+        "type": "string"
+      },
+      "selector": {
+        "additionalProperties": true,
+        "title": "Selector",
+        "type": "object"
+      },
+      "selectable": {
+        "default": true,
+        "title": "Selectable",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "target_id",
+      "operation_id",
+      "intent",
+      "description",
+      "dimension"
+    ],
+    "title": "CoverageTarget",
+    "type": "object"
+  },
+  "BusinessRule": {
+    "additionalProperties": false,
+    "properties": {
+      "contract_version": {
+        "const": "1",
+        "default": "1",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "rule_id": {
+        "title": "Rule Id",
+        "type": "string"
+      },
+      "operation_id": {
+        "title": "Operation Id",
+        "type": "string"
+      },
+      "kind": {
+        "enum": [
+          "status",
+          "compare",
+          "no_sensitive_fields"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "source": {
+        "minLength": 1,
+        "title": "Source",
+        "type": "string"
+      },
+      "review": {
+        "default": "draft",
+        "enum": [
+          "draft",
+          "approved"
+        ],
+        "title": "Review",
+        "type": "string"
+      },
+      "reviewer": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Reviewer"
+      },
+      "evidence": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Evidence"
+      },
+      "intent": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Intent"
+      },
+      "mutation": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Mutation"
+      },
+      "parameters": {
+        "additionalProperties": true,
+        "title": "Parameters",
+        "type": "object"
+      }
+    },
+    "required": [
+      "rule_id",
+      "operation_id",
+      "kind",
+      "source"
+    ],
+    "title": "BusinessRule",
+    "type": "object"
+  },
   "EndpointSpec": {
     "additionalProperties": false,
     "properties": {
@@ -361,6 +528,70 @@
         "title": "AssertionSpec",
         "type": "object"
       },
+      "CoverageTarget": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_version": {
+            "const": "1",
+            "default": "1",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": "string"
+          },
+          "operation_id": {
+            "title": "Operation Id",
+            "type": "string"
+          },
+          "intent": {
+            "enum": [
+              "valid",
+              "invalid",
+              "boundary",
+              "stateful"
+            ],
+            "title": "Intent",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "dimension": {
+            "enum": [
+              "operation",
+              "parameter",
+              "boundary",
+              "intent",
+              "status",
+              "sequence"
+            ],
+            "title": "Dimension",
+            "type": "string"
+          },
+          "selector": {
+            "additionalProperties": true,
+            "title": "Selector",
+            "type": "object"
+          },
+          "selectable": {
+            "default": true,
+            "title": "Selectable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "target_id",
+          "operation_id",
+          "intent",
+          "description",
+          "dimension"
+        ],
+        "title": "CoverageTarget",
+        "type": "object"
+      },
       "Oracle": {
         "additionalProperties": false,
         "properties": {
@@ -487,6 +718,36 @@
         "minItems": 1,
         "title": "Steps",
         "type": "array"
+      },
+      "intent": {
+        "default": "valid",
+        "enum": [
+          "valid",
+          "invalid",
+          "boundary",
+          "stateful"
+        ],
+        "title": "Intent",
+        "type": "string"
+      },
+      "guards": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Guards",
+        "type": "array"
+      },
+      "intent_target": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CoverageTarget"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
       }
     },
     "required": [
@@ -860,6 +1121,19 @@
         "additionalProperties": true,
         "title": "Config Snapshot",
         "type": "object"
+      },
+      "started_at": {
+        "anyOf": [
+          {
+            "format": "date-time",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Started At"
       }
     },
     "required": [
@@ -1112,6 +1386,19 @@
             "additionalProperties": true,
             "title": "Config Snapshot",
             "type": "object"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Started At"
           }
         },
         "required": [
@@ -1170,6 +1457,30 @@
             "default": "",
             "title": "Reason",
             "type": "string"
+          },
+          "target_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Target Id"
+          },
+          "operation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Operation Id"
           }
         },
         "required": [
@@ -1241,6 +1552,65 @@
       "report_file": {
         "title": "Report File",
         "type": "string"
+      },
+      "markdown_file": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Markdown File"
+      },
+      "step_results": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Step Results",
+        "type": "array"
+      },
+      "resources": {
+        "additionalProperties": true,
+        "title": "Resources",
+        "type": "object"
+      },
+      "cases": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Cases",
+        "type": "array"
+      },
+      "coverage": {
+        "additionalProperties": true,
+        "title": "Coverage",
+        "type": "object"
+      },
+      "defects": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Defects",
+        "type": "array"
+      },
+      "metrics": {
+        "additionalProperties": true,
+        "title": "Metrics",
+        "type": "object"
+      },
+      "decisions": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Decisions",
+        "type": "array"
       }
     },
     "required": [
@@ -1293,6 +1663,52 @@
       "description"
     ],
     "title": "TestObjective",
+    "type": "object"
+  },
+  "SuiteOptions": {
+    "additionalProperties": false,
+    "properties": {
+      "contract_version": {
+        "const": "1",
+        "default": "1",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "operations": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 200,
+        "title": "Operations",
+        "type": "array"
+      },
+      "scenario_ids": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 20,
+        "title": "Scenario Ids",
+        "type": "array"
+      },
+      "max_cases": {
+        "default": 30,
+        "maximum": 500,
+        "minimum": 1,
+        "title": "Max Cases",
+        "type": "integer"
+      },
+      "seed": {
+        "default": 0,
+        "title": "Seed",
+        "type": "integer"
+      },
+      "reset_before_run": {
+        "default": false,
+        "title": "Reset Before Run",
+        "type": "boolean"
+      }
+    },
+    "title": "SuiteOptions",
     "type": "object"
   },
   "ValidationResult": {
@@ -1382,6 +1798,30 @@
         "default": "",
         "title": "Reason",
         "type": "string"
+      },
+      "target_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Target Id"
+      },
+      "operation_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Operation Id"
       }
     },
     "required": [

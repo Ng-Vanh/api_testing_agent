@@ -5,14 +5,35 @@ import json
 import os
 import sqlite3
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from app.contracts import RunManifest
 
-RecordKind = Literal["case", "step", "attempt", "assertion", "coverage", "defect", "report"]
-KINDS = {"case", "step", "attempt", "assertion", "coverage", "defect", "report"}
+RecordKind = Literal[
+    "case",
+    "step",
+    "attempt",
+    "assertion",
+    "coverage",
+    "defect",
+    "report",
+    "decision",
+    "environment",
+]
+KINDS = {
+    "case",
+    "step",
+    "attempt",
+    "assertion",
+    "coverage",
+    "defect",
+    "report",
+    "decision",
+    "environment",
+}
 SENSITIVE = {
     "authorization",
     "proxy-authorization",
@@ -94,6 +115,8 @@ class Store:
                 raise ValueError("Unknown run")
             run = RunManifest.model_validate_json(row[0])
             run.status = status
+            if status == "running" and run.started_at is None:
+                run.started_at = datetime.now(UTC)
             # Revalidate assignment before saving so invalid statuses cannot reach the DB.
             run = RunManifest.model_validate(run.model_dump())
             db.execute("UPDATE runs SET payload=? WHERE id=?", (run.model_dump_json(), run_id))

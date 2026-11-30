@@ -23,7 +23,7 @@ const connectDB = async () => {
     console.log('GridFSBucket initialized');
     isConnected = true;
 
-    startScheduler();
+    if (process.env.QAIRLINE_SCHEDULER_ENABLED !== 'false') startScheduler();
 
     ///////////////////////////////////////////
     console.log('Successfully started backend');

@@ -1,0 +1,13 @@
+**
+!tool/
+!tool/backend/
+!tool/backend/requirements.lock
+!tool/backend/app/
+!tool/backend/app/**
+!tool/examples/
+!tool/examples/**
+!QAirline/
+!QAirline/specs/
+!QAirline/specs/**
+**/__pycache__/
+*.pyc

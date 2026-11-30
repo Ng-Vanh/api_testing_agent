@@ -38,7 +38,9 @@ class RunState(TypedDict, total=False):
     report: dict
 
 
-def build_graph(spec_path, profile: TargetProfile, operation_id: str, store: Store):
+def build_graph(
+    spec_path, profile: TargetProfile, operation_id: str, store: Store, *, cancelled=lambda: False
+):
     selected = {}
     started = time.monotonic()
 
@@ -59,6 +61,8 @@ def build_graph(spec_path, profile: TargetProfile, operation_id: str, store: Sto
     def preflight(state):
         if state.get("verdict"):
             return {}
+        if cancelled():
+            return {"verdict": "SKIPPED", "reasons": ["Cancelled before preflight"]}
         remaining = profile.time_budget_seconds - (time.monotonic() - started)
         if remaining <= 0:
             return {"verdict": "SKIPPED", "reasons": ["Time budget exhausted before preflight"]}
@@ -109,6 +113,8 @@ def build_graph(spec_path, profile: TargetProfile, operation_id: str, store: Sto
     def execute_case(state):
         if state.get("verdict"):
             return {}
+        if cancelled():
+            return {"verdict": "SKIPPED", "reasons": ["Cancelled before request"]}
         if store.records(state["run_id"], "attempt"):
             return {
                 "verdict": "ERROR",
@@ -157,6 +163,8 @@ def build_graph(spec_path, profile: TargetProfile, operation_id: str, store: Sto
     def report(state):
         verdict = state.get("verdict", "ERROR")
         status = "failed" if verdict in ("ERROR", "BLOCKED") else "completed"
+        if cancelled():
+            status, verdict = "cancelled", "SKIPPED"
         manifest = store.finish_run(state["run_id"], status)
         result = RunReport(
             run=manifest,

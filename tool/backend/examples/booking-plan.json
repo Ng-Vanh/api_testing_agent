@@ -58,5 +58,8 @@
       "request_template": {},
       "assertions": []
     }
-  ]
+  ],
+  "intent": "valid",
+  "guards": [],
+  "intent_target": null
 }

@@ -1,13 +1,13 @@
 # Checklist tiến độ API Testing Tool
 
-Nguồn chi tiết và tiêu chí kiểm tra: [plan.md](plan.md). M0 đã có code và kiểm chứng Linux, cổng tool đã đổi sang 8111; T01 còn chờ xác nhận cài mới trên Windows trực tiếp. M1 đã chạy CLI từ spec tới báo cáo trên QAirline cô lập. Với mỗi Txx, điền `owner`, liên kết PR/commit hoặc file, lệnh kiểm tra và kết quả vào ô **evidence** trước khi đánh dấu `[x]`. Một checkpoint chỉ được đánh dấu khi các bước phụ thuộc và luồng thật tương ứng đã đạt.
+Nguồn chi tiết và tiêu chí kiểm tra: [plan.md](plan.md). M0/M1 đã được kiểm chứng Linux; M2 có queue/worker và scenario an toàn; M3 đã chốt sinh ca, oracle, coverage, replay và UI. T01 vẫn chờ xác nhận cài mới trên Windows trực tiếp; ground truth/LLM/benchmark độc lập tiếp tục ở M4. Với mỗi Txx, điền `owner`, liên kết PR/commit hoặc file, lệnh kiểm tra và kết quả vào ô **evidence** trước khi đánh dấu `[x]`. Một checkpoint chỉ được đánh dấu khi các bước phụ thuộc và luồng thật tương ứng đã đạt.
 
 | Trường theo dõi | Giá trị |
 |---|---|
 | Ngày bắt đầu | 2026-11-25 |
 | Phiên bản Python | conda apitesting — Python 3.12.16 |
 | Tổng bước | 28 |
-| Đã hoàn thành | 7/28; T01 đã code/test Linux, chờ kiểm tra Windows |
+| Đã hoàn thành | 20/28 (T02–T21); T01 đã code/test Linux, chờ kiểm tra Windows |
 | Người điều phối | Chưa gán |
 
 ## M0 — Khung sản phẩm và hợp đồng
@@ -28,24 +28,24 @@ Nguồn chi tiết và tiêu chí kiểm tra: [plan.md](plan.md). M0 đã có co
 
 ## M2 — Kịch bản nhiều request và UI đầu tiên
 
-- [ ] **T09** Reset/seed MongoDB QAirline cô lập — phụ thuộc: T04, T08; owner: ___; evidence: ___
-- [ ] **T10** Web API, run manager, worker — phụ thuộc: T03, T04, T08; owner: ___; evidence: ___
-- [ ] **T11** UI chọn spec, chạy và xem trace — phụ thuộc: T10; owner: ___; evidence: ___
-- [ ] **T12** Dependency graph, resource registry — phụ thuộc: T05, T09; owner: ___; evidence: ___
-- [ ] **T13** Scenario Executor Booking — phụ thuộc: T06, T09, T12; owner: ___; evidence: ___
-- [ ] **T14** Resume/cancel không lặp side effect — phụ thuộc: T03, T10, T13; owner: ___; evidence: ___
-- [ ] **Checkpoint M2:** UI/CLI chung run; Booking nhiều bước chạy và khôi phục an toàn; evidence: ___
+- [x] **T09** Reset/seed MongoDB QAirline cô lập — owner: Codex; [evidence](evidence/m2.md); Docker label/port guard, seed clock, scheduler tắt; hai reset cùng clock tạo cùng snapshot.
+- [x] **T10** Web API, run manager, worker — owner: Codex; [evidence](evidence/m2.md); queue SQLite, process lock, heartbeat, cancel và phục hồi sau restart; API không chạy HTTP test đồng bộ.
+- [x] **T11** UI chọn spec, chạy và xem trace — owner: Codex; [evidence](evidence/m2.md); 5 kiểm thử Chrome thật đạt, có upload, reload không gửi lại request, trace và download.
+- [x] **T12** Dependency graph, resource registry — owner: Codex; [evidence](evidence/m2.md); cạnh ứng viên có provenance, typed binding từ fixture/capture, guard theo intent.
+- [x] **T13** Scenario Executor Booking — owner: Codex; [evidence](evidence/m2.md); tạo/đọc/hủy Booking đủ 7 bước, setup BLOCKED, cleanup không ghi đè verdict; oracle chưa duyệt vẫn UNKNOWN.
+- [x] **T14** Resume/cancel không lặp side effect — owner: Codex; [evidence](evidence/m2.md); lost acknowledgement không gửi lại POST, completed step được dùng lại, cancel giữ trace.
+- [x] **Checkpoint M2:** UI/CLI dùng chung kho kết quả/service; Booking và recovery đạt trên QAirline/MongoDB tạm. [Evidence](evidence/m2.md).
 
 ## M3 — Sinh ca, oracle, coverage và UI hoàn chỉnh
 
-- [ ] **T15** Runtime Coverage Tracker — phụ thuộc: T05, T13; owner: ___; evidence: ___
-- [ ] **T16** Case/Data Generator, Intent Validator — phụ thuộc: T05, T12, T15; owner: ___; evidence: ___
-- [ ] **T17** Agent Planner xác định, budget/stop — phụ thuộc: T08, T15, T16; owner: ___; evidence: ___
-- [ ] **T18** Oracle nghiệp vụ, provenance — phụ thuộc: T13, T16; owner: ___; evidence: ___
-- [ ] **T19** Defect Analyzer, replay có reset — phụ thuộc: T09, T14, T18; owner: ___; evidence: ___
-- [ ] **T20** Báo cáo/metric vận hành — phụ thuộc: T15, T18, T19; owner: ___; evidence: ___
-- [ ] **T21** UI ca động, coverage, defect, export — phụ thuộc: T11, T17, T20; owner: ___; evidence: ___
-- [ ] **Checkpoint M3:** engine + CLI + UI chạy QAirline; oracle/coverage/lỗi có bằng chứng; evidence: ___
+- [x] **T15** Runtime Coverage Tracker — owner: Codex; [evidence](evidence/m3.md); ba mức/sáu chiều, dedup và trace evidence; BLOCKED không tính đã kiểm hành vi.
+- [x] **T16** Case/Data Generator, Intent Validator — owner: Codex; [evidence](evidence/m3.md); 16 ca Booking valid/invalid/boundary và ca vượt ghế chạy trên fixture thật; không sửa negative.
+- [x] **T17** Agent Planner xác định, budget/stop — owner: Codex; [evidence](evidence/m3.md); seed/readiness/budget, bốn hướng routing, tối đa hai sửa an toàn; schema-only không gọi LLM.
+- [x] **T18** Oracle nghiệp vụ, provenance — owner: Codex; [evidence](evidence/m3.md); approved/draft/thiếu chứng cứ phân biệt rõ; test giá/ghế/credentials; rule QAirline còn draft để duyệt độc lập ở T22.
+- [x] **T19** Defect Analyzer, replay có reset — owner: Codex; [evidence](evidence/m3.md); candidate → confirmed trên reset tương đương, nhánh unreproduced được kiểm HTTP; lỗi hạ tầng không thành FAIL nghiệp vụ.
+- [x] **T20** Báo cáo/metric vận hành — owner: Codex; [evidence](evidence/m3.md); JSON/Markdown, mẫu số và các liên kết evidence khớp kho dữ liệu; benchmark metrics vẫn null.
+- [x] **T21** UI ca động, coverage, defect, export — owner: Codex; [evidence](evidence/m3.md); 8 kiểm thử Chrome đạt; filter/reload/cancel/export/replay và responsive 320 px.
+- [x] **Checkpoint M3:** engine + CLI + UI chạy QAirline cô lập; 68 test backend, 8 test Chrome, build và smoke đạt. [Evidence](evidence/m3.md).
 
 ## M4 — Ground truth, AI Agent và đánh giá
 
@@ -64,3 +64,5 @@ Nguồn chi tiết và tiêu chí kiểm tra: [plan.md](plan.md). M0 đã có co
 |---|---|---|---|---|
 | 2026-11-25 | T01–T05 | Codex | [Bằng chứng M0](evidence/m0.md) | 17 test đạt; UI build và HTTP smoke đạt; Windows chưa được kiểm tra. |
 | 2026-11-25 | T06–T08, cổng 8111 | Codex | [Bằng chứng M1](evidence/m1.md) | CLI end-to-end và QAirline cô lập đạt PASS; API 8111/proxy 5173 đạt; T01 Windows vẫn mở. |
+| 2026-11-27 | T09–T14 | Codex | [Bằng chứng M2](evidence/m2.md) | 47 test backend, 5 test Chrome, build UI và smoke QAirline reset/Booking/recovery/cancel đạt; nghiệp vụ còn oracle UNKNOWN như thiết kế. |
+| 2026-11-30 | T15–T21 | Codex | [Bằng chứng M3](evidence/m3.md) | 68 test backend, 8 test Chrome, build; 16 ca Booking/60 request, thiếu ghế và replay đạt; chưa duyệt ground truth hoặc tích hợp LLM M4. |

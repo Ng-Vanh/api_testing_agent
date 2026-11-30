@@ -15,7 +15,15 @@ from app.orchestration.graph import build_graph
 from app.storage import Store, redact
 
 
-def run(spec_path: Path, profile: TargetProfile, operation_id: str, directory: Path) -> dict:
+def run(
+    spec_path: Path,
+    profile: TargetProfile,
+    operation_id: str,
+    directory: Path,
+    *,
+    run_id: str | None = None,
+    cancelled=lambda: False,
+) -> dict:
     spec_path, directory = Path(spec_path), Path(directory)
     manifest = RunManifest(
         run_id=uuid4().hex,
@@ -26,10 +34,15 @@ def run(spec_path: Path, profile: TargetProfile, operation_id: str, directory: P
         config_snapshot=redact(profile.model_dump(mode="json")),
     )
     store = Store(directory)
-    store.save_run(manifest)
+    if run_id:
+        manifest = store.finish_run(run_id, "running")
+    else:
+        store.save_run(manifest)
     try:
         with SqliteSaver.from_conn_string(str(directory / "checkpoints.sqlite")) as saver:
-            graph = build_graph(spec_path, profile, operation_id, store).compile(checkpointer=saver)
+            graph = build_graph(
+                spec_path, profile, operation_id, store, cancelled=cancelled
+            ).compile(checkpointer=saver)
             result = graph.invoke(
                 {"run_id": manifest.run_id}, {"configurable": {"thread_id": manifest.run_id}}
             )

@@ -45,6 +45,39 @@ class TestObjective(Contract):
     description: str
 
 
+class CoverageTarget(TestObjective):
+    dimension: Literal["operation", "parameter", "boundary", "intent", "status", "sequence"]
+    selector: dict[str, Any] = Field(default_factory=dict)
+    selectable: bool = True
+
+
+class SuiteOptions(Contract):
+    operations: list[str] = Field(default_factory=list, max_length=200)
+    scenario_ids: list[str] = Field(default_factory=list, max_length=20)
+    max_cases: int = Field(default=30, ge=1, le=500)
+    seed: int = 0
+    reset_before_run: bool = False
+
+
+class BusinessRule(Contract):
+    rule_id: str
+    operation_id: str
+    kind: Literal["status", "compare", "no_sensitive_fields"]
+    source: str = Field(min_length=1)
+    review: Literal["draft", "approved"] = "draft"
+    reviewer: str | None = None
+    evidence: str | None = None
+    intent: str | None = None
+    mutation: str | None = None
+    parameters: dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def review_evidence(self):
+        if self.review == "approved" and not (self.reviewer and self.evidence):
+            raise ValueError("Approved rule requires reviewer and evidence")
+        return self
+
+
 class AbstractTestCase(Contract):
     case_id: str
     objective: TestObjective
@@ -74,6 +107,9 @@ class PlanStep(Contract):
 class ExecutionPlan(Contract):
     case_id: str
     steps: list[PlanStep] = Field(min_length=1)
+    intent: Literal["valid", "invalid", "boundary", "stateful"] = "valid"
+    guards: list[dict[str, Any]] = Field(default_factory=list)
+    intent_target: CoverageTarget | None = None
 
     @model_validator(mode="after")
     def ordered_steps(self):
@@ -114,6 +150,8 @@ class ValidationResult(Contract):
     actual: Any = None
     oracle: Oracle | None = None
     reason: str = ""
+    target_id: str | None = None
+    operation_id: str | None = None
 
     @model_validator(mode="after")
     def evidence_required(self):
@@ -152,6 +190,7 @@ class RunManifest(Contract):
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     versions: dict[str, str] = Field(default_factory=dict)
     config_snapshot: dict[str, Any] = Field(default_factory=dict)
+    started_at: datetime | None = None
 
 
 class RunReport(Contract):
@@ -164,3 +203,11 @@ class RunReport(Contract):
     reasons: list[str] = Field(default_factory=list)
     duration_seconds: float = Field(ge=0)
     report_file: str
+    markdown_file: str | None = None
+    step_results: list[dict[str, Any]] = Field(default_factory=list)
+    resources: dict[str, Any] = Field(default_factory=dict)
+    cases: list[dict[str, Any]] = Field(default_factory=list)
+    coverage: dict[str, Any] = Field(default_factory=dict)
+    defects: list[dict[str, Any]] = Field(default_factory=list)
+    metrics: dict[str, Any] = Field(default_factory=dict)
+    decisions: list[dict[str, Any]] = Field(default_factory=list)

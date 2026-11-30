@@ -18,12 +18,18 @@ def analyze(path: Path) -> list[EndpointSpec]:
         raise ValueError("Spec exceeds 5 MiB limit")
     try:
         document = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except (ValueError, yaml.YAMLError) as exc:
+    except (ValueError, yaml.YAMLError, RecursionError) as exc:
         raise ValueError(f"Invalid spec: {exc}") from exc
     if not isinstance(document, dict):
         raise ValueError("Spec root must be an object")
 
+    visited_nodes = 0
+
     def reject_external(node, stack=frozenset(), location="#"):
+        nonlocal visited_nodes
+        visited_nodes += 1
+        if visited_nodes > 100000 or len(stack) > 100:
+            raise ValueError("Spec nesting/alias expansion exceeds supported limits")
         if isinstance(node, (list, dict)):
             if id(node) in stack:
                 raise ValueError(f"Cyclic YAML alias at {location}")
@@ -51,7 +57,13 @@ def analyze(path: Path) -> list[EndpointSpec]:
         except (KeyError, TypeError) as exc:
             raise ValueError(f"Unresolved ref {ref}") from exc
 
+    expanded_nodes = 0
+
     def expand(node, chain=()):
+        nonlocal expanded_nodes
+        expanded_nodes += 1
+        if expanded_nodes > 200000 or len(chain) > 100:
+            raise ValueError("Spec reference expansion exceeds supported limits")
         if isinstance(node, list):
             return [expand(x, chain) for x in node]
         if not isinstance(node, dict):

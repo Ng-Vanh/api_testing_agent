@@ -5,14 +5,17 @@ from pathlib import Path
 
 from app.contracts import (
     AbstractTestCase,
+    BusinessRule,
     ConcreteRequest,
     CoverageSnapshot,
+    CoverageTarget,
     EndpointSpec,
     ExecutionPlan,
     ExecutionTrace,
     PlanStep,
     RunManifest,
     RunReport,
+    SuiteOptions,
     TestObjective,
     ValidationResult,
 )
@@ -21,6 +24,8 @@ models = (
     AbstractTestCase,
     ConcreteRequest,
     CoverageSnapshot,
+    CoverageTarget,
+    BusinessRule,
     EndpointSpec,
     ExecutionPlan,
     ExecutionTrace,
@@ -28,6 +33,7 @@ models = (
     RunManifest,
     RunReport,
     TestObjective,
+    SuiteOptions,
     ValidationResult,
 )
 output = Path(__file__).resolve().parents[1] / "examples"

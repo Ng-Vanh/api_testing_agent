@@ -1,6 +1,6 @@
 # Kế hoạch triển khai chi tiết API Testing Tool
 
-Trạng thái: **M0 có mã nguồn/kiểm chứng local Linux và cấu hình cổng 8111; M1 đã hoàn thành CLI từ spec tới báo cáo**. T01 còn xác minh cài mới trên Windows trực tiếp. Xem [bằng chứng M0](evidence/m0.md) và [M1](evidence/m1.md). Tài liệu này chia [thiết kế và phạm vi sản phẩm](../docs/research/04-api-testing-method-and-build-plan.md) thành các bước code có thể kiểm tra. Cập nhật tiến độ tại [todo.md](todo.md); chỉ đánh dấu xong khi đạt tiêu chí và lưu bằng chứng. Không sửa hoặc thay thế [`plan.md` nghiên cứu ở gốc repo](../plan.md).
+Trạng thái: **M0/M1 đã kiểm chứng local Linux; M2 hoàn thành queue/worker, môi trường cô lập và scenario có recovery; M3 hoàn thành T15–T21 với sinh ca, oracle, coverage, replay và UI** (2026-11-30). Tổng 20/28 bước; T01 còn xác minh cài mới trên Windows, M4 còn ground truth/benchmark/LLM. Xem [bằng chứng M0](evidence/m0.md), [M1](evidence/m1.md), [M2](evidence/m2.md) và [M3](evidence/m3.md). Tài liệu này chia [thiết kế và phạm vi sản phẩm](../docs/research/04-api-testing-method-and-build-plan.md) thành các bước code có thể kiểm tra. Cập nhật tiến độ tại [todo.md](todo.md); chỉ đánh dấu xong khi đạt tiêu chí và lưu bằng chứng. Không sửa hoặc thay thế [`plan.md` nghiên cứu ở gốc repo](../plan.md).
 
 ## 1. Phạm vi và quyết định kỹ thuật
 

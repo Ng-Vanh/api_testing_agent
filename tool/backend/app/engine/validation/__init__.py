@@ -20,6 +20,7 @@ def validate_response(endpoint: EndpointSpec, trace: ExecutionTrace) -> list[Val
                 expected=expected,
                 actual=actual,
                 oracle=source,
+                operation_id=endpoint.operation_id,
                 reason=reason,
             )
         )
