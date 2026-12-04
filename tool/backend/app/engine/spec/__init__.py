@@ -23,6 +23,9 @@ def analyze(path: Path) -> list[EndpointSpec]:
     if not isinstance(document, dict):
         raise ValueError("Spec root must be an object")
 
+    if not str(document.get("openapi", "")).startswith(("3.0.", "3.1.")):
+        raise ValueError("Supported versions: OpenAPI 3.0 and 3.1")
+
     visited_nodes = 0
 
     def reject_external(node, stack=frozenset(), location="#"):
@@ -104,6 +107,9 @@ def analyze(path: Path) -> list[EndpointSpec]:
                     provenance=f"{path.name}#/paths/{route.replace('~', '~0').replace('/', '~1')}/{method}",
                     contract_gaps=gaps if isinstance(gaps, list) else [str(gaps)],
                     openapi_version=document["openapi"],
+                    servers=operation.get(
+                        "servers", item.get("servers", document.get("servers", []))
+                    ),
                     components=document.get("components", {}),
                 )
             )

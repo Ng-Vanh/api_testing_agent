@@ -1,0 +1,184 @@
+import hashlib
+import json
+import sqlite3
+import tempfile
+import time
+from contextlib import contextmanager
+from pathlib import Path
+from uuid import uuid4
+
+from app.adapters.llm import LLMClient, LLMConfig
+from app.engine.spec import analyze
+from app.generation.core import Options, build_case, plan
+from app.storage.locking import ProcessLock
+
+
+class Library:
+    def __init__(self, directory):
+        self.root = Path(directory) / "generation"
+        self.root.mkdir(parents=True, exist_ok=True)
+        with self.db() as db:
+            db.executescript("""
+            PRAGMA journal_mode=WAL;
+            CREATE TABLE IF NOT EXISTS specs(id TEXT PRIMARY KEY,name TEXT,content BLOB);
+            CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,options TEXT,status TEXT,error TEXT,total INTEGER,usage TEXT);
+            CREATE TABLE IF NOT EXISTS cases(job TEXT,id TEXT,doc TEXT,digest TEXT,PRIMARY KEY(job,id));
+            CREATE TABLE IF NOT EXISTS heartbeat(id INTEGER PRIMARY KEY,stamp REAL);
+            """)
+
+    @contextmanager
+    def db(self):
+        db = sqlite3.connect(self.root / "library.sqlite", timeout=10)
+        db.row_factory = sqlite3.Row
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
+
+    def parse(self, content):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "spec"
+            path.write_bytes(content)
+            return analyze(path)
+
+    def upload(self, name, content):
+        raw = content.encode()
+        ops = self.parse(raw)
+        key = hashlib.sha256(raw).hexdigest()
+        with self.db() as db:
+            db.execute("INSERT OR IGNORE INTO specs VALUES(?,?,?)", (key, name, raw))
+        return dict(id=key, name=name, operation_count=len(ops))
+
+    def endpoints(self, key):
+        with self.db() as db:
+            row = db.execute("SELECT content FROM specs WHERE id=?", (key,)).fetchone()
+        if not row:
+            raise KeyError(key)
+        return self.parse(row[0])
+
+    def touch(self):
+        with self.db() as db:
+            db.execute("INSERT OR REPLACE INTO heartbeat VALUES(1,?)", (time.time(),))
+
+    def work_once(self):
+        with ProcessLock(self.root / "worker.lock"):
+            self.touch()
+            with self.db() as db:
+                db.execute(
+                    "UPDATE jobs SET status='error',error='Worker interrupted; partial results retained' WHERE status='running'"
+                )
+                row = db.execute(
+                    "SELECT id,options FROM jobs WHERE status='queued' ORDER BY rowid LIMIT 1"
+                ).fetchone()
+                if not row:
+                    return False
+                key, raw = row
+                if not db.execute(
+                    "UPDATE jobs SET status='running' WHERE id=? AND status='queued'", (key,)
+                ).rowcount:
+                    return False
+            try:
+                options = Options.model_validate_json(raw)
+                targets = plan(self.endpoints(options.spec_id), options)
+                client = None
+                if options.mode == "llm-assisted":
+                    client = LLMClient(
+                        LLMConfig.from_env(),
+                        max_calls=options.llm_max_calls,
+                        token_budget=options.llm_token_budget,
+                    )
+                for e, t in targets[: options.max_cases]:
+                    with self.db() as db:
+                        if (
+                            db.execute("SELECT status FROM jobs WHERE id=?", (key,)).fetchone()[0]
+                            != "running"
+                        ):
+                            break
+                    patch = None
+                    advice = None
+                    if client and client.usage["calls"] < options.llm_max_calls:
+                        try:
+                            patch = client.propose(
+                                {
+                                    "task": "Propose request data for this offline contract test",
+                                    "target": t.model_dump(),
+                                    "method": e.method,
+                                    "path": e.path,
+                                    "parameters": e.parameters,
+                                    "request_body": e.request_body,
+                                },
+                                allowed_ids={t.target_id},
+                            ).request_template
+                        except ValueError as exc:
+                            advice = str(exc)
+                    case = build_case(e, t, patch)
+                    if advice:
+                        case["warnings"].append(advice)
+                    doc = json.dumps(case, ensure_ascii=False)
+                    with self.db() as db:
+                        db.execute(
+                            "INSERT INTO cases SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM jobs WHERE id=? AND status='running')",
+                            (key, t.target_id, doc, hashlib.sha256(doc.encode()).hexdigest(), key),
+                        )
+                        if client:
+                            db.execute(
+                                "UPDATE jobs SET usage=? WHERE id=?",
+                                (json.dumps(client.usage), key),
+                            )
+                    self.touch()
+                with self.db() as db:
+                    db.execute(
+                        "UPDATE jobs SET status='completed' WHERE id=? AND status='running'", (key,)
+                    )
+            except Exception as exc:
+                with self.db() as db:
+                    db.execute(
+                        "UPDATE jobs SET status='error',error=? WHERE id=? AND status='running'",
+                        (str(exc)[:500], key),
+                    )
+            return True
+
+    def enqueue(self, options):
+        targets = plan(self.endpoints(options.spec_id), options)
+        if options.mode == "llm-assisted":
+            LLMConfig.from_env()
+        key = uuid4().hex
+        with self.db() as db:
+            db.execute(
+                "INSERT INTO jobs VALUES(?,?,'queued',NULL,?,NULL)",
+                (key, options.model_dump_json(), min(len(targets), options.max_cases)),
+            )
+        return {"id": key, "status": "queued"}
+
+    def detail(self, key):
+        with self.db() as db:
+            row = db.execute("SELECT * FROM jobs WHERE id=?", (key,)).fetchone()
+            if not row:
+                raise KeyError(key)
+            cases = []
+            for doc, digest in db.execute(
+                "SELECT doc,digest FROM cases WHERE job=? ORDER BY rowid", (key,)
+            ):
+                if hashlib.sha256(doc.encode()).hexdigest() != digest:
+                    raise ValueError("Case integrity check failed")
+                cases.append(json.loads(doc))
+        counts = {}
+        for case in cases:
+            status = case["readiness"]
+            counts[status] = counts.get(status, 0) + 1
+        return dict(
+            schema_version="1",
+            generator_version="1",
+            summary={
+                "readiness": counts,
+                "llm_accepted": sum(c["strategy"] == "llm-assisted" for c in cases),
+            },
+            id=key,
+            status=row["status"],
+            error=row["error"],
+            total=row["total"],
+            options=json.loads(row["options"]),
+            llm=json.loads(row["usage"] or "null"),
+            cases=cases,
+        )

@@ -34,6 +34,7 @@ class EndpointSpec(Contract):
     security: list[dict[str, Any]] = Field(default_factory=list)
     provenance: str
     contract_gaps: list[str] = Field(default_factory=list)
+    servers: list[dict[str, Any]] = Field(default_factory=list)
     openapi_version: str = "3.0.0"
     components: dict[str, Any] = Field(default_factory=dict)
 

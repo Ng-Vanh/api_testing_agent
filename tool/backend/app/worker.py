@@ -1,35 +1,28 @@
-"""One durable local worker shared by the web API and CLI queue."""
+"""Offline generation worker."""
 
 import argparse
+import time
 from pathlib import Path
 
-from langgraph.checkpoint.sqlite import SqliteSaver
-
 from app.config import DATA_DIR
-from app.runs.manager import Manager
+from app.generation.store import Library
 
 
 def main():
-    parser = argparse.ArgumentParser(description="API Testing Tool worker")
-    parser.add_argument("--check", action="store_true", help="Check storage and exit")
-    parser.add_argument(
-        "--once", action="store_true", help="Recover and process at most one queued run"
-    )
+    parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    parser.add_argument("--once", action="store_true")
+    parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    manager = Manager(args.data_dir)
+    library = Library(args.data_dir)
     if args.check:
-        with SqliteSaver.from_conn_string(str(args.data_dir / "checkpoints.sqlite")) as saver:
-            saver.setup()
-        print(f"Worker storage ready: {args.data_dir}")
         return
-    try:
-        if args.once:
-            print("Processed one job" if manager.work_once() else "Queue is empty")
-        else:
-            manager.work_forever()
-    except KeyboardInterrupt:
-        print("Worker stopped; unfinished jobs will be inspected at next start")
+    if args.once:
+        library.work_once()
+        return
+    while True:
+        if not library.work_once():
+            time.sleep(1)
 
 
 if __name__ == "__main__":
