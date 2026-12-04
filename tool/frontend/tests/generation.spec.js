@@ -1,0 +1,52 @@
+import { test, expect } from "@playwright/test";
+
+test("upload an independent contract, plan, generate, reopen and export", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const spec = {
+    openapi: "3.0.3",
+    info: { title: "Weights", version: "1" },
+    paths: {
+      "/weights": {
+        post: {
+          operationId: "addWeight",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["grams"],
+                  properties: {
+                    grams: { type: "integer", minimum: 1, maximum: 10 },
+                  },
+                },
+              },
+            },
+          },
+          responses: { 201: { description: "Created" } },
+        },
+      },
+    },
+  };
+  await page
+    .locator("#upload")
+    .setInputFiles({
+      name: "weights.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(spec)),
+    });
+  await expect(page.locator("#op")).toContainText("/weights");
+  await page.getByRole("button", { name: "Xem trước mục tiêu" }).click();
+  await expect(page.getByText(/mục tiêu$/).last()).toBeVisible();
+  await page
+    .getByRole("button", { name: "Sinh testcase", exact: true })
+    .click();
+  await expect(page.getByText(/completed ·/)).toBeVisible({ timeout: 20000 });
+  await page.reload();
+  await expect(page.getByText(/completed ·/)).toBeVisible();
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Tải POSTMAN", exact: true }).click();
+  expect((await downloading).suggestedFilename()).toMatch(/postman.json$/);
+});
