@@ -1,5 +1,7 @@
 # Kế hoạch triển khai chi tiết API Testing Tool
 
+> Hướng sản phẩm bổ sung ngày 2026-12-04: [kế hoạch sinh testcase độc lập từ OpenAPI — V1](plan-openapi-generation.md), với [checklist G01–G21](todo-openapi-generation.md). Luồng đề xuất mới là upload → generate → review → export, không cần backend/DB/profile QAirline. Nội dung M0–M4 dưới đây giữ vai trò lịch sử và bằng chứng implementation hiện tại; runtime mặc định hiện dùng luồng generation.
+
 Trạng thái (2026-11-30): **M0–M3 đã kiểm chứng Linux; M4 đã triển khai evaluator, LLM tùy chọn, API độc lập, reference/mutant verifier, harness thực nghiệm và đóng gói**. Tổng 23/28 bước; T01/T28 còn Windows, T22/T23 còn review độc lập, T27 còn model thật và nhãn approved. Chưa đóng checkpoint M4. Xem [bằng chứng M0](evidence/m0.md), [M1](evidence/m1.md), [M2](evidence/m2.md), [M3](evidence/m3.md), [M4](evidence/m4.md) và [hướng dẫn M4](../tool/docs/m4-evaluation.md). Tài liệu này chia [thiết kế và phạm vi sản phẩm](../docs/research/04-api-testing-method-and-build-plan.md) thành các bước code có thể kiểm tra. Cập nhật tiến độ tại [todo.md](todo.md); chỉ đánh dấu xong khi đạt tiêu chí và lưu bằng chứng. Không sửa hoặc thay thế [`plan.md` nghiên cứu ở gốc repo](../plan.md).
 
 ## 1. Phạm vi và quyết định kỹ thuật

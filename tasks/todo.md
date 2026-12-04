@@ -1,5 +1,7 @@
 # Checklist tiến độ API Testing Tool
 
+> Kế hoạch bổ sung 2026-12-04: hướng **sinh testcase độc lập từ OpenAPI** được theo dõi tại [todo-openapi-generation.md](todo-openapi-generation.md), theo [plan-openapi-generation.md](plan-openapi-generation.md). Bằng chứng triển khai luồng generation được lưu riêng. Checklist M0–M4 và các gate chưa đạt bên dưới được giữ nguyên, không chuyển thành hoàn tất khi đổi hướng sản phẩm.
+
 Nguồn chi tiết và tiêu chí kiểm tra: [plan.md](plan.md). M0–M3 đã kiểm chứng Linux. M4 có evaluator, adapter LLM và API độc lập; đã chạy reference/mutant và đóng gói Linux. Còn chờ reviewer độc lập, thực nghiệm model thật và Windows nên chưa đóng M4. Với mỗi Txx, điền `owner`, liên kết PR/commit hoặc file, lệnh kiểm tra và kết quả vào ô **evidence** trước khi đánh dấu `[x]`. Một checkpoint chỉ được đánh dấu khi các bước phụ thuộc và luồng thật tương ứng đã đạt.
 
 | Trường theo dõi | Giá trị |

@@ -1,6 +1,12 @@
 # API Testing Tool
 
+> Trang mặc định hiện là **Sinh testcase từ OpenAPI**. Tool chạy độc lập với ứng dụng đích.
+> Xem [hướng dẫn sinh và xuất testcase](tool/docs/generation-v1.md). Các mục M0–M4 bên dưới mô tả phiên bản nghiên cứu và workflow thực thi cũ.
+
+
 Công cụ sinh và chạy testcase REST API từ OpenAPI, có Web UI và CLI.
+
+[Báo cáo phương pháp sinh testcase và cơ sở nghiên cứu](docs/research/05-current-test-generation-method-report.md).
 
 ## 1. Cài đặt lần đầu
 
