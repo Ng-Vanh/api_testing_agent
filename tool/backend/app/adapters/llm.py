@@ -4,6 +4,7 @@ import hashlib
 import ipaddress
 import json
 import os
+from typing import Literal
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -33,6 +34,9 @@ class LLMConfig(BaseModel):
     model: str = Field(min_length=1)
     api_key_env: str = "APITEST_LLM_API_KEY"
     timeout_seconds: float = Field(default=10, gt=0, le=60)
+    output_limit: int = Field(default=1024, ge=1, le=4096)
+    token_field: Literal["max_tokens", "max_completion_tokens"] = "max_completion_tokens"
+    enable_thinking: bool | None = None
     input_price_per_million: float | None = Field(default=None, ge=0)
     output_price_per_million: float | None = Field(default=None, ge=0)
 
@@ -46,6 +50,10 @@ class LLMConfig(BaseModel):
         result = cls(
             base_url=os.getenv("APITEST_LLM_BASE_URL", "https://api.openai.com/v1"),
             model=model,
+            output_limit=os.getenv("APITEST_LLM_OUTPUT_TOKENS", 1024),
+            token_field=os.getenv("APITEST_LLM_TOKEN_FIELD", "max_completion_tokens"),
+            enable_thinking=os.getenv("APITEST_LLM_ENABLE_THINKING"),
+            timeout_seconds=os.getenv("APITEST_LLM_TIMEOUT_SECONDS", 10),
             api_key_env=os.getenv("APITEST_LLM_KEY_ENV", "APITEST_LLM_API_KEY"),
             input_price_per_million=os.getenv("APITEST_LLM_INPUT_PRICE_PER_MILLION"),
             output_price_per_million=os.getenv("APITEST_LLM_OUTPUT_PRICE_PER_MILLION"),
@@ -117,14 +125,18 @@ class LLMClient:
         content = json.dumps(redact(context), ensure_ascii=False)
         return (
             len(content.encode()) <= 24000
-            and self.usage["tokens"] + len((SYSTEM + content).encode()) + 1536 <= self.token_budget
+            and self.usage["tokens"]
+            + len((SYSTEM + content).encode())
+            + self.config.output_limit
+            + 512
+            <= self.token_budget
         )
 
     def propose(self, context, *, allowed_ids):
         content = json.dumps(redact(context), ensure_ascii=False)
         if len(content.encode()) > 24000:
             raise ValueError("LLM context exceeds size budget")
-        reserved = len((SYSTEM + content).encode()) + 1536
+        reserved = len((SYSTEM + content).encode()) + self.config.output_limit + 512
         if (
             self.usage["calls"] >= self.max_calls
             or self.usage["tokens"] + reserved > self.token_budget
@@ -162,7 +174,16 @@ class LLMClient:
                             {"role": "user", "content": content},
                         ],
                         "response_format": {"type": "json_object"},
-                        "max_completion_tokens": 1024,
+                        self.config.token_field: self.config.output_limit,
+                        **(
+                            {
+                                "chat_template_kwargs": {
+                                    "enable_thinking": self.config.enable_thinking
+                                }
+                            }
+                            if self.config.enable_thinking is not None
+                            else {}
+                        ),
                     },
                 ) as response:
                     response.raise_for_status()
