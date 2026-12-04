@@ -5,8 +5,8 @@ services:
       APITEST_LLM_BASE_URL: ${APITEST_LLM_BASE_URL:-https://api.openai.com/v1}
       APITEST_LLM_API_KEY: ${APITEST_LLM_API_KEY:-}
     build:
-      context: ..
-      dockerfile: tool/backend/Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     ports:
       - '127.0.0.1:8111:8111'
     volumes:
@@ -17,8 +17,8 @@ services:
       APITEST_LLM_BASE_URL: ${APITEST_LLM_BASE_URL:-https://api.openai.com/v1}
       APITEST_LLM_API_KEY: ${APITEST_LLM_API_KEY:-}
     build:
-      context: ..
-      dockerfile: tool/backend/Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     command: [python, -m, app.worker]
     volumes:
       - ./data:/data
