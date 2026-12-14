@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.engine.coverage.targets import body_schema, fields_for, targets_for
 from app.engine.generation.case_generator import example_value, mutate
 from app.engine.generation.intent_validator import validate_intent, validator_for
+from app.generation.constraints import NoWitness, UnsupportedConstraint, numeric_outside
 from app.storage import SENSITIVE
 
 
@@ -26,6 +27,7 @@ class Options(BaseModel):
     seed: int = 0
     max_cases: int = Field(default=50, ge=1, le=500)
     mode: Literal["schema-only", "llm-assisted"] = "schema-only"
+    allocation: Literal["breadth", "depth"] = "breadth"
     llm_max_calls: int = Field(default=5, ge=1, le=30)
     llm_token_budget: int = Field(default=16000, ge=1000, le=200000)
 
@@ -35,6 +37,7 @@ def plan(endpoints, options):
     if set(options.operations) - indexed.keys():
         raise ValueError("Phạm vi chứa operation không thuộc đặc tả")
     groups = []
+    by_intent = {kind: deque() for kind in ("valid", "invalid", "boundary")}
     for op in dict.fromkeys(options.operations or indexed):
         candidates = [
             t for t in targets_for([indexed[op]]) if t.selectable and t.intent in options.kinds
@@ -54,7 +57,18 @@ def plan(endpoints, options):
         target = next(group, None)
         if target:
             result.append((indexed[target.operation_id], target))
+            by_intent[target.intent].append(result[-1])
             queue.append(group)
+    if options.allocation == "depth":
+        # Cycle through intents so the first budget slice covers all available techniques.
+        # Prefer multiple distinct objectives over the first positive of every operation.
+        groups = deque(by_intent[k] for k in ("valid", "invalid", "boundary") if by_intent[k])
+        result = []
+        while groups:
+            group = groups.popleft()
+            result.append(group.popleft())
+            if group:
+                groups.append(group)
     return result
 
 
@@ -64,7 +78,7 @@ def sample(endpoint, schema, name, variables, reference=False, depth=0, budget=N
     if budget[0] < 0:
         raise ValueError("Request mẫu quá lớn")
     if depth > 12 or "$ref" in schema:
-        raise ValueError("Schema đệ quy cần chuẩn bị dữ liệu thủ công")
+        raise UnsupportedConstraint("Schema đệ quy cần chuẩn bị dữ liệu thủ công")
     kind = schema.get("type")
     if (
         reference
@@ -75,7 +89,7 @@ def sample(endpoint, schema, name, variables, reference=False, depth=0, budget=N
             variables[name] = kind
             # A witness is used only for local validation. The artifact carries a variable.
     if any(k in schema for k in ("oneOf", "anyOf", "allOf", "not", "if")) or isinstance(kind, list):
-        raise ValueError("Schema kết hợp cần review thủ công")
+        raise UnsupportedConstraint("Schema kết hợp cần review thủ công")
     candidates = [schema[k] for k in ("example", "default", "const") if k in schema]
     candidates += list(schema.get("examples", [])) + list(schema.get("enum", []))
     for value in candidates:
@@ -88,7 +102,7 @@ def sample(endpoint, schema, name, variables, reference=False, depth=0, budget=N
             if k in schema.get("required", []) and not v.get("readOnly")
         }
     if kind == "array":
-        n = max(1, schema.get("minItems", 0))
+        n = schema.get("minItems", 0 if schema.get("maxItems") == 0 else 1)
         if n > 100:
             raise ValueError("Mảng vượt giới hạn sinh mẫu")
         return [
@@ -134,7 +148,7 @@ def build_base(e, target):
     base, variables = {}, {}
     if e.request_body:
         if "application/json" not in e.request_body.get("content", {}):
-            raise ValueError("Chỉ hỗ trợ request body application/json")
+            raise UnsupportedConstraint("Chỉ hỗ trợ request body application/json")
         schema = dict(body_schema(e))
         media = e.request_body["content"]["application/json"]
         if "example" in media:
@@ -149,7 +163,7 @@ def build_base(e, target):
             or "content" in p
             or p.get("schema", {}).get("type") in ("object", "array")
         ):
-            raise ValueError("Serialization tham số này cần review thủ công")
+            raise UnsupportedConstraint("Serialization tham số này cần review thủ công")
         if p.get("required") or target.selector.get("field") == name:
             schema = dict(p.get("schema", {}))
             if "example" in p:
@@ -161,7 +175,7 @@ def build_base(e, target):
 
 
 def quality(e, t, request, base):
-    check = validate_intent(t, e, request, reference=base)
+    check = validate_intent(t, e, request, reference=base, strict=True)
     if check["valid"] and t.intent == "boundary":
         s = t.selector
         schema = next(
@@ -173,6 +187,24 @@ def quality(e, t, request, base):
         if actual != schema[bound]:
             return {"valid": False, "reason": "Giá trị không đúng điểm biên"}
     return check
+
+
+def generate_request(endpoint, target, base):
+    request = copy.deepcopy(base)
+    mutate(request, target, endpoint)
+    location, name, mutation = (
+        target.selector.get(key) for key in ("location", "field", "mutation")
+    )
+    if mutation in ("outside_minimum", "outside_maximum"):
+        schema = next(
+            s for loc, key, s, _ in fields_for(endpoint) if (loc, key) == (location, name)
+        )
+        if not quality(endpoint, target, request, base)["valid"]:
+            for value in numeric_outside(schema, mutation.removeprefix("outside_")):
+                request["headers" if location == "header" else location][name] = value
+                if quality(endpoint, target, request, base)["valid"]:
+                    break
+    return request
 
 
 def allowed_patch(endpoint, patch):
@@ -194,6 +226,27 @@ def allowed_patch(endpoint, patch):
     from app.storage import redact
 
     return redact(patch) == patch
+
+
+def bind_inputs(case, values):
+    variables = case["variables"]
+    if set(values) - variables.keys():
+        raise ValueError("Dữ liệu có biến ngoài danh sách của testcase")
+    for name, kind in variables.items():
+        expected = int if kind == "integer" else str
+        if type(values.get(name)) is not expected:
+            raise ValueError(f"Biến {name} cần dữ liệu kiểu {kind}")
+
+    replacements = {"{{" + name + "}}": values[name] for name in variables}
+
+    def bind(value):
+        if isinstance(value, dict):
+            return {key: bind(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [bind(item) for item in value]
+        return replacements.get(value, value) if isinstance(value, str) else value
+
+    return bind(case["request"])
 
 
 def build_case(e, t, proposal=None):
@@ -224,6 +277,7 @@ def build_case(e, t, proposal=None):
         servers=[s.get("url", "") for s in e.servers],
         preconditions=[],
         validation={"checked": False},
+        feasibility={"status": "UNKNOWN", "reason": "No validated witness"},
         expected_review="needs_review",
         request={},
         variables={},
@@ -233,8 +287,7 @@ def build_case(e, t, proposal=None):
     )
     try:
         base, variables = build_base(e, t)
-        req = copy.deepcopy(base)
-        mutate(req, t, e)
+        req = generate_request(e, t, base)
         if (
             proposal
             and t.intent != "invalid"
@@ -247,6 +300,14 @@ def build_case(e, t, proposal=None):
         if proposal and case["strategy"] == "schema-only":
             case["warnings"].append("Đề xuất model không được dùng; giữ mẫu theo schema.")
         check = quality(e, t, req, base)
+        case["validation"] = {
+            **check,
+            "checked": True,
+            "selector": t.selector,
+            "basis": "OpenAPI request schema and target condition",
+            "scope": "concrete_request",
+            "source": e.provenance,
+        }
         if not check["valid"]:
             raise ValueError(check.get("reason", "Không xác minh được mục tiêu"))
 
@@ -263,11 +324,11 @@ def build_case(e, t, proposal=None):
                     symbolize(v)
 
         symbolize(req)
-        case["validation"] = {
-            "checked": True,
-            "valid": True,
-            "selector": t.selector,
-            "basis": "OpenAPI request schema and target condition; variables checked with sample values",
+        if case["variables"]:
+            case["validation"]["scope"] = "example_values"
+        case["feasibility"] = {
+            "status": "SAT",
+            "reason": "A sample request passes intent verification",
         }
         case["preconditions"] = [
             f"Điền {k} ({kind}) bằng dữ liệu của môi trường kiểm thử."
@@ -278,6 +339,13 @@ def build_case(e, t, proposal=None):
         )
         if e.security and {} not in e.security:
             case["warnings"].append("Cấu hình xác thực theo security của operation trước khi chạy.")
+    except NoWitness as exc:
+        case["feasibility"] = {"status": "UNSAT", "reason": str(exc)}
+        case["warnings"].append(str(exc))
+    except UnsupportedConstraint as exc:
+        case["feasibility"] = {"status": "UNSUPPORTED", "reason": str(exc)}
+        case["warnings"].append(str(exc))
     except (ValueError, TypeError, KeyError, ArithmeticError, StopIteration, IndexError) as exc:
+        case["feasibility"]["reason"] = str(exc)
         case["warnings"].append(str(exc))
     return case

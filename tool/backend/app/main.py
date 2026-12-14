@@ -7,13 +7,13 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictInt, StrictStr
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.adapters.llm import LLMConfig
 from app.api.middleware import LocalBoundary
 from app.config import DATA_DIR
-from app.generation.core import Options, plan
+from app.generation.core import Options
 from app.generation.export import collection, csv_text
 from app.generation.store import Library
 
@@ -95,11 +95,7 @@ def create_app(manager=None, *, directory=None):
 
     @app.post("/api/generation-plan")
     def preview(options: Options):
-        targets = plan(library.endpoints(options.spec_id), options)
-        return {
-            "available": len(targets),
-            "targets": [t.model_dump() for _, t in targets[: options.max_cases]],
-        }
+        return library.preview(options)
 
     @app.post("/api/generations", status_code=202)
     def enqueue(options: Options):
@@ -119,6 +115,10 @@ def create_app(manager=None, *, directory=None):
     @app.get("/api/generations/{key}/cases")
     def cases(key: str, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=500)):
         return library.detail(key)["cases"][offset : offset + limit]
+
+    @app.post("/api/generations/{key}/cases/{case_id}/validate-inputs")
+    def validate_inputs(key: str, case_id: str, values: dict[str, StrictInt | StrictStr]):
+        return library.validate_inputs(key, case_id, values)
 
     @app.post("/api/generations/{key}/cancel")
     def cancel(key: str):

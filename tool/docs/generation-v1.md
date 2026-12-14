@@ -23,6 +23,10 @@ npm run dev
 
 Mở http://127.0.0.1:5173. Upload spec, chọn operation, loại ca và số ca tối đa. Bấm **Xem trước mục tiêu**, rồi **Sinh testcase**. Xem request, nguồn OpenAPI, kiểm tra intent và biến cần điền. Tải JSON, CSV hoặc Postman Collection và Environment. Trong Postman, đặt `baseUrl` và các biến của môi trường kiểm thử trước khi chạy.
 
+**Phân bổ ngân sách** mặc định ưu tiên phủ nhiều operation. Chọn **Cân bằng valid, invalid và boundary** để xen kẽ các loại mục tiêu có sẵn. Preview và báo cáo lưu số mục tiêu đã chọn và số mục tiêu ngoài giới hạn `max_cases`.
+
+Kết quả feasibility gồm `SAT` khi có mẫu qua kiểm intent, `UNSAT` khi chứng minh được không có giá trị trong miền hỗ trợ, `UNKNOWN` khi chưa tìm được mẫu, và `UNSUPPORTED` cho dạng ngoài phạm vi. Ca `SAT` vẫn có thể `needs_input` nếu kiểm intent mới dùng dữ liệu mẫu. Dùng `POST /api/generations/{id}/cases/{case_id}/validate-inputs` với JSON tên biến và giá trị có kiểu để kiểm lại request sau khi điền dữ liệu. Ví dụ body `{"resourceId": 5}` cho biến số nguyên. Route này kiểm nội bộ và trả kết quả intent.
+
 ## Gemma chạy trên máy host
 
 Thêm cấu hình dưới đây vào `tool/backend/.env` và khởi động lại API và worker.

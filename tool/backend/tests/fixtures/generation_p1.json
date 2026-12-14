@@ -1,0 +1,43 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "P1 constraint fixtures", "version": "1"},
+  "paths": {
+    "/arrays": {
+      "post": {
+        "operationId": "emptyArray",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object", "required": ["items"],
+          "properties": {"items": {"type": "array", "maxItems": 0, "items": {"type": "integer"}}}
+        }}}},
+        "responses": {"200": {"description": "Accepted"}}
+      }
+    },
+    "/quantities": {
+      "post": {
+        "operationId": "boundedQuantity",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object", "required": ["qty"],
+          "properties": {"qty": {"type": "integer", "minimum": 2, "maximum": 10, "multipleOf": 2}}
+        }}}},
+        "responses": {"200": {"description": "Accepted"}}
+      }
+    },
+    "/sizes": {
+      "post": {
+        "operationId": "enumQuantity",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object", "required": ["qty"],
+          "properties": {"qty": {"type": "integer", "enum": [2, 4, 6, 8, 10], "maximum": 10}}
+        }}}},
+        "responses": {"200": {"description": "Accepted"}}
+      }
+    },
+    "/resources/{resourceId}": {
+      "get": {
+        "operationId": "readResource",
+        "parameters": [{"name":"resourceId", "in":"path", "required":true, "schema":{"type":"integer", "minimum":1}}],
+        "responses": {"200": {"description": "Accepted"}}
+      }
+    }
+  }
+}

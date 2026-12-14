@@ -11,7 +11,8 @@ export default function App() {
     [scope, setScope] = useState("");
   const [mode, setMode] = useState("schema-only"),
     [limit, setLimit] = useState(30),
-    [seed, setSeed] = useState(13);
+    [seed, setSeed] = useState(13),
+    [allocation, setAllocation] = useState("breadth");
   const [kinds, setKinds] = useState(["valid", "invalid", "boundary"]);
   const [preview, setPreview] = useState(null),
     [busy, setBusy] = useState(false),
@@ -29,6 +30,7 @@ export default function App() {
     spec_id: spec,
     operations: scope ? [scope] : [],
     mode,
+    allocation,
     seed: Number(seed),
     max_cases: Number(limit),
     kinds,
@@ -77,7 +79,10 @@ export default function App() {
       live = false;
     };
   }, [spec]);
-  useEffect(() => setPreview(null), [spec, scope, limit, seed, kinds, mode]);
+  useEffect(
+    () => setPreview(null),
+    [spec, scope, limit, seed, kinds, mode, allocation],
+  );
   function choose(key) {
     setResult(null);
     setSelected([]);
@@ -197,6 +202,15 @@ export default function App() {
                 LLM · {model?.model || "chưa cấu hình"}
               </option>
             </select>
+            <label htmlFor="allocation">Phân bổ ngân sách</label>
+            <select
+              id="allocation"
+              value={allocation}
+              onChange={(e) => setAllocation(e.target.value)}
+            >
+              <option value="breadth">Phủ nhiều operation trước</option>
+              <option value="depth">Cân bằng valid, invalid và boundary</option>
+            </select>
             <label htmlFor="limit">Số ca tối đa</label>
             <input
               id="limit"
@@ -231,6 +245,12 @@ export default function App() {
                 <summary>
                   {preview.targets.length} / {preview.available} mục tiêu
                 </summary>
+                {!!preview.plan?.budget_excluded && (
+                  <p>
+                    {preview.plan.budget_excluded} mục tiêu ngoài giới hạn số
+                    ca.
+                  </p>
+                )}
                 <ul>
                   {preview.targets.map((t) => (
                     <li key={t.target_id}>{t.description}</li>
@@ -301,6 +321,14 @@ export default function App() {
                   {result.llm.errors} lỗi
                 </p>
               )}
+              {result.plan && (
+                <p>
+                  {result.plan.selected} / {result.plan.available} mục tiêu được
+                  chọn
+                  {result.plan.budget_excluded > 0 &&
+                    ` · ${result.plan.budget_excluded} ngoài giới hạn số ca`}
+                </p>
+              )}
               <label>
                 Lọc ca theo operation, loại hoặc trạng thái{" "}
                 <input
@@ -310,7 +338,7 @@ export default function App() {
               </label>
               {result.cases
                 .filter((c) =>
-                  [c.operation_id, c.intent, c.readiness]
+                  [c.operation_id, c.intent, c.readiness, c.feasibility?.status]
                     .join(" ")
                     .toLowerCase()
                     .includes(filter.toLowerCase()),
@@ -334,6 +362,7 @@ export default function App() {
                     <details>
                       <summary>
                         {c.method} {c.path} · {c.intent} · {c.readiness}
+                        {c.feasibility && ` · ${c.feasibility.status}`}
                       </summary>
                       <p>{c.objective}</p>
                       <pre>{pretty(c)}</pre>

@@ -3,13 +3,14 @@ import json
 import sqlite3
 import tempfile
 import time
+from collections import Counter
 from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 
 from app.adapters.llm import LLMClient, LLMConfig
 from app.engine.spec import analyze
-from app.generation.core import Options, build_case, plan
+from app.generation.core import Options, bind_inputs, build_base, build_case, plan, quality
 from app.storage.locking import ProcessLock
 
 
@@ -24,6 +25,7 @@ class Library:
             CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,options TEXT,status TEXT,error TEXT,total INTEGER,usage TEXT);
             CREATE TABLE IF NOT EXISTS cases(job TEXT,id TEXT,doc TEXT,digest TEXT,PRIMARY KEY(job,id));
             CREATE TABLE IF NOT EXISTS heartbeat(id INTEGER PRIMARY KEY,stamp REAL);
+            CREATE TABLE IF NOT EXISTS plans(job TEXT PRIMARY KEY,summary TEXT NOT NULL);
             """)
 
     @contextmanager
@@ -139,23 +141,62 @@ class Library:
                     )
             return True
 
-    def enqueue(self, options):
+    def preview(self, options):
         targets = plan(self.endpoints(options.spec_id), options)
+        selected = targets[: options.max_cases]
+        excluded = targets[options.max_cases :]
+        return {
+            "available": len(targets),
+            "targets": [target.model_dump() for _, target in selected],
+            "plan": {
+                "allocation": options.allocation,
+                "available": len(targets),
+                "selected": len(selected),
+                "selected_by_intent": dict(Counter(target.intent for _, target in selected)),
+                "budget_excluded": len(excluded),
+                "budget_excluded_by_intent": dict(Counter(target.intent for _, target in excluded)),
+                "exclusion_reason": "max_cases" if excluded else None,
+            },
+        }
+
+    def enqueue(self, options):
+        summary = self.preview(options)["plan"]
         if options.mode == "llm-assisted":
             LLMConfig.from_env()
         key = uuid4().hex
         with self.db() as db:
             db.execute(
                 "INSERT INTO jobs VALUES(?,?,'queued',NULL,?,NULL)",
-                (key, options.model_dump_json(), min(len(targets), options.max_cases)),
+                (key, options.model_dump_json(), summary["selected"]),
             )
+            db.execute("INSERT INTO plans VALUES(?,?)", (key, json.dumps(summary)))
         return {"id": key, "status": "queued"}
+
+    def validate_inputs(self, job_id, case_id, values):
+        suite = self.detail(job_id)
+        case = next((case for case in suite["cases"] if case["case_id"] == case_id), None)
+        if case is None:
+            raise KeyError(case_id)
+        if not case.get("validation", {}).get("valid"):
+            raise ValueError("Ca chưa có mẫu request đã xác minh")
+        options = Options.model_validate(suite["options"])
+        endpoints = self.endpoints(options.spec_id)
+        endpoint, target = next(
+            (pair for pair in plan(endpoints, options) if pair[1].target_id == case_id),
+            (None, None),
+        )
+        if target is None:
+            raise ValueError("Mục tiêu không còn trong snapshot của lượt sinh")
+        request = bind_inputs(case, values)
+        reference, _ = build_base(endpoint, target)
+        return {**quality(endpoint, target, request, reference), "scope": "concrete_request"}
 
     def detail(self, key):
         with self.db() as db:
             row = db.execute("SELECT * FROM jobs WHERE id=?", (key,)).fetchone()
             if not row:
                 raise KeyError(key)
+            planned = db.execute("SELECT summary FROM plans WHERE job=?", (key,)).fetchone()
             cases = []
             for doc, digest in db.execute(
                 "SELECT doc,digest FROM cases WHERE job=? ORDER BY rowid", (key,)
@@ -169,16 +210,20 @@ class Library:
             counts[status] = counts.get(status, 0) + 1
         return dict(
             schema_version="1",
-            generator_version="1",
+            generator_version="2" if planned else "1",
             summary={
                 "readiness": counts,
                 "llm_accepted": sum(c["strategy"] == "llm-assisted" for c in cases),
+                "feasibility": dict(
+                    Counter(c.get("feasibility", {}).get("status", "unrecorded") for c in cases)
+                ),
             },
             id=key,
             status=row["status"],
             error=row["error"],
             total=row["total"],
             options=json.loads(row["options"]),
+            plan=json.loads(planned["summary"]) if planned else None,
             llm=json.loads(row["usage"] or "null"),
             cases=cases,
         )

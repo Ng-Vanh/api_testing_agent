@@ -37,7 +37,7 @@ def request_errors(endpoint, template):
     return errors
 
 
-def validate_intent(target, endpoint, template, *, reference=None):
+def validate_intent(target, endpoint, template, *, reference=None, strict=False):
     try:
         errors = request_errors(endpoint, template)
         if target.intent in ("valid", "boundary"):
@@ -75,7 +75,7 @@ def validate_intent(target, endpoint, template, *, reference=None):
             keyword = {"type": "type", "enum": "enum"}.get(
                 mutation, (mutation or "").removeprefix("outside_")
             )
-            allowed_keywords = {keyword, "enum"} if mutation == "type" else {keyword}
+            allowed_keywords = {keyword, "enum"} if mutation == "type" and not strict else {keyword}
             valid = (
                 bool(errors)
                 and any(key == keyword for _, _, key in errors)

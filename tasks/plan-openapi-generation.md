@@ -1,5 +1,7 @@
 # Kế hoạch bổ sung: Tool sinh testcase độc lập từ OpenAPI — V1
 
+> Giai đoạn kế tiếp được mô tả tại [roadmap API Testing V2](plan-api-testing-v2.md). Luồng sinh offline của V1 là nền tảng cho review, thực thi và hồi quy.
+
 Ngày: 2026-12-04. Trạng thái: **luồng generation đã trở thành runtime mặc định**. Xem [bằng chứng triển khai](evidence/generation-v1.md) để đối chiếu nghiệm thu.
 
 Checklist triển khai của kế hoạch này: [todo-openapi-generation.md](todo-openapi-generation.md). Lịch sử M0–M4 và các gate còn mở giữ tại [plan.md](plan.md), [todo.md](todo.md). Kế hoạch này xác định hướng sản phẩm tiếp theo; các gate benchmark QAirline cũ không phải điều kiện để bàn giao V1 sinh testcase.

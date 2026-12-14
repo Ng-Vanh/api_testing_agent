@@ -30,22 +30,26 @@ test("upload an independent contract, plan, generate, reopen and export", async 
       },
     },
   };
-  await page
-    .locator("#upload")
-    .setInputFiles({
-      name: "weights.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(spec)),
-    });
+  await page.locator("#upload").setInputFiles({
+    name: "weights.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(spec)),
+  });
   await expect(page.locator("#op")).toContainText("/weights");
+  await page.locator("#allocation").selectOption("depth");
+  await page.locator("#limit").fill("3");
   await page.getByRole("button", { name: "Xem trước mục tiêu" }).click();
   await expect(page.getByText(/mục tiêu$/).last()).toBeVisible();
+  await expect(
+    page.getByText("4 mục tiêu ngoài giới hạn số ca."),
+  ).toBeVisible();
   await page
     .getByRole("button", { name: "Sinh testcase", exact: true })
     .click();
   await expect(page.getByText(/completed ·/)).toBeVisible({ timeout: 20000 });
   await page.reload();
   await expect(page.getByText(/completed ·/)).toBeVisible();
+  await expect(page.getByText(/3 \/ 7 mục tiêu được chọn/)).toBeVisible();
   const downloading = page.waitForEvent("download");
   await page.getByRole("link", { name: "Tải POSTMAN", exact: true }).click();
   expect((await downloading).suggestedFilename()).toMatch(/postman.json$/);
