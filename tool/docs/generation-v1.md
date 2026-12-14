@@ -27,6 +27,8 @@ Mở http://127.0.0.1:5173. Upload spec, chọn operation, loại ca và số ca
 
 Kết quả feasibility gồm `SAT` khi có mẫu qua kiểm intent, `UNSAT` khi chứng minh được không có giá trị trong miền hỗ trợ, `UNKNOWN` khi chưa tìm được mẫu, và `UNSUPPORTED` cho dạng ngoài phạm vi. Ca `SAT` vẫn có thể `needs_input` nếu kiểm intent mới dùng dữ liệu mẫu. Dùng `POST /api/generations/{id}/cases/{case_id}/validate-inputs` với JSON tên biến và giá trị có kiểu để kiểm lại request sau khi điền dữ liệu. Ví dụ body `{"resourceId": 5}` cho biến số nguyên. Route này kiểm nội bộ và trả kết quả intent.
 
+Trong chi tiết ca đã xác minh, mở **Duyệt expected**, điền HTTP status, người duyệt và căn cứ, rồi bấm **Xác nhận expected**. Có thể chọn content type và response schema phù hợp từ spec. Export Collection sau khi duyệt để nhận assertion của revision mới nhất. Ca chưa duyệt vẫn có thể tải về dưới dạng request. Phạm vi kiểm JSON schema ở P2 gồm kiểu, trường bắt buộc, enum/const, cận số và độ dài, properties, items và additionalProperties cơ bản.
+
 ## Gemma chạy trên máy host
 
 Thêm cấu hình dưới đây vào `tool/backend/.env` và khởi động lại API và worker.

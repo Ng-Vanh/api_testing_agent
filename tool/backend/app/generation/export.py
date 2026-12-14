@@ -3,6 +3,8 @@ import io
 import json
 from urllib.parse import quote
 
+from app.generation.review import postman_tests
+
 
 def csv_text(cases):
     buf = io.StringIO()
@@ -98,6 +100,9 @@ def collection(suite):
             request["body"] = {"mode": "raw", "raw": body}
             headers.append({"key": "Content-Type", "value": "application/json"})
         needed = json.dumps(["baseUrl", *c["variables"], *(v for _, _, _, v in auth)])
+        review = c.get("review", {})
+        if review.get("review_status") == "approved":
+            request["description"] = json.dumps(review, ensure_ascii=False)
         items.append(
             {
                 "name": c["case_id"] + " " + c["objective"],
@@ -117,6 +122,16 @@ def collection(suite):
                 ],
             }
         )
+        if review.get("review_status") == "approved":
+            items[-1]["event"].append(
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": postman_tests(review["assertions"]),
+                    },
+                }
+            )
     return {
         "info": {
             "name": "OpenAPI " + suite["id"],

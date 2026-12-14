@@ -15,6 +15,7 @@ from app.api.middleware import LocalBoundary
 from app.config import DATA_DIR
 from app.generation.core import Options
 from app.generation.export import collection, csv_text
+from app.generation.review import ReviewInput
 from app.generation.store import Library
 
 
@@ -119,6 +120,14 @@ def create_app(manager=None, *, directory=None):
     @app.post("/api/generations/{key}/cases/{case_id}/validate-inputs")
     def validate_inputs(key: str, case_id: str, values: dict[str, StrictInt | StrictStr]):
         return library.validate_inputs(key, case_id, values)
+
+    @app.get("/api/generations/{key}/cases/{case_id}/versions")
+    def versions(key: str, case_id: str):
+        return library.case_versions(key, case_id)
+
+    @app.post("/api/generations/{key}/cases/{case_id}/review", status_code=201)
+    def review_case(key: str, case_id: str, review: ReviewInput):
+        return library.approve_case(key, case_id, review)
 
     @app.post("/api/generations/{key}/cancel")
     def cancel(key: str):

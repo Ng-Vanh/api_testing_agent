@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { api } from "./api/client";
+import CaseReview from "./components/CaseReview";
 
 const post = (body) => ({ method: "POST", body: JSON.stringify(body) });
 const pretty = (value) => JSON.stringify(value, null, 2);
@@ -367,6 +368,7 @@ export default function App() {
                       <p>{c.objective}</p>
                       <pre>{pretty(c)}</pre>
                     </details>
+                    {!running && <CaseReview generationId={id} testCase={c} />}
                   </article>
                 ))}
             </>

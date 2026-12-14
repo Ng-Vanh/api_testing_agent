@@ -1,6 +1,6 @@
 # Checklist triển khai và nghiệm thu API Testing V2
 
-Phạm vi và quyết định kỹ thuật ở [roadmap V2](plan-api-testing-v2.md). **P1.1–P1.4 đã nghiệm thu trong miền schema công bố**, kèm [baseline và kết quả kiểm thử](evidence/api-testing-v2-p1.md). P2–P5 là phần việc tiếp theo. Bằng chứng cũ vẫn dùng để xác định phần tái sử dụng.
+Phạm vi và quyết định kỹ thuật ở [roadmap V2](plan-api-testing-v2.md). **P1.1–P1.4 và P2.1–P2.3 đã nghiệm thu trong phạm vi công bố**, kèm [baseline P1](evidence/api-testing-v2-p1.md) và [kết quả P2](evidence/api-testing-v2-p2.md). P3–P5 là phần việc tiếp theo. Bằng chứng cũ vẫn dùng để xác định phần tái sử dụng.
 
 ## Phần việc và mốc kiểm tra
 
@@ -35,10 +35,10 @@ Trạng thái hiện tại đánh giá luồng sản phẩm mặc định. Cột
 | 2 | Sinh ca valid, invalid và boundary | Có theo tập quy tắc hiện tại, còn thiếu với một số ràng buộc kết hợp | P1 |
 | 3 | Sinh khi backend đích chưa chạy | Có, có test chặn kết nối ra ngoài | P1 |
 | 4 | Xác minh intent và phân loại khả thi | Một phần. Có kiểm intent nhưng `unsupported` còn gộp nhiều nguyên nhân | P1 |
-| 5 | Quản lý testcase theo mục tiêu | Một phần. Có lịch sử generation, thiếu phiên bản ca đã review phục vụ hồi quy | P2 |
-| 6 | Review expected và assertion | Một phần. UI hiển thị expected và yêu cầu review, chưa lưu phê duyệt theo version | P2 |
+| 5 | Quản lý testcase theo mục tiêu | Có lịch sử generation và phiên bản ca duyệt. Sử dụng phiên bản cho hồi quy thuộc P3 | P2 |
+| 6 | Review expected và assertion | UI duyệt status, content type và response schema trong phạm vi hỗ trợ, lưu phiên bản và căn cứ | P2 |
 | 7 | Quản lý môi trường và dữ liệu thật | Một phần. Có biến và Postman Environment template, profile/fixture runtime còn ở luồng nghiên cứu | P3 |
-| 8 | Export bộ test có thể chạy và tự chấm | Một phần. Postman Collection gửi được request khi có biến, chưa xuất assertion response | P2 |
+| 8 | Export bộ test có thể chạy và tự chấm | Có cho ca đã duyệt và đủ biến qua Postman/Newman | P2 |
 | 9 | Thực thi HTTP request trên bộ ca đã review | Executor có ở luồng nghiên cứu, chưa được nối vào generation UI | P3 |
 | 10 | Kiểm status, schema và assertions | Validator có ở luồng nghiên cứu, cần dùng cùng oracle đã duyệt trong sản phẩm | P3 |
 | 11 | Lưu actual response và verdict | Có ở luồng nghiên cứu, artifact generation hiện lưu kết quả thiết kế | P3 |

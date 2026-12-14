@@ -11,6 +11,7 @@ from uuid import uuid4
 from app.adapters.llm import LLMClient, LLMConfig
 from app.engine.spec import analyze
 from app.generation.core import Options, bind_inputs, build_base, build_case, plan, quality
+from app.generation.review import CaseVersion, approve
 from app.storage.locking import ProcessLock
 
 
@@ -26,6 +27,9 @@ class Library:
             CREATE TABLE IF NOT EXISTS cases(job TEXT,id TEXT,doc TEXT,digest TEXT,PRIMARY KEY(job,id));
             CREATE TABLE IF NOT EXISTS heartbeat(id INTEGER PRIMARY KEY,stamp REAL);
             CREATE TABLE IF NOT EXISTS plans(job TEXT PRIMARY KEY,summary TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS case_versions(
+                job TEXT,case_id TEXT,revision INTEGER,doc TEXT,PRIMARY KEY(job,case_id,revision)
+            );
             """)
 
     @contextmanager
@@ -191,7 +195,55 @@ class Library:
         reference, _ = build_base(endpoint, target)
         return {**quality(endpoint, target, request, reference), "scope": "concrete_request"}
 
-    def detail(self, key):
+    def case_versions(self, job_id, case_id):
+        suite = self.detail(job_id, include_reviews=False)
+        case = next((case for case in suite["cases"] if case["case_id"] == case_id), None)
+        if case is None:
+            raise KeyError(case_id)
+        original = CaseVersion(
+            case_id=case_id,
+            spec_id=suite["options"]["spec_id"],
+            case=case,
+            revision=1,
+            review_status="needs_review",
+        )
+        with self.db() as db:
+            records = db.execute(
+                "SELECT doc FROM case_versions WHERE job=? AND case_id=? ORDER BY revision",
+                (job_id, case_id),
+            ).fetchall()
+        return [original.model_dump(mode="json"), *(json.loads(row["doc"]) for row in records)]
+
+    def approve_case(self, job_id, case_id, review):
+        original = CaseVersion.model_validate(self.case_versions(job_id, case_id)[0])
+        if not original.case.get("validation", {}).get("valid"):
+            raise ValueError("Ca chưa có request đã xác minh")
+        endpoint = next(
+            (
+                e
+                for e in self.endpoints(original.spec_id)
+                if e.operation_id == original.case["operation_id"]
+            ),
+            None,
+        )
+        if endpoint is None:
+            raise ValueError("Operation không có trong snapshot OpenAPI")
+        with self.db() as db:
+            db.execute("BEGIN IMMEDIATE")
+            current = db.execute(
+                "SELECT COALESCE(MAX(revision),1) FROM case_versions WHERE job=? AND case_id=?",
+                (job_id, case_id),
+            ).fetchone()[0]
+            if current != review.based_on:
+                raise ValueError("Case revision đã thay đổi; tải lại trước khi duyệt")
+            version = approve(original, endpoint, review, current + 1)
+            db.execute(
+                "INSERT INTO case_versions VALUES(?,?,?,?)",
+                (job_id, case_id, version.revision, version.model_dump_json()),
+            )
+        return version.model_dump(mode="json")
+
+    def detail(self, key, *, include_reviews=True):
         with self.db() as db:
             row = db.execute("SELECT * FROM jobs WHERE id=?", (key,)).fetchone()
             if not row:
@@ -204,6 +256,18 @@ class Library:
                 if hashlib.sha256(doc.encode()).hexdigest() != digest:
                     raise ValueError("Case integrity check failed")
                 cases.append(json.loads(doc))
+            if include_reviews:
+                reviews = {
+                    row["case_id"]: json.loads(row["doc"])
+                    for row in db.execute(
+                        "SELECT case_id,doc FROM case_versions WHERE job=? ORDER BY revision",
+                        (key,),
+                    )
+                }
+                for case in cases:
+                    if review := reviews.get(case["case_id"]):
+                        case["review"] = {k: v for k, v in review.items() if k != "case"}
+                        case["expected_review"] = "approved"
         counts = {}
         for case in cases:
             status = case["readiness"]
