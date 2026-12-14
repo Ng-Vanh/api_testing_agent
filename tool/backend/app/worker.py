@@ -6,6 +6,7 @@ from pathlib import Path
 
 from app.config import DATA_DIR
 from app.generation.store import Library
+from app.runtime.service import Runner
 
 
 def main():
@@ -17,11 +18,15 @@ def main():
     library = Library(args.data_dir)
     if args.check:
         return
+    runner = Runner(library)
     if args.once:
-        library.work_once()
+        if not library.work_once():
+            runner.work_once()
         return
     while True:
-        if not library.work_once():
+        generation = library.work_once()
+        runtime = runner.work_once()
+        if not generation and not runtime:
             time.sleep(1)
 
 

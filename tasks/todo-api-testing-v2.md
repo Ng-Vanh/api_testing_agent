@@ -1,6 +1,6 @@
 # Checklist triển khai và nghiệm thu API Testing V2
 
-Phạm vi và quyết định kỹ thuật ở [roadmap V2](plan-api-testing-v2.md). **P1.1–P1.4 và P2.1–P2.3 đã nghiệm thu trong phạm vi công bố**, kèm [baseline P1](evidence/api-testing-v2-p1.md) và [kết quả P2](evidence/api-testing-v2-p2.md). P3–P5 là phần việc tiếp theo. Bằng chứng cũ vẫn dùng để xác định phần tái sử dụng.
+Phạm vi và quyết định kỹ thuật ở [roadmap V2](plan-api-testing-v2.md). **P1–P3 đã được kiểm chứng trong phạm vi công bố**, kèm [baseline P1](evidence/api-testing-v2-p1.md), [kết quả P2](evidence/api-testing-v2-p2.md) và [kết quả P3](evidence/api-testing-v2-p3.md). P4–P5 là phần việc tiếp theo. Bằng chứng cũ vẫn dùng để xác định phần tái sử dụng.
 
 ## Phần việc và mốc kiểm tra
 
@@ -37,12 +37,12 @@ Trạng thái hiện tại đánh giá luồng sản phẩm mặc định. Cột
 | 4 | Xác minh intent và phân loại khả thi | Một phần. Có kiểm intent nhưng `unsupported` còn gộp nhiều nguyên nhân | P1 |
 | 5 | Quản lý testcase theo mục tiêu | Có lịch sử generation và phiên bản ca duyệt. Sử dụng phiên bản cho hồi quy thuộc P3 | P2 |
 | 6 | Review expected và assertion | UI duyệt status, content type và response schema trong phạm vi hỗ trợ, lưu phiên bản và căn cứ | P2 |
-| 7 | Quản lý môi trường và dữ liệu thật | Một phần. Có biến và Postman Environment template, profile/fixture runtime còn ở luồng nghiên cứu | P3 |
+| 7 | Quản lý môi trường và dữ liệu thật | UI chọn profile đã cấu hình, worker bind fixture có kiểu và đọc bearer từ tham chiếu biến môi trường | P3 |
 | 8 | Export bộ test có thể chạy và tự chấm | Có cho ca đã duyệt và đủ biến qua Postman/Newman | P2 |
-| 9 | Thực thi HTTP request trên bộ ca đã review | Executor có ở luồng nghiên cứu, chưa được nối vào generation UI | P3 |
-| 10 | Kiểm status, schema và assertions | Validator có ở luồng nghiên cứu, cần dùng cùng oracle đã duyệt trong sản phẩm | P3 |
-| 11 | Lưu actual response và verdict | Có ở luồng nghiên cứu, artifact generation hiện lưu kết quả thiết kế | P3 |
-| 12 | Report coverage và hồi quy | Một phần. Có report/evaluator cũ, chưa có hồi quy dựa trên suite đã duyệt ở luồng sản phẩm | P3 |
+| 9 | Thực thi HTTP request trên bộ ca đã review | Worker chạy bộ ca từ generation UI trên profile đã cấu hình | P3 |
+| 10 | Kiểm status, schema và assertions | Worker làm phép kiểm theo assertion đã duyệt trong revision | P3 |
+| 11 | Lưu actual response và verdict | Report runtime lưu trace đã redaction, verdict và kết quả từng assertion | P3 |
+| 12 | Report coverage và hồi quy | Report đếm operation và mục tiêu, replay ghim revision gốc và so chênh lệch assertion | P3 |
 | 13 | Chạy chuỗi API phụ thuộc trạng thái | Một phần. Scenario executor cũ hỗ trợ chuỗi cấu hình | P4 |
 | 14 | Sinh ca từ business rules | Một phần. Có evaluator nghiệp vụ cũ cho rule khai báo, chưa có luồng đề xuất và duyệt trong sản phẩm | P5 |
 | 15 | Đánh giá hiệu quả LLM | Đã smoke model thật, chưa có đối chứng đủ để kết luận lợi ích | P5 |

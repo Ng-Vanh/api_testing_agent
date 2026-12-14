@@ -1,5 +1,6 @@
 """Browser acceptance with a private library and a target-free, loopback-only stack."""
 
+import json
 import os
 import shutil
 import socket
@@ -20,25 +21,55 @@ def main():
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         url = f"http://127.0.0.1:{port}"
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            target_port = sock.getsockname()[1]
+        target = f"http://127.0.0.1:{target_port}"
+        profiles = Path(directory) / "generation/environments"
+        profiles.mkdir(parents=True)
+        (profiles / "catalog-fixture.json").write_text(
+            json.dumps(
+                {
+                    "base_url": target,
+                    "allowed_origins": [target],
+                    "allowed_ips": ["127.0.0.1"],
+                    "probe_path": "/health",
+                    "allow_writes": True,
+                }
+            )
+        )
         env = {
             **os.environ,
             "APITEST_DATA_DIR": directory,
             "APITEST_SERVE_UI": "true",
             "APITEST_UI_ORIGIN": url,
             "APITEST_E2E_URL": url,
+            "APITEST_E2E_CATALOG": target,
+            "APITEST_RUNTIME_PROFILES_DIR": str(profiles),
         }
         if shutil.which("google-chrome"):
             env.setdefault("CHROME_BIN", shutil.which("google-chrome"))
         for cmd in (
             [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port)],
             [sys.executable, "-m", "app.worker"],
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "fixtures.catalog_api:app",
+                "--port",
+                str(target_port),
+            ],
         ):
             proc = subprocess.Popen(cmd, env=env)
             cleanup.callback(proc.wait)
             cleanup.callback(proc.terminate)
         for _ in range(100):
             try:
-                if httpx.get(url + "/health").json()["worker"]["active"]:
+                if (
+                    httpx.get(url + "/health").json()["worker"]["active"]
+                    and httpx.get(target + "/health").is_success
+                ):
                     break
             except httpx.ConnectError:
                 pass

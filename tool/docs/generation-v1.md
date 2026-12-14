@@ -29,6 +29,8 @@ Kết quả feasibility gồm `SAT` khi có mẫu qua kiểm intent, `UNSAT` khi
 
 Trong chi tiết ca đã xác minh, mở **Duyệt expected**, điền HTTP status, người duyệt và căn cứ, rồi bấm **Xác nhận expected**. Có thể chọn content type và response schema phù hợp từ spec. Export Collection sau khi duyệt để nhận assertion của revision mới nhất. Ca chưa duyệt vẫn có thể tải về dưới dạng request. Phạm vi kiểm JSON schema ở P2 gồm kiểu, trường bắt buộc, enum/const, cận số và độ dài, properties, items và additionalProperties cơ bản.
 
+Để chạy ngay trên UI và lưu actual response cùng verdict, xem [hướng dẫn runtime V2](runtime-v2.md).
+
 ## Gemma chạy trên máy host
 
 Thêm cấu hình dưới đây vào `tool/backend/.env` và khởi động lại API và worker.

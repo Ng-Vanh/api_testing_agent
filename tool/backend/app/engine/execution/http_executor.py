@@ -25,6 +25,10 @@ def public_trace(trace: ExecutionTrace) -> dict:
                 if key.lower().replace("-", "_") in {s.replace("-", "_") for s in SENSITIVE}:
                     if isinstance(val, str) and val:
                         secrets.append(val)
+                        if key.lower() == "authorization" and val.lower().startswith("bearer "):
+                            token = val[7:].strip()
+                            if token:
+                                secrets.append(token)
                 else:
                     collect(val)
         elif isinstance(value, list):

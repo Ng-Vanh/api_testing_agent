@@ -17,6 +17,8 @@ from app.generation.core import Options
 from app.generation.export import collection, csv_text
 from app.generation.review import ReviewInput
 from app.generation.store import Library
+from app.runtime.api import routes
+from app.runtime.service import Runner
 
 
 class SpecUpload(BaseModel):
@@ -39,6 +41,8 @@ def create_app(manager=None, *, directory=None):
         ]
         + os.getenv("APITEST_UI_ORIGIN", "").split(","),
     )
+
+    app.include_router(routes(Runner(library)))
 
     @app.exception_handler(KeyError)
     async def missing(request, exc):
