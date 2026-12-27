@@ -56,3 +56,6 @@ experiments/tmp/
 *.swo
 .DS_Store
 Thumbs.db
+
+# Ghi chú làm việc riêng cho Claude Code
+CLAUDE.md

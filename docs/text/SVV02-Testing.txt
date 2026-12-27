@@ -1,0 +1,3284 @@
+SOFTWARE VERIFICATION
+    & VALIDATION
+Phần 2: Tes9ng
+Giới thiệu
+
+
+
+
+             chương trình máy ;nh
+             (computer programs)
+
+
+
+
+                 dữ liệu (data)
+
+
+
+
+                 tài liệu liên quan
+                 (documentation)
+                                      4
+Kiểm thử (testing)
+
+• Kiểm thử (software testing): là một quy trình phân tích và đánh giá một thành
+  phần phần mềm (software item) để phát hiện sự khác biệt giữa thành phần đó với
+  các yêu cầu đặt ra (gọi là lỗi)
+
+• Đối tượng: chương trình máy tính
+
+
+
+
+                              chương trình máy ;nh
+                              (computer programs)
+
+
+
+
+                                                                               5
+Các khái niệm
+
+• Ca kiểm thử (test case): là một cặp <input, expected outcome>
+
+• Khi thực hiện một ca kiểm thử người ta sẽ đưa input tương ứng vào
+  chương trình và kiểm tra kết quả trả về của hệ thống
+
+        • Passed test: là trạng thái sau khi thực hiện một ca kiểm thử thu
+          được kết quả trả về tương ứng với kết quả mong đợi
+
+        • Failed test: ngược lại
+
+• Test suite: là một tập hợp các test case được xây dựng để kiểm thử cho 1
+  chức năng hoặc 1 nhóm chức năng của phần mềm
+
+
+
+
+                                                                         6
+Khó khăn
+
+• Nâng cao chất lượng phần mềm nhưng không vượt quá chất lượng khi thiết kế vì
+  chỉ phát hiện các lỗi tiềm tàng và sửa chúng
+
+• Phát hiện lỗi bị hạn chế do được thực hiện thủ công là chính
+
+• Dễ bị ảnh hưởng tâm lý khi kiểm thử
+
+• Khó đảm bảo tính đầy đủ của kiểm thử
+
+
+
+
+                                                                             7
+Lưu ý
+
+• Chất lượng phần mềm do khâu thiết kế quyết định là chủ yếu, chứ không phải
+  khâu kiểm thử;
+
+• Tính dễ kiểm thử phụ thuộc vào cấu trúc của chương trình;
+
+• Người kiểm thử và người phát triển nên khác nhau;
+
+• Dữ liệu thử cho kết quả bình thường thì không mang lại nhiều ý nghĩa, cần có
+  những dữ liệu kiểm thử để phát hiện ra lỗi;
+
+• Khi thiết kế trường hợp thử, không chỉ cần dữ liệu đầu vào, mà phải thiết kế
+  trước cả dữ liệu kết quả sẽ có;
+
+• Khi phát sinh thêm trường hợp thử thì nên thử lại những trường hợp
+  kiểm thử trước đó để tránh ảnh hưởng lan truyền.
+
+
+
+                                                                             8
+Các kĩ thuật kiểm thử
+
+• Có 2 kỹ thuật kiểm thử cơ bản:
+
+   • Kiểm thử hộp đen – black box testing
+   • Kiểm thử hộp trắng – white box testing
+
+• Cả hai kỹ thuật này đều yêu cầu phải thực thi chương trình
+
+• Cần thiết kế các ca kiểm thử để có thể phát hiện nhiều lỗi nhất
+
+• Việc sử dụng kỹ thuật nào phụ thuộc vào các giai đoạn (các mức
+
+ kiểm thử khác nhau) trong quá trình phát triển phần mềm
+
+
+
+
+                                                                    9
+Whitebox Tes9ng
+KIỂM THỬ HỘP TRẮNG
+
+§ Kiểm thử hộp trắng là chiến lược kiểm thử dựa trên cấu trúc chức năng (structural testing)
+  nhằm kiểm tra về mặt thuật toán và cấu trúc bên trong của sản phẩm phần mềm.
+
+
+
+
+                       Input                                    Output
+
+
+
+
+                                 Hình 1.1: Kiểm thử hộp trắng
+
+
+
+
+                                                                                          11
+KIỂM THỬ HỘP TRẮNG
+
+§ Được thực hiện bởi lập trình viên và các kiểm thử viên;
+
+§ Thực hiện chủ yếu ở giai đoạn kiểm thử đơn vị và kiểm thử tích hợp.
+
+
+
+  Development                                                                           Testing
+  Requireme                                                                            Acceptanc
+     nts                                                                                   e
+           High-level                                                              System
+            design
+                        Detailed                                      IntegraGon
+                         design
+
+                                   Coding                     Unit
+                            Hình 1.2: Mô hình chữ V và kiểm thử hộp trắng
+
+
+
+
+                                                                                                   12
+KIỂM THỬ HỘP TRẮNG
+
+Các phương pháp thiết kế ca kiểm thử
+§ Kiểm thử luồng điều khiển
+
+    • Bao phủ tất cả đường dẫn
+    • Bao phủ lệnh
+    • Bao phủ nhánh
+§ Kiểm thử luồng dữ liệu
+
+    • Bao phủ tất cả các điểm định nghĩa của biến
+    • Bao phủ tất cả các điểm sử dụng của biến
+    • ...
+
+•
+                                                    13
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+
+Đồ thị luồng điều khiển (Control Flow Graph - CFG)
+§ Đồ thị luồng điều khiển thể hiện tập hợp tất cả các đường dẫn từ điểm bắt đầu tới điểm kết
+  thúc của chương trình được biểu diễn bằng đồ thị;
+
+§ Biểu diễn cấu trúc của một đơn vị chương trình.
+
+
+
+
+                                                                                          14
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+
+Đồ thị luồng điều khiển (CFG)
+
+§ Một đường dẫn (path) của chương trình
+
+  • Là một chuỗi các câu lệnh (statement) từ điểm bắt đầu cho đến
+    điểm kết thúc của chương trình
+  • Với mỗi một dữ liệu đầu vào (input data), chương trình có thể
+    thực thi theo các đường dẫn khác nhau (execution path)
+§ Mục đích của việc thiết kế các ca kiểm thử
+
+  • Tìm ra những đường dẫn (path) có lỗi hoặc tiềm ẩn nhiều lỗi nhất
+    có thể
+
+
+                                                                   15
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+
+Các tiêu chí lựa chọn đường dẫn chương trình
+§ Bao phủ toàn bộ các đường dẫn (vét cạn)
+
+  • Nếu chương trình có 10 lệnh rẽ nhánh thì số đường dẫn tối đa là
+    210 = 1024 đường dẫn, nên có 1024 test case.
+§ Bao phủ lệnh
+
+  • Đảm bảo mọi câu lệnh trong chương trình đều được kiểm tra
+§ Bao phủ nhánh
+
+  • Đảm bảo mọi nhánh rẽ tương ứng với giá trị true/false ở câu lệnh
+    điều kiện trong chương trình đều được kiểm thử.
+
+
+                                                                   16
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+Ví dụ
+
+
+
+§ Cho đoạn chương trình sau
+
+    bool foo(int a, int b) {
+     bool c;
+     if (a==0)
+      c = b < 5;
+     else
+      c = b < 0;
+     return c;
+    }
+
+
+                               17
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+Ví dụ
+
+§ Vẽ sơ đồ luồng điều khiển
+
+    bool foo(int a, int b) {                           a, b   1
+
+     bool c;
+     if (a==0)                                    T
+                                                       a==
+                                                        2
+                                                                   F
+                                                        0
+      c = b < 5;
+                                   T                   F      T              F
+     else                                    3
+                                            b<5                    b<0
+                                                                       4
+
+
+
+      c = b < 0;
+     return c;                 c = true 5                                  c = false 6
+
+    }
+                                                      return c 7
+
+
+                                        Hình 2.1: Sơ đồ luồng điều khiển
+
+
+
+
+                                                                                         18
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+Tiêu chí phủ đường dẫn
+
+§ Lựa chọn tất cả các đường dẫn (path) có thể có trong chương trình
+§ Mỗi path sẽ tương ứng với 1 test case
+                                                                         1
+                                                                  a, b
+
+
+                                                             T                F
+§ Xác định các đường dẫn                                          a==
+                                                                   2
+
+                                                                   0
+1)   1-2-3-5-7
+                                              T         3
+                                                                  F      T        4
+                                                                                        F
+2)   1-2-3-6-7                                         b<5                    b<0
+
+3)   1-2-4-5-7
+4)   1-2-4-6-7                            c = true 5                                  c = false 6
+
+
+                                                                 return c 7
+
+
+                                                   Hình 2.1: Sơ đồ luồng điều khiển
+
+
+
+
+                                                                                                    19
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+Tiêu chí phủ đường dẫn
+
+
+
+          a==0   b<5   b<0   return                           a, b   1
+
+      1    T      T     T      T
+      2    T      T     F      T                         T                F
+                                                              a==
+                                                               2
+      3    T      F     T      -                               0
+      4    T      F     F      F
+                                          T                   F      T              F
+      5    F      T     T      T                    3                         4
+                                                   b<5                    b<0
+      6    F      F     T      -
+      7    F      T     F      F
+      8    F      F     F      F      c = true 5                                  c = false 6
+
+
+                                                             return c 7
+
+
+                                               Hình 2.1: Sơ đồ luồng điều khiển
+
+
+
+
+                                                                                                20
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+Tiêu chí phủ đường dẫn
+
+
+
+              a==0   b<5       b<0   return                           a, b   1
+
+          1    T      T         T      T
+     1)
+          2    T      T         F      T                         T                F
+                                                                      a==
+                                                                       2
+          3    T      F         T      -                               0
+     2)   4    T      F         F      F
+     3)                                           T                   F      T              F
+          5    F      T         T      T                    3                         4
+                                                           b<5                    b<0
+          6    F      F         T      -
+
+     4)
+          7    F      T         F      F
+          8    F      F         F      F      c = true 5                                  c = false 6
+
+1)   <T,T,*> 1-2(T)-3(T)-5-7
+2)   <T,F,F> 1-2(T)-3(F)-6-7                                         return c 7
+
+3)   <F,T,T> 1-2(F)-4(T)-5-7
+                                                       Hình 2.1: Sơ đồ luồng điều khiển
+4)   <F,*,F> 1-2(F)-4(F)-6-7
+
+
+
+
+                                                                                                        21
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+Tiêu chí phủ đường dẫn
+
+
+
+               a==0   b<5   b<0   return                                   a, b   1
+
+           1    T      T     T       T
+      1)
+           2    T      T     F       T                                T                F
+                                                                           a==
+                                                                            2
+           3    T      F     T       -                                      0
+      2)   4    T      F     F       F
+      3)                                                 T                 F      T               F
+           5    F      T     T       T                           3                         4
+                                                                b<5                    b<0
+           6    F      F     T       -
+
+      4)
+           7    F      T     F       F
+           8    F      F     F       F             c = true 5                                   c = false 6
+
+ 1)   <T,T,*> 1-2(T)-3(T)-5-7 => TC: foo(0,3) => true
+ 2)   <T,F,F> 1-2(T)-3(F)-6-7 => TC: foo(0,6) => false                    return c 7
+
+ 3)   <F,T,T> 1-2(F)-4(T)-5-7 => TC: foo(1,-2) => true
+                                                             Hình 2.1: Sơ đồ luồng điều khiển
+ 4)   <F,*,F> 1-2(F)-4(F)-6-7 => TC: foo(1,3) => false
+
+
+
+
+                                                                                                              22
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+Nhận xét (1)
+
+§ Với bài toán kiểm thử đường dẫn ta cần xây dựng đồ
+ thị luồng điều khiển
+§ Cần xác định các đường dẫn và các giá trị cần thiết
+ của biến/tham số để thiết kế các test case
+
+
+
+
+                                                    23
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+Nhận xét (2)
+
+§ Có thể tồn tại một số đường dẫn không thể thiết kế
+  được test case ví dụ không thể thực thi đường dẫn
+  đi qua các node 1, 2, 3, 4 như ở hình bên
+                                               1
+
+
+
+
+                                  F       2
+                                                    T
+                                         a>0
+
+                                               F        3
+                                                              T
+                                                     a<0
+
+
+                                                                     4
+
+
+
+
+                                   Hình 2.2: Đường đi không hợp lệ
+
+
+                                                                         24
+KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+Nhận xét (3)
+
+§ Trong trường hợp chương trình có câu lệnh lặp (đặc
+  biệt với câu lệnh lặp không xác định) thì số lượng
+  test case sẽ rất lớn (hoặc không thể xác định được).
+
+
+                      F
+
+
+                             T
+
+
+
+
+                                                         25
+KỸ THUẬT BAO PHỦ LỆNH
+ Mục tiêu
+
+§ Đảm bảo mỗi câu lệnh đều được thực thi ít nhất 1 lần
+
+§ Như vậy: mọi đỉnh của đồ thị luồng điều khiển đều được xuất hiện ít nhất 1 lần
+ trong các đường dẫn
+
+
+
+
+                                                                              26
+KỸ THUẬT BAO PHỦ LỆNH
+Ví dụ
+
+§ Cho đoạn chương trình
+  bool foo(int a, int b) {
+   bool c;                                               a, b    1
+
+
+   if (a==0)
+                                                   T                  F
+    c = b < 5;                                          a==0
+                                                             2
+
+
+   else
+    c = b < 0;                   T             3
+                                                         F       T         4
+                                                                                  F
+                                             b<5                          b<0
+   return c;
+  }
+                             c = true   5
+                                                                                c = false 6
+
+
+                                                       return c 7
+
+
+                                            Hình 1.1: Sơ đồ luồng điều khiển
+
+
+
+
+                                                                                              27
+KỸ THUẬT BAO PHỦ LỆNH
+Ví dụ
+
+§ Cho đoạn chương trình
+  bool foo(int a, int b) {
+   bool c;                                               a, b    1
+
+
+   if (a==0)
+                                                   T                  F
+    c = b < 5;                                          a==0
+                                                             2
+
+
+   else
+    c = b < 0;                   T             3
+                                                         F       T         4
+                                                                                  F
+                                             b<5                          b<0
+   return c;
+  }
+                             c = true   5
+                                                                                c = false 6
+
+
+                                                       return c 7
+
+  1. TC foo(0,3) => true
+                                            Hình 1.1: Sơ đồ luồng điều khiển
+  2. TC foo(1,3) => false
+
+
+
+                                                                                              28
+KỸ THUẬT BAO PHỦ NHÁNH
+ Mục tiêu
+
+§ Đảm bảo mỗi điểm quyết định trên đồ thị (điểm tại đó có nhánh rẽ) đều được
+ kiểm thử
+   • ít nhất 1 lần với nhánh tương ứng với giá trị điều kiện là true và
+
+   • ít nhất 1 lần với nhánh có giá trị điều kiện là false.
+
+
+
+
+                                         T                    F
+                                                 ĐK
+
+
+
+
+                                                                          29
+KỸ THUẬT BAO PHỦ NHÁNH
+Ví dụ
+§ Trường hợp 1
+  bool foo(int a, int b) {
+   bool c;                                                     1
+                                                       a, b
+   if (a==0)
+         T
+    c = b < 5;                                    T                 F
+           T                                               2
+   else                                                a==0
+
+    c = b < 0;
+                                 T           3
+                                                       F       T         4
+                                                                                F
+   return c;                                b<5                         b<0
+  }
+                             c = true   5
+                                                                              c = false 6
+
+
+                                                      return c 7
+
+
+     TC: foo(0,3) => true                   Hình 2.1: a==0 (T) và b<5 (T)
+
+
+
+
+                                                                                            30
+KỸ THUẬT BAO PHỦ NHÁNH
+Ví dụ
+§ Trường hợp 2
+  bool foo(int a, int b) {
+   bool c;                                                     1
+                                                       a, b
+   if (a==0)
+         T
+    c = b < 5;                                    T      2
+                                                                    F
+   else F                                              a==0
+
+    c = b < 0;                   T           3         F      T          4
+                                                                                F
+   return c;                                b<5                         b<0
+  }
+                             c = true   5
+                                                                              c = false 6
+
+
+                                                      return c 7
+
+
+     TC: foo(0,6) => false                  Hình 2.2: a==0 (T) và b<5 (F)
+
+
+
+
+                                                                                            31
+KỸ THUẬT BAO PHỦ NHÁNH
+Ví dụ
+§ Trường hợp 3
+  bool foo(int a, int b) {
+   bool c;                                                     1
+                                                       a, b
+   if (a==0)
+         F
+    c = b < 5;                                    T        2        F
+   else                                                a==0
+
+    c = b < 0;                   T                     F       T              F
+   returnTc;
+                                             3                          4
+                                            b<5                      b<0
+  }
+                             c = true   5
+                                                                            c = false 6
+
+
+                                                      return c 7
+
+
+     TC: foo(1,-2) => true                  Hình 2.3: a==0 (F) và b<0 (T)
+
+
+
+
+                                                                                          32
+KỸ THUẬT BAO PHỦ NHÁNH
+Ví dụ
+§ Trường hợp 4
+  bool foo(int a, int b) {
+   bool c;                                                     1
+                                                       a, b
+   if (a==0)
+         F
+    c = b < 5;                                    T        2        F
+   else                                                a==0
+
+    c = b < 0;
+           F                     T           3
+                                                       F       T        4     F
+   return c;                                b<5                      b<0
+  }
+                             c = true   5
+                                                                            c = false 6
+
+
+                                                      return c 7
+
+
+     TC: foo(1,3) => false                  Hình 2.4: a==0 (F) và b<0 (F)
+
+
+
+
+                                                                                          33
+SO SÁNH CÁC TIÊU CHÍ
+
+
+§ Tiêu chí mạnh nhất: bao phủ mọi đường dẫn
+
+§ Tiêu chí yếu nhất: bao phủ mọi câu lệnh
+
+ • Với các câu lệnh rẽ nhánh có thể chỉ cần kiểm thử 1 nhánh tương ứng với
+   giá trị true/false
+
+ • Thường được kết hợp thêm tiêu chí bao phủ điểm quyết định.
+
+
+
+
+                                                                         34
+SO SÁNH CÁC TIÊU CHÍ
+Ví dụ 1
+§ Các oêu chí
+   • Bao phủ đường dẫn: 2 test case
+   • Bao phủ nhánh: 2 test case
+                                                        1
+   • Bao phủ lệnh: 2 test case
+§ Các test case                                                      F
+                                            T
+   • TC1: 1-2-3-5                                       2
+   • TC2: 1-2-4-5
+                                       3                                   4
+
+
+
+
+                                                         5
+
+
+
+                                      Hình 3.1: Sơ đồ luồng điều khiển ví dụ 1
+
+
+
+
+                                                                                 35
+SO SÁNH CÁC TIÊU CHÍ
+Ví dụ 2
+§ Bao phủ đường dẫn: 4 test case
+§ Các test case                                     1
+   • TC1: 1-2-3-5-6-8                    T                        F
+   • TC2: 1-2-3-5-7-8                               2
+
+   • TC3: 1-2-4-5-6-8               3                                  4
+   • TC4: 1-2-4-5-7-8
+
+                                         T                        F
+                                                     5
+
+
+                                    6                                  7
+
+
+
+
+                                                     8
+
+                                   Hình 3.2: Sơ đồ luồng điều khiển ví dụ 2
+
+
+
+
+                                                                              36
+SO SÁNH CÁC TIÊU CHÍ
+Ví dụ 2
+§ Bao phủ nhánh: 2 test case
+§ Các test case                                 1
+   • TC1: 1-2-3-5-6-8                T                        F
+   • TC2: 1-2-4-5-7-8                           2
+
+
+                                3                                  4
+
+
+
+
+                                     T                        F
+                                                 5
+
+
+                                6                                  7
+
+
+
+
+                                                 8
+
+                               Hình 3.2: Sơ đồ luồng điều khiển ví dụ 2
+
+
+
+
+                                                                          37
+SO SÁNH CÁC TIÊU CHÍ
+Ví dụ 2
+§ Bao phủ lệnh: 2 test case
+§ Các test case                                1
+   • TC1: 1-2-3-5-6-8               T                        F
+   • TC2: 1-2-4-5-7-8                          2
+
+
+                               3                                  4
+
+
+
+
+                                    T                        F
+                                                5
+
+
+                               6                                  7
+
+
+
+
+                                                8
+
+                              Hình 3.2: Sơ đồ luồng điều khiển ví dụ 2
+
+
+
+
+                                                                         38
+SO SÁNH CÁC TIÊU CHÍ
+Nhận xét
+§ Bao phủ đường dẫn: 4 test case
+§ Bao phủ nhánh: 2 test case               1
+
+§ Bao phủ lệnh: 2 test case            T       F
+                                           2
+
+• Phủ đường dẫn: mạnh nhất         3               4
+
+
+
+
+                                       T       F
+                                           5
+
+
+                                   6               7
+
+
+
+
+                                           8
+
+
+
+
+                                                       39
+BÀI TOÁN KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+Bài toán kiểm thử luồng điều khiển
+
+§ Mô tả
+  • Cho một đoạn chương trình (mã nguồn)
+  • Thiết kế các ca kiểm thử đảm bảo bao phủ đường dẫn
+    (/nhánh/câu lệnh)
+
+
+                 Input                                   Output
+
+
+
+
+                          Hình 1.1: Kiểm thử hộp trắng
+
+
+
+
+                                                                  40
+BÀI TOÁN KIỂM THỬ LUỒNG ĐIỀU KHIỂN
+Bài toán kiểm thử luồng điều khiển
+
+§ Cách giải quyết bài toán
+  • Bước 1: Vẽ đồ thị CFG tương ứng với đoạn chương trình đã
+    cho.
+  • Bước 2: Xác định các đường đi (/nhánh rẽ/câu lệnh) tương
+    ứng theo yêu cầu của đề bài.
+  • Bước 3: Xác định các giá trị đầu vào tương ứng theo các
+    đường đi (/nhánh rẽ/câu lệnh) ở bước 2.
+  • Bước 4: Xác định các test case tương ứng với các giá trị cm
+    được ở bước 3.
+
+
+
+                                                              41
+BÀI TẬP ÁP DỤNG
+Ví dụ 1: giảm giá sản phẩm
+
+• Cho chương trình để xét giảm giá sản phẩm với mô tả như sau:
+§ Đầu vào:
+
+ • có là thành viên hay không
+ • có mã khuyến mãi hay không
+§ Đầu ra:
+
+ • giảm 10% khi là thành viên hoặc giảm 7% nếu chưa phải là
+   thành viên
+ • giảm thêm 5% nếu có mã khuyến mãi hoặc chỉ giảm 3% nếu
+   không có mã
+
+
+                                                                 42
+BÀI TẬP ÁP DỤNG
+Đoạn mã chương trình
+
+int giamgia(bool thanh_vien, bool ma_km) {
+int kq = 0;
+if (thanh_vien) kq = 10; else kq = 7;
+if (ma_km) kq += 5; else kq += 3;
+return kq;
+}
+
+
+
+
+                                             43
+BÀI TẬP ÁP DỤNG
+Đoạn mã chương trình
+
+int giamgia(bool thanh_vien, bool ma_km) {                     begin
+
+int kq;
+                                                         thanh_vien, ma_km 1
+if (thanh_vien) kq = 10; else kq = 7;
+                                                T                2               F
+if (ma_km) kq += 5; else kq += 3;                           thanh_vien
+
+                                             kq=10   3                          kq=7      4
+return kq;
+}                                               T                5               F
+                                                              ma_km
+                                                                5
+
+                                             kq+=5   6                         kq+=3      7
+
+
+
+
+                                                              return kq 8
+
+
+                                                                end
+
+                                             Hình 2.1: Sơ đồ luồng điều khiển – ví dụ 1
+
+
+
+
+                                                                                          44
+BÀI TẬP ÁP DỤNG
+Phủ đường dẫn
+
+§ (1-2-3-5-6-8): TC <T, T, 15>                     begin
+
+§ (1-2-3-5-7-8): TC <T, F, 13>               thanh_vien, ma_km 1
+
+                                                                     F
+§ (1-2-4-5-6-8): TC <F, T, 12>      T                2
+                                                thanh_vien
+
+                                 kq=10   3                          kq=7      4
+§ (1-2-4-5-7-8): TC <F, F, 10>
+
+                                    T                5               F
+                                                  ma_km
+                                                    5
+
+                                 kq+=5   6                         kq+=3      7
+
+
+
+
+                                                  return kq 8
+
+
+                                                    end
+
+                                 Hình 2.1: Sơ đồ luồng điều khiển – ví dụ 1
+
+
+
+
+                                                                              45
+BÀI TẬP ÁP DỤNG
+Bao phủ nhánh (1): T-T
+
+int giamgia(bool thanh_vien, bool ma_km) {                      begin
+
+int kq;
+                                                          thanh_vien, ma_km 1
+if (thanh_vien) kq = 10; else kq = 7;
+              T                                T                  2                F
+if (ma_km) kq += 5; else kq += 3;                            thanh_vien
+          T                                  kq=10    3                         kq=7    4
+return kq;
+}                                               T                 5                F
+                                                               ma_km
+                                                                 5
+
+§ TC <T, T, 15>                              kq+=5    6                         kq+=3   7
+
+
+
+
+                                                               return kq 8
+
+
+                                                                 end
+
+                                                     Hình 2.2: Bao phủ nhánh T-T
+
+
+
+
+                                                                                        46
+BÀI TẬP ÁP DỤNG
+Bao phủ nhánh (2): F-F
+
+int giamgia(bool thanh_vien, bool ma_km) {                      begin
+
+int kq;
+                                                          thanh_vien, ma_km 1
+if (thanh_vien) kq = 10; else kq = 7;
+          F                                    T                  2                F
+if (ma_km) kq += 5; else kq += 3;                            thanh_vien
+     F                                       kq=10    3                         kq=7    4
+return kq;
+}                                               T                 5                F
+                                                               ma_km
+                                                                 5
+
+§ TC <F, F, 10>                              kq+=5    6                         kq+=3   7
+
+
+
+
+                                                               return kq 8
+
+
+                                                                 end
+
+                                                     Hình 2.3: Bao phủ nhánh F-F
+
+
+
+
+                                                                                        47
+BÀI TẬP ÁP DỤNG
+Bao phủ lệnh (1):
+
+int giamgia(bool thanh_vien, bool ma_km) {                     begin
+
+int kq;
+                                                         thanh_vien, ma_km 1
+if (thanh_vien) kq = 10; else kq = 7;
+                                               T                 2              F
+if (ma_km) kq += 5; else kq += 3;                           thanh_vien
+
+                                             kq=10   3                         kq=7    4
+return kq;
+}                                               T                5              F
+                                                              ma_km
+                                                                5
+
+§ TC <T, T, 15>                              kq+=5   6                         kq+=3   7
+
+
+
+
+                                                              return kq 8
+
+
+                                                                end
+
+                                             Hình 2.4: Bao phủ lệnh kq=10 và kq+=5
+
+
+
+
+                                                                                       48
+BÀI TẬP ÁP DỤNG
+Bao phủ lệnh (2):
+
+int giamgia(bool thanh_vien, bool ma_km) {                     begin
+
+int kq;
+                                                         thanh_vien, ma_km 1
+if (thanh_vien) kq = 10; else kq = 7;
+                                               T                 2              F
+if (ma_km) kq += 5; else kq += 3;                           thanh_vien
+
+                                             kq=10   3                         kq=7    4
+return kq;
+}                                               T                5              F
+                                                              ma_km
+                                                                5
+
+§ TC <F, F, 10>                              kq+=5   6                         kq+=3   7
+
+
+
+
+                                                              return kq 8
+
+
+                                                                end
+
+                                              Hình 2.5: Bao phủ lệnh kq=7 và kq+=3
+
+
+
+
+                                                                                       49
+BÀI TẬP ÁP DỤNG
+Nhận xét
+
+§ Trong bài tập này ta có
+
+   • Bao phủ đường dẫn: 4 test case
+
+   • Bao phủ nhánh: 2 test case
+
+   • Bao phủ lệnh: 2 test case
+
+§ Ta thấy lêu chí bao phủ đường dẫn cần đến 4 test case và là lêu chí mạnh nhất.
+
+
+
+
+                                                                                   50
+BÀI TẬP ÁP DỤNG
+Ví dụ 2: xét kết quả điểm học phần
+
+• Cho chương trình xét điểm học phần của sinh viên với mô tả như sau:
+§ Đầu vào:
+
+ • điểm quá trình và điểm cuối kì (qt và ck) - giả thiết thuộc
+   khoảng [0,10]
+§ Đầu ra:
+
+ • ‘đạt’ nếu (qt * 0.3 + ck * 0.7) >= 4 và không có điểm liệt (< 3)
+ • ‘không đạt’ nếu ngược lại
+
+
+
+
+                                                                        51
+BÀI TẬP ÁP DỤNG
+Đoạn mã chương trình
+
+bool kq(float qt, float ck) {
+if ((qt * 0.3 + ck * 0.7) < 4)
+    return false;
+else
+    if (qt < 3 || ck < 3)
+    return false;
+else
+    return true;
+}
+
+
+
+
+                                 52
+BÀI TẬP ÁP DỤNG
+Đoạn mã chương trình
+
+bool kq(float qt, float ck) {
+                                                             begin
+if ((qt * 0.3 + ck * 0.7) < 4)
+    return false;                                            qt, ck   1
+
+
+else                                T                            2
+                                                    (qt * 0.3 + ck * 0.7) < 4
+    if (qt < 3 || ck < 3)                                    F
+    return false;                return   3
+                                                                 4
+                                                        qt < 3 || ck < 3
+                                                                                 F
+                                  false
+else                                                         T                  return true 6
+    return true;                                          return false5
+
+}
+
+                                                              end
+
+                                          Hình 2.6: Sơ đồ luồng điều khiển – ví dụ 2
+
+
+
+
+                                                                                                53
+BÀI TẬP ÁP DỤNG
+Phủ đường dẫn
+
+§ (1 – 2 – 3): TC <1, 5, false>
+                                                                  begin
+§ (1 – 2 – 4 – 5): TC <2, 8, false>
+                                                                  qt, ck   1
+
+§ (1 – 2 – 4 – 6): TC <4, 8, true>       T                            2
+                                                         (qt * 0.3 + ck * 0.7) < 4
+
+                                                                  F
+                                      return                          4               F
+                                               3             qt < 3 || ck < 3
+                                       false
+                                                                  T                  return true 6
+                                                               return false5
+
+
+
+                                                                   end
+
+                                               Hình 2.7: Sơ đồ luồng điều khiển – ví dụ 2
+
+
+
+
+                                                                                                     54
+BÀI TẬP ÁP DỤNG
+Bao phủ nhánh (1): T
+bool kq(ﬂoat qt, ﬂoat ck) {
+ if ((qt * 0.3 + ck * 0.7) < 4)                                 begin
+                      T
+  return false;
+                                                                qt, ck   1
+ else
+  if (qt < 3 || ck < 3)              T                              2
+                                                       (qt * 0.3 + ck * 0.7) < 4
+   return false;
+                                                                F
+ else                                                               4                    F
+                                  return   3               qt < 3 || ck < 3
+   return true;                    false
+}                                                               T                    return true 6
+
+• TC <1, 5, false>                                           return false5
+
+
+
+                                                                 end
+
+                                               Hình 2.8: (qt * 0.3 + ck * 0.7) < 4 (T)
+
+
+
+
+                                                                                                     55
+BÀI TẬP ÁP DỤNG
+Bao phủ nhánh (2): F, T
+bool kq(ﬂoat qt, ﬂoat ck) {
+ if ((qt * 0.3 + ck * 0.7) < 4)                                 begin
+                     F
+  return false;
+                                                                qt, ck   1
+ else
+  if (qt < 3 || ck < 3)              T                              2
+                                                       (qt * 0.3 + ck * 0.7) < 4
+               T
+   return false;
+                                                                F
+ else                                                               4                  F
+                                  return   3               qt < 3 || ck < 3
+   return true;                    false
+}                                                               T                    return true 6
+
+• TC <2, 8, false>                                           return false5
+
+
+
+                                                                 end
+
+                                  Hình 2.9: (qt * 0.3 + ck * 0.7) < 4 (F) và (qt < 3 || ck < 3) (T)
+
+
+
+
+                                                                                                     56
+BÀI TẬP ÁP DỤNG
+Bao phủ nhánh (3): F, F
+bool kq(float qt, float ck) {
+ if ((qt * 0.3 + ck * 0.7) < 4)                                  begin
+
+  return false; F
+                                                                 qt, ck   1
+ else
+  if (qt < 3 || ck < 3)               T                              2
+                                                       (qt * 0.3 + ck * 0.7) < 4
+   return false;
+               F
+                                                                 F
+ else                                                                4                 F
+                                  return    3               qt < 3 || ck < 3
+   return true;                    false
+}                                                                T                   return true 6
+
+• TC <4, 8, true>                                            return false5
+
+
+
+                                                                  end
+
+                                  Hình 2.10: (qt * 0.3 + ck * 0.7) < 4 (F) và (qt < 3 || ck < 3) (F)
+
+
+
+
+                                                                                                     57
+BÀI TẬP ÁP DỤNG
+Bao phủ lệnh
+bool kq(float qt, float ck) {
+ if ((qt * 0.3 + ck * 0.7) < 4)                          begin
+
+  return false; //1
+                                                         qt, ck   1
+ else
+  if (qt < 3 || ck < 3)              T                       2
+                                                (qt * 0.3 + ck * 0.7) < 4
+   return false; //2
+                                                         F
+ else                                                        4               F
+                                  return   3        qt < 3 || ck < 3
+   return true; //3                false
+}                                                        T                  return true 6
+                                                      return false5
+
+
+
+
+      //1: TC <1, 5, false>                               end
+      //2: TC <2, 8, false>
+                                               Hình 2.11: Bao phủ lệnh
+      //3: TC <4, 8, true>
+
+
+
+                                                                                            58
+BÀI TẬP ÁP DỤNG
+Nhận xét
+§ Trong bài tập này cả 3 test case tìm được đều áp dụng với cùng 3 tiêu chí đã cho.
+
+   1. TC <1, 5, false>
+
+   2. TC <2, 8, false>
+
+   3. TC <4, 8, true>
+§ Như vậy không có sự phân biệt rõ ràng tiêu chí nào là mạnh nhất hay yếu nhất.
+
+
+
+
+                                                                                      59
+KIỂM THỬ ĐIỀU KIỆN
+Các khái niệm
+• Predicate: are expresions that can be evaluated to a
+  boolean value (true or false)
+• Predicate may contain:
+    • Boolean variables
+    • Non-boolean variables that are compared with the relational operators {≥, ≤, =, ≠, <, >}
+    • Boolean function calls
+• The internal structure is created by logical operators:
+    • ¬, →, ↔,∧,∨, ⨁
+• A clause: is a predicate that does not contain any of the logic operator. Example:
+  (a=b) ∨ C ∧ p(x) contains 3 clauses
+
+
+
+
+                                                                                                 60
+Predicate Coverage
+• To ensure all predicates in the source code are implemented correctly
+• Main idea:
+   • For each predicate p, test cases must assure that p evaluates to true at least once
+      and p evaluates to false at least once
+
+
+
+
+                                                                                           61
+Example
+
+
+
+
+          62
+Clause Coverage
+• Main idea: For each individual condition (clause) c, c should evaluate to true
+  and c should evaluate to false at least once.
+
+
+
+
+                                                                                   63
+Example
+
+
+
+
+          64
+Predicate vs. Clause Coverage
+• Does Predicate coverage subsume clause coverage?
+• Does clause coverage subsume predicate coverage?
+• Naturally, we want to test both the predicate and individual clauses
+
+
+
+
+                                                                         65
+Predicate and Clause Coverage
+
+• PC does not fully exercise all the clauses
+   • For example: p = a v b. In most programming languages, at
+     run time, when a evaluates to True, p evaluates to True and b
+     does not exercise.
+• CC does not always ensure PC
+• This is, we can satisfy CC without causing the predicate
+  to be both true and false
+• This is definitively not what we want
+   • We need to come up with another approach
+• Inversely, with PC, it is not always that all individual
+  clauses evaluate to both true and false
+
+                                                                     66
+Bao phủ kết hợp-Combinatorial Coverage
+• Main idea: For each predicate p, test cases should ensure that the clauses in p
+  should evaluate to each possible combination of truth values
+
+
+
+
+                                                                                    67
+Example 1
+
+• Write all the clauses and the Combination of Clauses
+  (CoC) of the given predicate P = ((a >b) v C) ∧ p(x)
+
+
+
+
+                                                         68
+Example 1 - Answer
+
+
+
+
+                     69
+What is the problem with combinatorial coverage?
+
+• Combinatorial coverage is very expensive if we have
+  multiple clauses in the predicate
+• For each decision point with N conditions, we need 2^N
+  test cases
+
+
+
+
+                                                           70
+Motivation
+
+• Predicate should evaluate to both true and false in test
+  cases
+• Each individual condition (clause) is tested
+  independently of each other
+• Each individual clause should aﬀect the predicate
+   • i.e., changing the value of an individual clause, the value of
+     predicate is also changed
+
+
+
+
+                                                                      71
+Active clause
+• Major clause: the clause which is being focused upon
+• Minor clause: all other clauses in the predicate
+• Determination: clause c in p determines p
+
+
+
+
+                                                         72
+                                                          72
+Example: P = a ⋀ (b ⋁ c)
+
+• Identify, when considering a as active clause, which
+  values should be assigned to b and c?
+• Answer:
+   • a is active clause, the values of b and c are those such that
+     changing the value of a changes the value of P.
+   • So, (b v c) = 1, the value of P is determined by the value of a.
+     We can assign b = 1, c = 1
+• Test case T = {(a=T, b=T), (a=F,b=F)} satisfy GACC, but
+  not PC, all both cases, P = T
+
+
+
+
+                                                                        73
+Active Clause Coverage (ACC)
+
+• For each predicate p and each major clause c of p,
+  choose minor clauses so that c determines p. 2 test
+  requirements for assuring ACC: for each c: c evaluates to
+  true and c evaluates to false
+• With a decision point consists of N conditions, only
+  N+1 test cases are required. Why?
+
+
+
+
+                                                          74
+Example
+
+
+
+
+          75
+Example - Answer
+
+
+
+
+                   76
+Giải quyết vấn đề nhập nhằng (Ambiguity problem)
+• With the example p = a v (b ∧ c), a is active clause
+• How we can choose the value of b and c? c should be different from b or not?
+
+
+
+
+                                                                                 77
+General Active Clause Coverage (GACC)
+• For each clause c, choose minor clauses’ values such that c determines p
+• Clause c has to evaluate to both true and false
+• Minor clauses don’t need to be the same when clause c is true as well as when c is false.
+• cj(ci=true)=cj (ci = false) for all cj OR cj(ci=true)!=cj (ci = false) for all cj
+
+
+
+
+                                             Does GACC subsume predicate coverage? NOT always, ex: P = A <-> B
+
+
+
+
+                                                                                                           78
+     11/15/26                                                                                                   78
+General Active Clause Coverage (GACC)
+
+    a and (b or c)           1                            0
+
+     a is active            1. .                         0 . .
+
+     b is active           . 1 .                         . 0 .
+
+     c is active           . . 1                         . . 0
+
+
+
+
+                     All active values are in diagonal
+
+
+
+
+                                                                 79
+General Active Clause Coverage (GACC)
+
+        a and (b or c)                  1                                    0
+          a is active                  11 0                               0 0 1
+          b is active                  11 0                               1 0 0
+          c is active                  1 0 1                              1 0 0
+
+
+
+Values of minor clauses are diﬀerent
+when active clause evaluates to true
+and false
+
+
+
+                                         Test case selected: 1 1 0, 1 0 1, 0 0 1, 1 0 0
+
+
+
+
+                                                                                          80
+General Active Clause Coverage (GACC)
+
+        a and (b or c)                  1                                    0
+          a is active                  11 0                               0 1 0
+          b is active                  11 0                               1 0 0
+          c is active                  1 0 1                              1 0 0
+
+
+
+Values of minor clauses are the same
+when active clause evaluates to true
+and false
+
+
+
+                                         Test case selected: 1 1 0, 1 0 1, 0 1 0, 1 0 0
+
+
+
+
+                                                                                          81
+Example
+
+
+
+
+          82
+Correlated Active Clause Coverage (CACC)
+
+• For each clause ci in P, choose minor clauses cj such that
+  ci determines the predicate P
+• Clause ci has to evaluate to true or false in test cases
+• The values chosen for the minor clauses cj must cause P
+  to be true for one value of the major clause ci and false
+  for the other value of ci
+• P(ci = true) != P(ci = false)
+• Minor clauses don’t need to be the same. That is:
+   • cj(ci=true)=cj (ci = false) for all cj OR cj(ci=true)!=cj (ci = false) for all cj
+
+
+
+
+                                                                                         83
+Example
+
+• When a is active clause, which rows can be chosen to
+  satisfy CACC?
+   • When a is active, values of b and c are chosen such that P(a=true) != P(a=false)
+   • Any of rows 1, 2, 3 and any of row 5,6,7 - one of total nine pairs satisfies CACC
+
+
+
+
+                                                                                         84
+Test cases for CACC
+
+    a and (b or c)     1                                0
+     a is active      11 0                           0 1 0
+     b is active      11 0                           1 0 0
+     c is active      1 0 1                          1 0 0
+
+
+
+
+                        Test case selected: 1 1 0, 1 0 1, 0 1 0, 1 0 0
+
+
+
+
+                                                                         85
+CACC and subsumption of GACC/CC/PC
+
+• By definition, CACC subsumes GACC thus CC and also
+  PC
+• Example: P = a<->b
+  • Which test cases satisfy PC?
+  • Which test cases satisfy CACC?
+
+
+
+
+                                                       86
+Example: P = a ⋀ (b ↔ c)
+
+• Which test cases satisfy GACC?
+• Which test cases satisfy CACC?
+
+
+
+
+                                   87
+Restricted Active Clause Coverage (RACC)
+
+• For each predicate P and each active clause ci in P,
+  choose minor clause cj so that ci determines P. ci
+  evaluates to both true and false in test cases
+• Predicate P evaluates to true in one case of major clause
+  and false in the other (that is CACC)
+• The values choosen for minor clauses cj must be the
+  same when ci evaluates to true as when ci evaluates to
+  false.
+• That is, cj(ci=true)=cj (ci = false) for all cj
+• This is the stricter version of CACC
+
+
+                                                           88
+RACC Example
+• When a is active clause, which rows can be chosen to satisfy RACC?
+    • Rows 1 and 8 are not chosen because a is not active in these
+      two cases
+    • b and c should have the same values as when a is true as well
+      as when a is false
+    • One of three pairs: {1,5}, {2, 6} and {3, 7} satisfy RACC
+
+
+
+
+                                                                       89
+Test cases for RACC
+
+    a and (b or c)     1                                0
+     a is active      11 0                           0 1 0
+     b is active      11 0                           1 0 0
+     c is active      1 0 1                          1 0 0
+
+
+
+
+                        Test case selected: 1 1 0, 1 0 1, 0 1 0, 1 0 0
+
+
+
+
+                                                                         90
+RACC and subsumptions of CACC/GACC/PC/CC
+
+• By definition, RACC subsumes CACC, thus subsumes GACC, CC and PC
+• RACC often leads to infeasible test requirements
+• Example: Consider the predicate P = ((a > b) && (b < c)) || (c>a) = (X &&
+  Y)|| Z
+    • When Z is active clause, we choose X = 1, Y = 0. Infeasible test case: Z = 0, X =
+      1, Y = 0
+
+
+
+
+                                                                                     91
+Logical Operators in Source Code
+• & | ~ ^ correspond also to logical operators.
+• What is the difference between (a&&b) and (a&b)? (a||b) and (a|b)?
+
+
+
+
+                                                                       92
+Code transformation
+
+
+
+
+       if (a&&b)      if (a){
+         S1;            if (b)
+       else               S1;
+         S2;            else
+                          S2;
+                      } else
+                        S2;
+
+
+
+
+                                 93
+Exercise 1
+• Identify test cases for
+   • PC
+   • CC
+   • CoC
+   • GACC
+   • CACC
+   • RACC
+
+
+
+
+                            94
+Exercise 2
+
+• Determine predicates and clauses in the source code
+• Identify reachable predicates of the source code
+• Identify test cases that satisfy PC, CC and CoC
+• Are there infeasible requirements ?
+
+
+
+
+                                                        95
+Exercise 2
+• Determine predicates and clauses in the source code
+• Identify reachable predicates of the source code
+• Identify test cases that satisfy PC, CC and CoC
+• Are there infeasible requirements ?
+
+
+
+
+                                                        96
+PC Test Cases
+
+
+
+                           Test Input
+                #     PC   m            y
+                1     p1   0            -
+                2    ¬p1   1            -
+                3     p2   2            -
+                4    ¬p2   1            -
+                5     p3   2      2000
+                6    ¬p3   2     2017
+                7     p4   3            -
+                8    ¬p4   8            -
+                9     p5   3            -
+                10   ¬p5   4            -
+                11    p6   8            -
+                12   ¬p6   9            -
+
+
+
+
+                                            97
+CC Test Cases
+
+
+
+
+#        1       2       3        4       5       6    7      8      9     10     11     12         13       14       15       16       17       18
+CC   c1      ¬c1 c2           ¬c2 c3          ¬c3 c4         ¬c4 c5        ¬c5 c6        ¬c6 c7          ¬c7 c8            ¬c8 c9            ¬c9
+
+m        0       1       13       1       2       1    2      2      2      2      2      2         3        8        3        4        8        9
+y    -       -       -        -       -       -       2000   2017   2000   2017   2017   2000   -        -        -        -        -        -
+
+
+
+
+                                                                                                                                                 98
+CoC Test Case
+
+  #    c1       c2       c3         c4   c5   c6     c7        c8        c9
+  1     T       T    infeasible
+  2     T       F    m=0
+  3     F       T    m=13
+  4     F       F    m=1
+  5                        T      m=2
+  6                        F      m=1
+  7                                            m=3   T
+  8                                            m=8   F
+  9                                                      m=3   T
+ 10                                                      m=4   F
+ 11                                                                m=8   T
+ 12                                                                m=9   F
+
+
+
+
+                                                                              99
+CoC Test Case
+
+  #    c1       c2        c3        c4   c5   c6   c7   c8   c9
+
+ 13                    infeasible   T    T    T
+
+ 14                  m=2, y=2000    T    T    F
+
+ 15                    infeasible   T    F    T
+
+ 16                    infeasible   T    F    F
+
+ 17                  m=2, y=2016    F    T    T
+
+ 18                  m=2, y=2100    F    T    F
+
+ 19                  m=2, y=2017    F    F    T
+
+ 20                    infeasible   F    F    F
+
+
+
+
+                                                                  100
+Exercise 3
+
+
+
+
+             101
+Kiểm thử luồng dữ liệu -Data Flow Testing
+
+
+
+
+  11/15/26       IT4501 - Software Engineering   102
+                   Department - SoICT/HUST
+Motivation
+
+• S2: define x, assign to x a value
+• S6: use x to assign to other variable
+• If Branch Coverage
+   • 1-2-4-5-7
+   • 1-3-4-6-7
+
+• We cannot explore simultaneously the relationship
+  between definition of x in statement 2 and the use of x
+  in statement 6
+
+
+
+
+                                                            103
+Motivation
+
+• GOAL: Try to ensure that values are computed and used
+  correctly
+• Consider: how data gets accessed and modified in the
+  system and how it can get corrupted
+• Common access-related bugs:
+   • Using an undefined or uninitialized variable
+   • Deallocating or reinitializing a variable before it is
+     constructed, initialized or used
+   • Deleting a collection object leaving its members unaccessible
+
+
+
+
+                                                                 104
+Định nghĩa biến - Variable Definition
+
+• A program variable is DEFINED whenever its value is modified
+    • on the left hand side of an assigment statement, e.g., y = 20
+    • in an input statement, e.g., read(y)
+    • as an call-by-reference parameter in a subroutine call, e.g., update(x,
+      &y)
+
+
+
+
+                                                                            105
+Sử dụng biến - Variable Use
+
+• A program variable is USED whenever its value is read:
+   • On the right hand side of an assignment statement, e.g., y = x + 17, x is
+     used, y is defined
+   • as an call-by-value parameter in a subroutine or function call, e.g., y =
+     sqrt(x)
+   • in the predicate of a branch statement, e.g., if (x > 0){...}
+
+
+
+
+                                                                            106
+Variable use: p-use and c-use
+
+• Use in the predicate of a branch statement is a predicate-use or p-use
+• Any other use is a computation-use or c-use
+• For example, in the code below, there is a p-use of x and a c-use of y
+
+
+
+
+                           if (x > 0) {
+                             print(y);
+                           }
+
+
+
+
+                                                                           107
+Variable Use
+
+• A variable can also be used and then re-defined in a
+  single statement when it appears
+   • on both sides of an assignment statement, e.g., y = y + x
+   • as an call-by-reference parameter in a subroutine call, e.g.,
+     increment(&y)
+
+
+
+
+                                                                     108
+Các thuật ngữ khác
+
+• Definition-Clear-Path
+   • A path is definition-clear (“def-clear”) with respect to a variable v if it has no
+     variable re-definition of v on this path
+   • p1 is def-clear path of v while p2 is not
+
+
+
+
+                                                                                          109
+Các thuật ngữ khác
+
+• Complete-Path
+   • A path is complete if the initial node of this path is a entry node and the final
+     node of this path is an exit node
+   • p1, p2 are not complete while p3 is
+
+
+
+
+                                                                                         110
+Cặp định nghĩa – sử dụng Definition-Use Pair (DU-pair)
+
+• A definition-use pair (du-pair) with respect to a variable v is a pair (d, u)
+  such that
+    • d is a node defining v
+    • u is a node or edge using v
+        • When it is a p-use of v, u is an out-going edge of the predicate
+           statement
+    • There is a def-clear path with respect to v from d to u
+
+
+
+
+                                                                             111
+Example
+
+
+
+
+     1. input(A,B)
+      if (B>1){
+     2. A = A + 7
+          }
+     3. if (A > 10){
+     4. B = A + B
+      }
+     5. output(A,B)
+
+
+
+
+                       112
+Example: Identifying DU-Pairs of Variable A
+
+
+
+
+                                              113
+Example: Identifying DU-Pairs of Variable A
+
+
+
+
+                                              114
+Example: Identifying DU-Pairs of Variable A
+
+
+
+
+                                              115
+Example: Identifying DU-Pairs of Variable B
+
+
+
+
+                                              116
+Các tiêu chí kiểm thử bao phủ luồng dữ liệu
+
+• All-defs coverage – Bao phủ tất cả các điểm định nghĩa dữ liệu trên đồ thị
+• All-uses coverage – Bao phủ tất cả các điểm sử dụng dữ liệu trên đồ thị
+• All-DU-Paths coverage – Bao phủ tất cả các đường dẫn DU trên đồ thị
+• All-p-uses/Some-c-uses coverage – Bao phủ tất cả các điểm sử dụng dữ liệu
+  trong các câu lệnh rẽ nhánh và một vài điểm sử dụng dữ liệu
+• All-c-uses/Some-p-uses coverage – Bao phủ tất cả các điểm sử dụng dữ liệu và
+  một vài điểm sử dụng dữ liệu trong các câu lệnh rẽ nhánh
+• All-p-uses coverage – Bao phủ tất cả các loại sử dụng dữ liệu trong điều kiện
+• All-c-uses coverage – Bao phủ tất cả các loại sử dụng thông thường của dữ liệu
+
+
+
+
+                                                                                  117
+Bao phủ tất cả các điểm định nghĩa (All-Defs Coverage)
+
+• For every program variable v, at least one def-clear path from every
+  definition of v to at least one c-use or one p-use of v must be covered
+
+
+
+
+                                                                        118
+Example 1
+
+• All Defs requires
+    • d0(x) to a use
+• Satisfactory Path:
+    • <0-1-2-4-6>
+
+
+
+
+                       119
+Example 2
+• Identify all test cases to satisfy All-defs
+• Two variables: A and B
+• Consider a test case executing path
+    • t1: <1,2,3,4,5>
+• t1 satisfy All-defs or not?
+
+
+
+
+                                                120
+Example – Considering Variable A
+
+
+
+
+                                   121
+Example – Considering Variable B
+
+
+
+
+                                   122
+Answer
+
+• Since <1,2,3,4,5> covers at least one def-clear path from
+  every definition of A or B to at least one c-use or p-use of
+  A or B è At least one du-pair from every definition of A
+  (n1 and n2) and of B (n1, n4) are covered!
+• All-Defs coverage is achieved
+
+
+
+
+                                                                 123
+Bao phủ tất cả các điểm sử dụng (All-Uses Coverage)
+
+• For every program variable v, at least one def-clear path
+  from every definition of v to every c-use and every p-use
+  (including all outgoing edges of the predicate
+  statement) of v must be covered
+• Requires that all du-pairs covered
+
+
+
+
+                                                         124
+Example 1
+• All-Uses requires
+    • a: d0(x) to a u2(x)
+    • b: d0(x) to u3(x)
+    • c: d0(x) to u5(x)
+• Satisfactory Path:
+    • <0-1-2-4-5-6> satisfies a, c
+    • <0-1-3-4-6> satisfies b
+Example 2
+
+• Consider two executing paths:
+   • t2: <1,3,4,5>
+   • t3: <1,2,3,5>
+• Do all three test cases t1, t2, t3 provide All-Uses coverage?
+
+
+
+
+                                                                  126
+Example: Def-clear paths by t2 for Variable A
+
+
+
+
+                                                127
+Example: Def-clear paths by t2 for Variable B
+
+
+
+
+                                                128
+Example: Def-clear paths by t3 for Variable A
+
+
+
+
+                       a
+
+
+
+
+                       a
+
+
+                           a
+
+                           a
+
+
+
+
+                                                129
+Example: Def-clear paths by t3 for Variable B
+
+
+
+
+                          a
+
+
+
+
+                                                130
+Answer
+
+• Since all the du-pairs for variables A and B are covered by
+  3 test cases è All-Uses coverage is achieved
+• Note: all du-pairs means: at least one def-clear path from
+  every definition to every c-use/p-use of the variable
+
+
+
+
+                                                            131
+Example 3
+
+
+
+
+            132
+Du-Pairs with respect to Variable X
+
+
+
+
+                                      133
+Du-Pairs with respect to Variable X
+
+
+
+
+                                      134
+Du-Pairs with respect to Variable X
+
+
+
+
+                                      135
+Du-Pairs with respect to Variable X
+
+
+
+
+                                      136
+Du-Pairs with respect to Variable X
+
+
+
+
+                                      137
+Du-Pairs with respect to Variable X
+
+
+
+
+                                      138
+More Dataflow Terms and Definitions
+
+• A path (either partial or complete) is simple if all edges
+  within the path are distinct, i.e., different
+• A path is loop-free if all nodes within the path are distinct,
+  i.e., different
+
+
+
+
+                                                                   139
+Example: Simple and Loop-Free Paths
+
+
+
+
+                                      140
+DU-Path
+
+• A path <n1, n2, ... , nj, nk> is a du-path with respect to a
+  variable v, if v is defined at node n1 and either:
+   • there is a c-use of v at node nk and <n1, n2, ... , nj, nk> is a
+     def-clear simple path, or
+   • there is a p-use of v at edge <nj, nk> and <n1, n2, ... , nj> is a
+     def-clear loop-free path
+
+
+
+
+                                                                      141
+Example 3: Identify du-path
+
+
+
+
+                              142
+All DU-Paths Coverage
+
+For every program variable v, every du-path from every definition of v
+to every c-use and every p-use of v must be covered
+
+
+
+
+                                                                         143
+Example 2: All DU-paths coverage
+
+• Identify all DU-Paths for variable A and B
+
+
+
+
+                                               144
+Example 3: All DU-paths coverage
+
+• Identify all DU-Paths for variable X and Y
+
+
+
+
+                                               145
+Data Flow Testing Summary
+
+• Relationship between Data Flow Testing and Path Testing
+• Path testing with Branch Coverage and Data-flow testing with All-uses is a very
+  good combination in practice
+Exercise 1
+• Draw a data flow graph for the binsearch function
+• Find a set of complete paths satisfying all-defs criterion with respect to variable
+  mid
+• Do the same for variable high
+Exercise 2
+• Using All-DU paths to test the pow function
+• Using All-Uses combining with Branch Coverage to test this function
+Blackbox Testing
+KIỂM THỬ HỘP ĐEN
+
+
+§ Kiểm thử hộp đen là chiến lược thực hiện dựa trên yêu cầu và đặc tả của chức
+ năng, trong đó xác minh đầu ra của chức năng mà không quan tâm tới cấu trúc bên
+ trong chương trình.
+
+
+
+
+                  Input                                   Output
+
+
+
+
+                             Hình 1.1: Kiểm thử hộp đen
+
+
+
+
+                                                                              150
+KIỂM THỬ HỘP ĐEN
+
+
+§ Sẽ không biết lỗi được kiểm soát bên trong như thế nào, cũng không thể đảm bảo
+ kiểm thử được tất cả các đường dẫn như các chiến lược kiểm thử hộp trắng
+
+§ Kiểm thử hộp đen được coi là kiểm thử chức năng trong khi kiểm thử hộp trắng là
+ kiểm thử cấu trúc.
+
+
+
+
+    Input                       Output                Input                 Output
+
+
+
+
+                      Hình 1.2: Kiểm thử hộp đen và kiểm thử hộp trắng
+
+
+
+
+                                                                                     151
+1. KIỂM THỬ HỘP ĐEN
+
+
+§ Thường được thực hiện bởi các kiểm thử viên, kĩ sư đảm bảo chất lượng
+
+§ Được sử dụng ở giai đoạn kiểm thử hệ thống và kiểm thử chấp nhận
+
+
+ Development                                                                          Testing
+  Requireme                                                                          Acceptanc
+     nts                                                                                 e
+          High-level                                                             System
+           design
+                       Detailed                                    Integration
+                        design
+
+                                  Coding                    Unit
+                           Hình 1.3: Mô hình chữ V và kiểm thử hộp đen
+
+
+
+
+                                                                                                 152
+KIỂM THỬ HỘP ĐEN
+
+
+§ Đầu vào của kiểm thử hộp đen là những đặc tả chi tiết về chức năng
+
+§ Đầu ra là các kết quả hoạt động của hệ thống tương ứng với từng loại dữ liệu đầu
+ vào và kịch bản kiểm thử
+
+§ Các phương pháp thiết kế ca kiểm thử:
+
+ • Phân chia lớp tương đương
+ • Phân tích giá trị biên
+ • Sử dụng bảng quyết định
+ • Kiểm thử trạng thái
+
+
+
+                                                                                153
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+
+
+§ Dựa vào miền dữ liệu trong đặc tả của đầu vào (input) và đầu ra (output)
+  để xác định các phân lớp tương đương
+
+§ Một phân lớp tương đương được định nghĩa là một miền dữ liệu (input hoặc
+  output) trong đó với mọi dữ liệu thuộc miền này thì chức năng được kiểm thử sẽ
+  thực hiện cùng một hành vi (kết quả giống nhau)
+
+§ Ý tưởng: có thể kiểm thử một giá trị đại diện trong vùng để tiết kiệm thời gian
+
+
+
+
+                                                                                    154
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+
+
+§ Cần thực hiện phân chia miền đầu vào thành các lớp dữ liệu.
+
+§ Một lớp tương đương: mọi giá trị dữ liệu trong lớp đều tạo cho hệ thống các hoạt
+  động tương đương nhau.
+
+                                                           Lớp 1       Ouput 1
+
+
+
+                                                           Lớp 2       Ouput 2
+       Input
+
+                                                           Lớp 3       Ouput 3
+
+
+
+                                                           Lớp n       Ouput n
+
+                          Hình 2.1: Kỹ thuật phân lớp tương đương
+
+
+
+
+                                                                                 155
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+
+
+§ Có thể phân dữ liệu thành hai lớp
+
+  • Lớp hợp lệ
+  • Lớp không hợp lệ
+§ Ví dụ 1: Giá trị x chỉ có thể dao động từ 0 đến 10
+
+  • Lớp hợp lệ là 0<=x<=10
+  • Hai lớp không hợp lệ là: x<0 và x>10
+
+
+
+
+                                                       156
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+
+
+§ Ví dụ 2: Các loại xe được đăng ký là xe bus, xe tải, xe taxi và xe máy
+
+  • Các lớp hợp lệ tương ứng với các loại xe: “xe bus”, “xe tải”,
+    “xe taxi” và “xe máy”
+  • Lớp không hợp lệ là: loại xe khác ví dụ như “xe đạp”
+
+
+
+
+                                                                           157
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+
+
+• Ví dụ 3: trường password được giới hạn từ 6-10 ký tự
+
+
+
+
+         Mô tả               Kết quả
+         0 đến 5 ký tự       Hệ thống không chấp nhận
+         6 đến 10 ký tự      Hệ thống chấp nhận
+         11 đến 14 ký tự     Hệ thống không chấp nhận
+
+
+
+
+                                                         158
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+ Ví dụ 4: Kiểm tra số nguyên âm hay dương
+
+§ Hàm thực hiện kiểm tra một số nguyên là âm hay dương.
+
+§ Phân “ch đầu vào và kết quả:
+
+ • Input: một số nguyên
+ • Output: là true nếu là số nguyên âm, là false nếu là số
+   nguyên dương
+
+
+
+
+                                                          159
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+    Ví dụ 4: Kiểm tra số nguyên âm hay dương
+
+• Bước 1: Xác định 2 lớp tương đương ứng với input > 0 (dương) và input < 0 (âm)
+• Bước 2: Ở mỗi phân lớp tương đương lấy 1 giá trị đại diện để xây dựng ca kiểm thử.
+•     Ta có 2 test case: <-10, true> và <100, false>
+
+
+    § Cách giải quyết bài toán
+
+
+
+                         Bước 1                                           Bước 2
+
+                            0                                               0
+               Số âm              Số dương                  Số âm                  Số dương
+
+
+                                                             Chọn -10               Chọn 100
+
+
+                                  Hình 2.2: Các bước thiết kế test case
+
+
+
+
+                                                                                               160
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+Ví dụ 5: Hệ thống xác nhận đăng ký hồ sơ bảo hiểm
+
+§ Đặc tả:
+  • Hệ thống sẽ từ chối hoặc chấp nhận hồ sơ đăng ký bảo hiểm
+
+  • Từ chối hồ sơ nam trên 80 tuổi;
+
+  • Từ chối hồ sơ nữ trên 85 tuổi.
+
+§ Cách thức xác định các lớp tương đương như thế nào?
+
+
+
+
+                                                                161
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+Ví dụ 5: Hệ thống xác nhận đăng ký hồ sơ bảo hiểm
+
+• Input: Giới tính & Tuổi;
+• Output: Chấp nhận/Từ chối;
+
+
+ § Phân tích bài toán
+
+
+
+                                              80 tuổi
+                 Nam giới
+
+                                                    85 tuổi
+                 Nữ giới
+
+
+
+                           Hình 2.3: Phân chia các lớp tương đương
+
+
+
+
+                                                                     162
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+
+
+Ví dụ 5: Hệ thống xác nhận đăng ký hồ sơ bảo hiểm
+
+
+
+             Lớp                                         Test Case
+
+             C1: Input: Nam, trên 80 tuổi                T1: nam, 83, từ chối
+  Nam giới
+             C2: Input: Nam, nhỏ hơn hoặc bằng 80 tuổi   T2: nam, 56, chấp nhận
+
+             C3: Input: Nữ, trên 85 tuổi                 T3: nữ, 87, từ chối
+  Nữ giới
+             C4: Input: Nữ, nhỏ hơn hoặc bằng 85 tuổi    T4: nữ, 83, chấp nhận
+
+
+
+
+                                                                                  163
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+ Nhận xét
+§ Ưu điểm
+• Giảm số lượng ca kiểm thử (không phải xem xét toàn bộ miền dữ liệu);
+
+• Đảm bảo mỗi một lớp đều được kiểm thử.
+
+• Giảm thời gian kiểm thử
+
+
+
+
+                                                                         164
+KỸ THUẬT PHÂN LỚP TƯƠNG ĐƯƠNG
+ Nhận xét
+§ Nhược điểm
+• Phân chia lớp tương đương phụ thuộc vào kinh nghiệm của kiểm thử viên
+
+ § Có thể bỏ qua các phân lớp dữ liệu không hợp lệ (invalid
+
+   data)
+• Không xem xét các giá trị tại biên của các lớp
+
+ § Nên kết hợp với phân tích giá trị biên để xây dựng các ca
+
+   kiểm thử
+• Khó phân chia rõ ràng các lớp tương đương khi dữ liệu có mối quan hệ
+  với nhau và không còn độc lập
+
+ § Kết hợp với bảng quyết định để xây dựng các ca kiểm thử
+
+
+                                                                          165
+BÀI TOÁN KIỂM THỬ LỚP TƯƠNG DƯƠNG
+Lớp tương đương (nhắc lại)
+
+§ Dựa vào miền dữ liệu trong đặc tả của đầu vào (input) và đầu ra (output) để
+ xác định các lớp tương đương
+
+§ Một lớp tương đương
+
+ • Bao gồm một tập hợp dữ liệu làm cho hệ thống hoạt động theo cùng một
+   cách (gọi là hành vi)
+
+ • Mọi giá trị dữ liệu trong lớp đều tương đương dưới góc độ hành vi đó
+
+
+
+
+                                                                           166
+BÀI TOÁN KIỂM THỬ LỚP TƯƠNG DƯƠNG
+ Bài toán kiểm thử với lớp tương đương
+
+§ Cho mô tả bài toán, các dữ liệu đầu vào, miền dữ liệu đầu vào và các yêu cầu
+ về kết quả đầu ra.
+
+§ Yêu cầu:
+
+ • Thiết kế các ca kiểm thử tương ứng theo kĩ thuật phân lớp tương đương.
+
+
+
+
+                                                                            167
+BÀI TOÁN KIỂM THỬ LỚP TƯƠNG DƯƠNG
+
+
+§ Cách giải quyết bài toán
+
+ • Bước 1: Xác định các dữ liệu đầu vào và miền kết quả tương ứng.
+
+ • Bước 2: Phân lớp cho miền giá trị của dữ liệu đầu vào.
+
+ • Bước 3: Lấy giá trị cho các dữ liệu đầu vào dựa trên các lớp đã được phân
+   ở bước 2.
+
+ • Bước 4: Xác định các test case tương ứng với dữ liệu ở bước 3.
+
+
+
+
+                                                                          168
+BÀI TẬP ÁP DỤNG
+ Ví dụ 1: Mua vé xe buýt
+
+§ Mô tả:
+
+   • Xe buýt hoạt động hằng ngày bắt đầu từ 5:00 đến 22:00. Mua vé
+     thường vào giờ cao điểm từ 5:00 đến 9:30 hoặc từ 16:00 đến 19:30.
+     Mua vé tiết kiệm cho xe sau 9:30 đến trước 16:00 và sau 19:30.
+§ Yêu cầu:
+
+   • Liệt kê ra các lớp tương đương, các vùng hợp lệ và không hợp lệ.
+   • Thiết kế các test case để dựa vào các vùng tương đương ở trên.
+
+
+
+
+                                                                        169
+BÀI TẬP ÁP DỤNG
+ Ví dụ 1: Mua vé xe buýt
+
+§ Các lớp: (0h–4h59), (5h–9h30), (9h31–15h59), (16h–19h30), (19h31–22h),
+ (22h01–23h59)
+
+§ Vé thường: Các vùng hợp lệ: (5h–9h30), (16h–19h30); các vùng không hợp
+ lệ: (0h–4h59), (9h31–15h59), (22h01–23h59)
+
+§ Vé 9ết kiệm: Các vùng hợp lệ: (9h31–15h59), (19h31–22h); các vùng không
+ hợp lệ: (0h–4h59), (5h–9h30), (16h–19h30), (22h01–23h59)
+
+
+
+
+                                                                       170
+BÀI TẬP ÁP DỤNG
+Ví dụ 1: Mua vé xe buýt
+
+§ Các lớp: (0h–4h59), (5h–9h30), (9h31–15h59), (16h–19h30), (19h31–22h),
+ (22h01–23h59)
+
+§ Vé thường: Các vùng hợp lệ: (5h–9h30), (16h–19h30); các vùng không hợp
+ lệ: (0h–4h59), (9h31–15h59), (22h01–23h59)
+
+§ Vé tiết kiệm: Các vùng hợp lệ: (9h31–15h59), (19h31–22h); các vùng không
+ hợp lệ: (0h–4h59), (5h–9h30), (16h–19h30), (22h01–23h59)
+
+
+
+
+                                                                        171
+BÀI TẬP ÁP DỤNG
+ Ví dụ 1: Mua vé xe buýt
+§ Bảng liệt kê các lớp tương đương
+
+     Thời gian   00:00-04:59 05:00-09:30 09:31-15:59 16:00-19:30 19:31-22:00   22:01-
+                                                                               23:59
+      Loại vé      Invalid     Thường     Tiết kiệm    Thường     Tiết kiệm    Invalid
+
+
+§ Các test case
+   • TC1: <04:00, Invalid>; TC2: <06:00, Thường>; TC3:
+     <10:00, Tiết kiệm>; TC4: <17:00, Thường>; TC5: <20:00,
+     Tiết kiệm>; TC6: <23:00, Invalid>
+
+
+
+
+                                                                                         172
+BÀI TẬP ÁP DỤNG
+ Ví dụ 2: Xét điểm thi của sinh viên
+
+§ Chương trình nhận đầu vào là giá trị điểm của hai môn toán và vật lý.
+
+§ Sinh viên sẽ vượt qua kì thi nếu thõa mãn:
+
+ 1. Cả điểm toán và điểm vật lý >= 70 (thang điểm 100)
+
+ 2. Điểm trung bình của toán và vật lý >= 80
+
+§ Sinh viên không đạt trong kì thi nếu có kết quả ngược lại.
+
+
+
+
+                                                                          173
+BÀI TẬP ÁP DỤNG
+ Xác định các lớp
+§ Giới hạn bởi các giá trị
+                             Điểm toán
+  • Toán = 100
+                                  100                 (2)
+  • Toán = 70                                                      (3)
+                                             (1)
+  • Lý = 100
+                                  70                        (4)
+  • Lý = 70                                                              (7)
+
+  • (Toán + Lý)/2 = 80
+                                             (5)                  (6)
+
+                                                                                Điểm trung
+                                                                                bình = 80
+
+                                    0                       70                 100   Điểm lý
+
+
+                                         Hình 2.1: Xác định các lớp
+
+
+
+
+                                                                                               174
+BÀI TẬP ÁP DỤNG
+Xác định các test case
+
+
+                                   Điểm toán
+
+ TC   Toán    Lý         Kết quả        100                 (2)
+                                                                         (3)
+ 1    80     50    Không đạt                       (1)
+
+ 2    96     66    Không đạt            70                        (4)
+                                                                               (7)
+ 3    86     86    Đạt
+ 4    75     75    Không đạt
+ 5    50     50    Không đạt                       (5)                  (6)
+
+ 6    50     80    Không đạt
+                                                                                      Điểm trung
+ 7    66     96    Không đạt                                                          bình = 80
+
+                                          0                       70                 100   Điểm lý
+
+
+                                               Hình 2.1: Xác định các lớp
+
+
+
+
+                                                                                                     175
+BÀI TẬP ÁP DỤNG
+Câu hỏi
+§ Trong trường hợp ngoài điểm
+                                   Điểm toán
+ toán, điểm lý còn có thêm điểm
+                                        100                 (2)
+ hóa thì bài toán sẽ được giải                                           (3)
+                                                   (1)
+ quyết như thế nào?
+                                        70                        (4)
+                                                                               (7)
+§ Nhận xét: Bài toán sẽ phức tạp
+ hơn nếu số lượng lớp tương
+                                                   (5)                  (6)
+ đương tăng lên!
+                                                                                      Điểm trung
+                                                                                      bình = 80
+
+                                          0                       70                 100   Điểm lý
+
+
+                                               Hình 2.1: Xác định các lớp
+
+
+
+
+                                                                                                     176
+Phân tích giá trị biên (Boundary Value Analysis)
+
+• A supplementary method for the equivalence
+  partitioning method
+• Allow to select test cases to represent each side of the
+  class boundaries
+• Steps:
+   • Identify the equivalence classes
+   • Identify the boundary of each class
+   • Create test case for each boundary value by choosing one
+     point on the boundary, one point just below the boundary,
+     and one point just above the boundary
+
+
+
+
+                                                                 177
+Example
+• Employability Module
+    • 6 equivalence classes (4 valid classes)
+    • For each boundary value, pick up 3 values on/below/upper
+• 15 Test cases
+
+
+
+
+                                                             178
+   11/15/26                                                        178
+Example: Human’s age
+
+• Another way to choose values
+  • One point on the boundary
+  • One point beside the boundary in invalid class
+
+
+                                                    70 years old
+
+
+
+
+                          18                  60
+          Children                 Adult               Elderly
+
+
+
+                     17                        61
+                               30 years old
+
+
+
+
+                                                                   179
+Advantage of Boundary Value Analysis
+
+• Easy to understand and control
+• Allow to complete the equivalence class method
+• Achieve quality test cases
+
+
+
+
+                                                   180
+Limitations
+
+• Does not work well with Boolean variables
+• Very complex if variables are not independent
+• Most suited to systems in which much of the input data
+  takes on values within ranges or within sets
+
+
+
+
+                                                       181
+Example: The nextDate function
+
+• Problem statement:
+   • nextDate is a function of three variables: month(M), day(D),
+     year(Y). It returns the date of the day after the input date. The
+     month, day and year variables have integer values subject to
+     these conditions:
+   • C1: 1 <= M <= 12
+   • C2: 1 <= D <= 31
+   • C3: 1850 <= Y <= 2050
+• How many equivalent classes there are?
+
+
+
+
+                                                                    182
+Equivalent Classes
+
+
+
+
+               Can we define better equivalence classes?
+
+
+
+
+                                                           183
+Equivalent Classes
+
+• Which months have 30 days? 31 days?
+• February has 28 or 29 days depend on whether year is
+  leap year or not
+
+
+
+
+                                                         184
+Design Test cases
+
+
+
+
+    There are too many combinations of M, D and Y è a lot of test case
+
+
+
+                                                                         185
+Bảng quyết định (Decision Table)
+
+• Is an exellent tool to capture certain kinds of system
+  requirements and to document internal system design.
+• Often used to record complex business rules that a
+  system must implement
+• In addition, they can serve as a guide to creating test
+  cases
+
+
+
+
+                                                            186
+General Form
+
+
+
+
+               187
+Example: Car Insurance Discount
+
+• Specification
+   • If married and number of employed years >=3 then discount
+     70%
+   • If married and number of employed years < 3 then
+      • If good student, discount 50%
+      • Otherwise, 20%
+   • If not married and number of employed years >=3, discount
+     60%
+   • In case of not married and number of employed years < 3
+      • If good student, discount 40%
+      • Otherwise 0%
+
+
+
+
+                                                                 188
+Answer
+
+
+
+
+         8 test cases
+
+
+
+
+                        189
+Answer
+
+
+
+
+         6 test cases
+
+
+
+
+                    190
+Một số thuật ngữ (Some terms)
+
+
+
+
+                                191
+Using Table Decision for Designing Test Cases
+
+• Rules becomes Test Cases
+• Conditions become inputs
+• Actions become expected results
+
+
+
+
+                                                192
+Exercise 1: Triangle Program
+
+• The program accepts three integers a,b,c as inputs
+• These integers are interpreted as representing the
+  lengths of sides of a triangle
+• These variables a,b,c must satisfy the following
+  conditions
+   • a < b + c, b < a + c, c < a + b
+• The program must determine whether the inputs are
+  not a triangle, an isosceles or an equilateral triangle
+
+
+
+
+                                                            193
+Decision table
+
+
+
+
+                 194
+Decision Table
+
+
+
+
+                 195
+Decision Table
+
+
+
+
+                 196
+Design Test Case
+
+
+
+
+                   197
+Design Test Case
+
+
+
+
+                   198
+Design Test Case
+
+
+
+
+                   199
+Design Test Case
+
+
+
+
+                   200
+Design Test Case
+
+
+
+
+                   201
+Design Test Case
+
+
+
+
+                   202
+Design Test Case
+
+
+
+
+                   203
+Design Test Case
+
+
+
+
+                   204
+Exercise 2: the nextDate function
+
+
+
+
+                                    205
+Decision Table for the nextDate function
+
+
+
+
+                                           206
+Decision Table for the nextDate function
+
+
+
+
+                                           Can we simplify the conditions?
+
+
+
+
+                                                                      207
+Decision Table for the nextDate function
+
+
+
+
+                                           208
+Decision Table for the nextDate function
+
+
+
+
+                                           209
+Design Test Cases
+
+
+
+
+                    210
+Advantages
+
+• This technique is useful for applications characterized by
+  any of the following:
+   • Prominent if-then-else logic
+   • Logical relationships among input variables
+   • Calculations involving subsets of the input variables
+   • Cause-and-effect relationships between inputs and outputs
+
+
+
+
+                                                                 211
+Disadvantages
+
+• Decision table may become very large if we have many
+  conditions
+• We need to factor large tables into smaller ones to remove
+  redundancy
+                     Condition   Rule   Rule 2   Rule 3   Rule 4   Rule 5   Rule 6
+                                 1
+
+
+
+
+                     Action
+
+
+
+
+                                                                                     212
+Exercise 3: Road charge
+
+• A program that calculates road user charges for foreign
+  heavy vehicles
+• Inputs:
+   • distance that the driver are intending to drive on a road
+   • the emission category of the vehicle (0 or 1 or 2)
+   • the number of axles of the truck
+• Driver can pay for day or week
+• Chargeable period for day is 00.00-24.00. For example,
+  if the journey begins at 21h30 on one day and finishes at
+  02.20 next day, payment for two days is required
+
+
+                                                                 213
+Exercise 3: Tarif Tables
+
+
+
+
+                           214
+Exercise 4: Bus tarif
+
+• A program allows to calculate automatically the
+  monthly bus tarif
+• Inputs: age and distance
+                                                     Distance <=10 km Distance > 10 km
+• Age                                Infant charge   0                0
+
+   • 0-3 years old: infant charge Child charge
+                                   Adult charge
+                                                     100
+                                                     200
+                                                                      130
+                                                                      250
+   • 4-14 years old: child charge Silver charge      160              200
+
+   • 15-59 years old: adult charge
+   • 60-99 years old: silver charge
+   • Do not treat at the age of 100 or more
+• Distance: <=10 or >10 km
+
+
+                                                                                 215
+Exercise 4: Bus tarif (in EUR)
+                   Distance <=10 km   Distance > 10 km
+
+Infant charge      0                  0
+
+Child charge       100                130
+
+Adult charge       200                250
+
+Silver charge      160                200
+
+
+
+
+    11/15/26                                             216
+Exercise 4:
+
+• With input distance, list test cases which using
+  Equivalent and Boundary (if possible)
+• With input age, list test cases which using Equivalent
+  and Boundary if possible
+• List test cases combination of distance and age by
+  Equivalent method
+• List test cases combination of distance and age by
+  Boundary method
+• Create decision table base on input distance and age
+
+
+
+                                                           217
+Exercise 5: Register Form
+
+• A register form allows to create a username and a
+  password and add the account to the database
+• Specification:
+   • Username: from 3 to 15 characters, no space and special
+     characters including #,$,@
+   • Password: should be 8 digits, first character is not zero
+• Using Equivalent Class and Boundary Value Analysis to
+  design test cases
+
+
+
+
+                                                                 218
+Bài tập
+
+
+
+
+          219
+

@@ -1,0 +1,513 @@
+                              HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+                                  ĐỀ BÀI TẬP LỚN – HỆ CAO HỌC
+                  HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+                          SOFTWARE VERIFICATION AND VALIDATION
+
+
+HƯỚNG ĐỀ TÀI SỐ 1
+LLM-based Test Generation
+Sinh kiểm thử tự động bằng mô hình ngôn ngữ nhằm tối ưu hóa độ bao phủ mã nguồn
+ Thông tin                Mô tả
+ Lĩnh vực                 Software Testing – AI for Software Engineering
+ Hình thức                Nghiên cứu thực nghiệm kết hợp xây dựng công cụ
+ Đối tượng                Học viên cao học
+ Sản phẩm                 Công cụ sinh test, bộ test case, kết quả thực nghiệm và báo cáo khoa học
+
+
+
+
+1. Giới thiệu và đặt vấn đề
+Large Language Models (LLMs) đang mở ra khả năng tự động hóa quá trình kiểm thử phần mềm, đặc
+biệt trong việc phân tích mã nguồn, sinh dữ liệu đầu vào và xây dựng các test case.
+Tuy nhiên, các test case được sinh trực tiếp bởi LLM không phải lúc nào cũng đảm bảo chất lượng.
+Chúng có thể bị trùng lặp, không thực thi được, không kiểm tra đầy đủ các nhánh điều kiện hoặc không
+phát hiện được lỗi trong chương trình.
+Vấn đề nghiên cứu trọng tâm: Làm thế nào sử dụng LLM để tự động sinh các test case có chất lượng
+cao, đạt độ bao phủ mã nguồn lớn và có khả năng phát hiện lỗi phần mềm?
+Trong bài tập lớn này, học viên cần nghiên cứu, thiết kế và triển khai một phương pháp sinh test case
+dựa trên LLM; đồng thời tiến hành thực nghiệm để đánh giá hiệu quả của phương pháp đề xuất so với
+các phương pháp sinh kiểm thử khác.
+
+
+2. Mục tiêu đề tài
+1. Hiểu và phân tích được nguyên lý sử dụng LLM trong tự động sinh test case.
+2. Xây dựng được phương pháp sử dụng LLM để sinh test case từ mã nguồn hoặc đặc tả phần mềm.
+3. Đo lường và đánh giá được độ bao phủ mã nguồn của các test case được sinh ra.
+4. Nghiên cứu phương pháp cải thiện độ bao phủ thông qua việc phản hồi thông tin về các nhánh chưa
+    được kiểm thử cho LLM.
+5. Đánh giá khả năng phát hiện lỗi của bộ test case bằng kỹ thuật Mutation Testing.
+6. So sánh hiệu quả của phương pháp LLM-based Test Generation với các phương pháp sinh test
+    truyền thống.
+7. Phân tích ưu điểm, hạn chế và khả năng ứng dụng của LLM trong hoạt động kiểm thử phần mềm.
+
+
+
+
+                                  Đề bài tập lớn – Đề tài 1: LLM-based Test Generation
+                                HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+3. Nội dung và nhiệm vụ nghiên cứu
+
+Nhiệm vụ 1. Nghiên cứu tổng quan về tự động sinh kiểm thử bằng LLM
+Tìm hiểu các kiến thức nền tảng và công trình nghiên cứu liên quan đến:
+•  Khái niệm Automated Test Generation.
+•  Các phương pháp sinh test truyền thống: Random Testing, Search-based Testing và Symbolic
+   Execution.
+• Khái niệm Large Language Models và khả năng ứng dụng trong kiểm thử phần mềm.
+• Các kỹ thuật sử dụng Prompt Engineering để sinh test case.
+• Các phương pháp đánh giá chất lượng test case.
+• Các nghiên cứu liên quan đến LLM-based Test Generation.
+Yêu cầu đầu ra:
+•    Trình bày được cơ sở lý thuyết về tự động sinh test.
+•    Phân tích tối thiểu 5 công trình nghiên cứu liên quan, trong đó ưu tiên các công trình công bố trong
+     5 năm gần đây.
+•    Chỉ ra được những hạn chế của các phương pháp hiện có.
+•    Xác định được vấn đề nghiên cứu mà nhóm lựa chọn giải quyết.
+
+Nhiệm vụ 2. Xây dựng chương trình đối tượng kiểm thử (Subject Program)
+Học viên lựa chọn một chương trình phần mềm có mã nguồn để tiến hành thực nghiệm.
+Ví dụ: Có thể chọn một trong các nhóm chương trình sau:
+    STT       Nhóm chương trình                    Chức năng kiểm thử
+    1         Quản lý tài khoản                    Đăng nhập, đăng ký, đổi mật khẩu
+    2         Thương mại điện tử                   Giỏ hàng, tính tiền, giảm giá
+    3         Quản lý sinh viên                    Nhập điểm, tính GPA, xếp loại
+    4         Ngân hàng                            Rút tiền, chuyển tiền, kiểm tra số dư
+    5         Quản lý đặt vé                       Đặt vé, hủy vé, tính giá vé
+
+
+Yêu cầu đối với chương trình:
+• Có mã nguồn đầy đủ và có thể biên dịch, thực thi.
+• Có tối thiểu 3–5 hàm hoặc phương thức cần kiểm thử.
+• Có cấu trúc điều kiện (if/else, switch), vòng lặp hoặc xử lý ngoại lệ.
+• Có nhiều trường hợp đầu vào và đầu ra khác nhau.
+• Có khả năng đo lường statement coverage và branch coverage.
+• Có thể xây dựng các test case chuẩn để đánh giá kết quả.
+Ngôn ngữ lập trình khuyến nghị: Java hoặc Python.
+Yêu cầu đầu ra:
+•    Mã nguồn chương trình đối tượng.
+•    Mô tả chức năng và đặc tả đầu vào/đầu ra.
+•    Xác định các hàm và nhánh điều kiện cần kiểm thử.
+                                 Đề bài tập lớn – Đề tài 1: LLM-based Test Generation
+                                   HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+•    Bộ test case cơ sở được xây dựng để làm cơ sở đối chiếu.
+
+Nhiệm vụ 3. Nghiên cứu và triển khai phương pháp sinh test case bằng LLM
+Học viên lựa chọn ít nhất một LLM để sinh test case, ví dụ: GPT, Claude, Gemini hoặc Code Llama.
+Học viên phải nghiên cứu và triển khai tối thiểu hai chiến lược sinh test.
+
+Chiến lược 1: Direct LLM-based Test Generation
+Cung cấp mã nguồn hoặc đặc tả chức năng cho LLM và yêu cầu mô hình tự động sinh test case.
+Ví dụ prompt:
+     Analyze the following Java method.
+
+     Generate JUnit 5 test cases covering:
+
+     1. All statements.
+     2. All branches.
+     3. Boundary conditions.
+     4. Exceptional cases.
+
+     For each test case, provide:
+     - Input values.
+     - Expected output.
+     - Testing objective.
+     - Branch covered.
+
+     Avoid duplicate test cases.
+Học viên cần đánh giá chất lượng test case sinh ra, bao gồm tính hợp lệ, tính chính xác và khả năng
+thực thi.
+
+Chiến lược 2: Coverage-guided LLM Test Generation
+Nghiên cứu phương pháp sinh test có phản hồi dựa trên kết quả đo coverage.
+1.   Sử dụng LLM sinh tập test case ban đầu.
+2.   Thực thi tập test case trên chương trình.
+3.   Sử dụng công cụ đo độ bao phủ mã nguồn.
+4.   Xác định các câu lệnh và nhánh chưa được kiểm thử.
+5.   Cung cấp thông tin về các nhánh chưa được bao phủ cho LLM.
+6.   Yêu cầu LLM sinh thêm test case để kiểm thử các nhánh này.
+7.   Thực thi lại và đo coverage.
+8.   Lặp lại quy trình cho đến khi đạt ngưỡng coverage đặt ra hoặc hết ngân sách thực nghiệm.
+
+
+Mô hình quy trình đề xuất:
+1. Source Code + Specification
+2. LLM – Generate Initial Test Cases
+                                    Đề bài tập lớn – Đề tài 1: LLM-based Test Generation
+                                HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+3.    Execute Tests – JUnit / Pytest
+4.    Measure Coverage – JaCoCo / Coverage.py
+5.    Identify Uncovered Statements / Branches
+6.    LLM – Generate Additional Tests
+7.    Feedback coverage và tiếp tục sinh test theo vòng lặp
+8.    Final Test Suite + Evaluation
+
+
+Yêu cầu đầu ra:
+•     Xây dựng được bộ prompt sử dụng cho LLM.
+•     Có ít nhất hai chiến lược sinh test.
+•     Có bộ test case được sinh tự động.
+•     Có cơ chế thực thi test và thu thập kết quả.
+•     Có cơ chế phản hồi coverage để sinh test bổ sung đối với chiến lược thứ hai.
+•     Có mã nguồn hoặc script để tái lập quy trình.
+
+Nhiệm vụ 4. Đo lường và đánh giá độ bao phủ mã nguồn (Code Coverage)
+Học viên phải tiến hành đo lường độ bao phủ của các test case được sinh ra. Tối thiểu phải đánh giá ba
+tiêu chí:
+
+4.1. Statement Coverage
+Đo tỷ lệ câu lệnh được thực thi trong chương trình.
+SC = (Executed Statements / Total Statements) × 100%
+
+4.2. Branch Coverage
+Đo tỷ lệ các nhánh điều khiển được thực thi.
+BC = (Executed Branches / Total Branches) × 100%
+
+4.3. Function Coverage
+Đo tỷ lệ các hàm được thực thi.
+FC = (Executed Functions / Total Functions) × 100%
+
+
+Ví dụ: Giả sử chương trình có 20 câu lệnh, 12 nhánh điều kiện và 5 hàm. Sau khi chạy bộ test, 16 câu
+lệnh, 8 nhánh và 4 hàm được thực thi:
+    Tiêu chí                                      Kết quả
+    Statement Coverage                            80%
+    Branch Coverage                               66,67%
+    Function Coverage                             80%
+
+
+Học viên phải phân tích nguyên nhân các nhánh chưa được bao phủ và đề xuất cách sinh test bổ sung.
+Yêu cầu đầu ra:
+•     Báo cáo statement coverage.
+                                  Đề bài tập lớn – Đề tài 1: LLM-based Test Generation
+                                 HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+•     Báo cáo branch coverage.
+•     Báo cáo function coverage.
+•     Danh sách các nhánh chưa được kiểm thử.
+•     Phân tích sự thay đổi coverage trước và sau khi áp dụng phương pháp coverage-guided.
+
+Nhiệm vụ 5. Đánh giá chất lượng test case bằng Mutation Testing
+Độ bao phủ mã nguồn cao chưa đủ để chứng minh một bộ test có chất lượng tốt. Vì vậy, học viên phải
+nghiên cứu và triển khai Mutation Testing.
+1.    Tạo các phiên bản chương trình có lỗi giả lập (Mutants).
+2.    Thực hiện các thay đổi nhỏ trong mã nguồn.
+3.    Chạy bộ test trên các phiên bản đã bị thay đổi.
+4.    Xác định test case nào phát hiện được các lỗi giả lập.
+5.    Tính toán Mutation Score.
+    STT     Mutation operator                                          Ví dụ
+    1       Relational operator replacement                            > thành >=
+    2       Arithmetic operator replacement                            + thành -
+    3       Conditional operator replacement                           && thành ||
+    4       Boolean literal replacement                                true thành false
+    5       Statement deletion                                         Xóa một câu lệnh
+
+
+Mutation Score = (Killed Mutants / Non-equivalent Mutants) × 100%
+Trong đó, Killed Mutants là số mutant bị test phát hiện; Non-equivalent Mutants là số mutant không
+tương đương về mặt hành vi với chương trình gốc.
+Học viên cần lưu ý các mutant tương đương và mutant không được thực thi; không được mặc định tất
+cả mutant đều có thể bị phát hiện.
+Yêu cầu đầu ra:
+•     Bộ mutant được tạo ra.
+•     Báo cáo mutation testing.
+•     Mutation Score của từng phương pháp sinh test.
+•     Phân tích những lỗi mà test case không phát hiện được.
+
+Nhiệm vụ 6. Thực nghiệm so sánh với các phương pháp sinh test truyền thống
+Học viên phải tiến hành thực nghiệm so sánh phương pháp đề xuất với các phương pháp khác. Tối
+thiểu phải có các phương pháp sau:
+    Phương pháp                               Mô tả
+    P1 – Manual Testing                       Sinh test case thủ công
+    P2 – Random Testing                       Sinh đầu vào ngẫu nhiên
+    P3 – Direct LLM Generation                Sinh test trực tiếp bằng LLM
+    P4 – Coverage-guided LLM                  Sinh test bằng LLM có phản hồi coverage
+
+
+
+                                  Đề bài tập lớn – Đề tài 1: LLM-based Test Generation
+                               HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+Trong đó P1, P2, P3 là các phương pháp đối chứng; P4 là phương pháp có định hướng cải tiến.
+Các tiêu chí so sánh:
+    STT      Tiêu chí                                  Ý nghĩa
+    1        Statement Coverage                        Khả năng bao phủ câu lệnh
+    2        Branch Coverage                           Khả năng bao phủ nhánh
+    3        Function Coverage                         Khả năng bao phủ hàm
+    4        Mutation Score                            Khả năng phát hiện lỗi
+    5        Number of Test Cases                      Số lượng test case
+    6        Execution Time                            Thời gian thực thi
+    7        Generation Time                           Thời gian sinh test
+    8        LLM Cost                                  Chi phí sử dụng mô hình, nếu có
+
+
+Các phương pháp phải được áp dụng trên cùng chương trình đối tượng kiểm thử và cùng điều kiện
+đánh giá.
+Học viên cần thực hiện đủ số lần chạy để đánh giá ảnh hưởng của tính ngẫu nhiên, đặc biệt với
+Random Testing và các LLM có đầu ra không hoàn toàn xác định. Phải ghi nhận cấu hình mô hình,
+prompt, nhiệt độ (nếu có), ngân sách token và điều kiện thực nghiệm.
+Ví dụ bảng kết quả minh họa (dữ liệu giả định, không phải kết quả thực nghiệm thực tế):
+    Tiêu chí            P1                   P2                         P3               P4
+    Số test case        10                   100                        15               20
+    Statement
+                        90%                  85%                        90%              100%
+    Coverage
+    Branch Coverage     80%                  70%                        80%              100%
+    Mutation Score      60%                  45%                        65%              85%
+    Thời gian (giây)    600                  10                         30               60
+
+
+Học viên phải sử dụng kết quả thực nghiệm của mình để phân tích:
+•     Phương pháp nào đạt coverage cao nhất?
+•     Coverage-guided LLM có cải thiện đáng kể so với Direct LLM Generation không?
+•     Phương pháp nào phát hiện được nhiều lỗi nhất?
+•     Việc tăng số lượng test case có thực sự làm tăng chất lượng kiểm thử?
+•     Chi phí sử dụng LLM có tương xứng với hiệu quả đạt được không?
+
+
+4. Các câu hỏi nghiên cứu (Research Questions)
+Trong quá trình thực hiện, học viên phải xây dựng giả thuyết và trả lời tối thiểu các câu hỏi nghiên cứu
+sau:
+    Mã         Câu hỏi nghiên cứu
+    RQ1        LLM có khả năng sinh test case đạt statement coverage và branch coverage ở mức nào?
+    RQ2        Coverage-guided test generation có cải thiện coverage so với direct LLM generation
+
+                                Đề bài tập lớn – Đề tài 1: LLM-based Test Generation
+                                HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+               không?
+    RQ3        Test case do LLM sinh ra có khả năng phát hiện lỗi tốt hơn Random Testing không?
+               Việc cung cấp thông tin về các nhánh chưa được bao phủ có cải thiện chất lượng test
+    RQ4
+               case không?
+    RQ5        Mối quan hệ giữa số lượng test case, coverage và mutation score như thế nào?
+    RQ6        Chi phí và thời gian sử dụng LLM có tương xứng với hiệu quả đạt được không?
+
+
+Học viên phải trình bày kết quả trả lời từng câu hỏi bằng số liệu thực nghiệm, bảng biểu và phân tích
+cụ thể.
+
+
+5. Yêu cầu về công nghệ và công cụ
+Học viên được phép lựa chọn công cụ phù hợp, nhưng khuyến nghị sử dụng các công cụ sau:
+    Công cụ        Mục đích                                        Đường dẫn
+    JUnit 5        Unit testing cho Java                           https://junit.org/junit5/
+    JaCoCo         Đo code coverage cho Java                       https://www.jacoco.org/jacoco/
+    PIT            Mutation testing cho Java                       https://pitest.org/
+    Pytest         Unit testing cho Python                         https://pytest.org/
+    Coverage.py    Đo coverage cho Python                          https://coverage.readthedocs.io/
+    GitHub         Quản lý mã nguồn và kết quả                     https://github.com/
+
+
+Đối với LLM, học viên có thể sử dụng giao diện web hoặc API tùy điều kiện triển khai. Nếu sử dụng
+API, cần ghi rõ mô hình, phiên bản, cấu hình và chi phí.
+Không bắt buộc sử dụng một mô hình thương mại cụ thể. Ưu tiên các công cụ có thể tái lập kết quả và
+có chi phí phù hợp.
+
+
+6. Sản phẩm và kết quả bắt buộc phải nộp
+ STT        Sản phẩm                     Yêu cầu cụ thể
+ 1          Source Code                  Mã nguồn chương trình đối tượng kiểm thử
+ 2          LLM Prompts                  Bộ prompt được sử dụng để sinh test
+ 3          Generated Test Suite         Bộ test case do LLM sinh ra
+ 4          Test Execution Results       Kết quả thực thi các test case
+ 5          Coverage Report              Báo cáo statement, branch và function coverage
+ 6          Mutation Report              Kết quả thực nghiệm mutation testing
+ 7          Comparison Results           Bảng so sánh các phương pháp
+ 8          Experimental Scripts         Script thực hiện và tái lập thí nghiệm
+ 9          Research Report              Báo cáo khoa học tổng kết kết quả nghiên cứu
+
+
+Các kết quả định lượng tối thiểu kỳ vọng:
+•     Có ít nhất 2 chiến lược sinh test bằng LLM.
+•     Có ít nhất 3 phương pháp đối chứng.
+                                 Đề bài tập lớn – Đề tài 1: LLM-based Test Generation
+                             HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+•   Có ít nhất 3 tiêu chí đo lường coverage.
+•   Có kết quả mutation testing.
+•   Có phân tích các nhánh chưa được bao phủ.
+•   Có so sánh về thời gian và số lượng test case.
+•   Có thể tái lập thí nghiệm từ mã nguồn và cấu hình được cung cấp.
+Không quy định cứng mức coverage phải đạt 100%. Học viên phải giải thích được nguyên nhân giới
+hạn coverage và chất lượng của kết quả thu được.
+
+
+7. Yêu cầu đối với báo cáo khoa học
+Báo cáo cuối cùng cần được trình bày theo cấu trúc của một báo cáo nghiên cứu khoa học.
+Chapter 1. Introduction
+  • 1.1. Research Motivation
+  • 1.2. Problem Statement
+  • 1.3. Research Objectives
+  • 1.4. Research Questions
+  • 1.5. Research Contributions
+Chapter 2. Background and Related Work
+  • 2.1. Automated Test Generation
+  • 2.2. Code Coverage Criteria
+  • 2.3. Large Language Models
+  • 2.4. LLM-based Test Generation
+  • 2.5. Mutation Testing
+  • 2.6. Related Work
+Chapter 3. Proposed Approach
+  • 3.1. Overall Architecture
+  • 3.2. Direct LLM-based Test Generation
+  • 3.3. Coverage-guided Test Generation
+  • 3.4. Prompt Design
+  • 3.5. Test Execution and Feedback Mechanism
+  • 3.6. Test Case Selection and Optimization
+Chapter 4. Experimental Design
+  • 4.1. Subject Programs
+  • 4.2. Experimental Environment
+  • 4.3. Baseline Methods
+  • 4.4. Evaluation Metrics
+  • 4.5. Experimental Procedures
+Chapter 5. Experimental Results and Discussion
+    •   5.1. Test Generation Results
+    •   5.2. Statement and Branch Coverage Results
+                               Đề bài tập lớn – Đề tài 1: LLM-based Test Generation
+                                  HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+  • 5.3. Mutation Testing Results
+  • 5.4. Comparison with Baseline Methods
+  • 5.5. Discussion of Research Questions
+  • 5.6. Threats to Validity
+Chapter 6. Conclusion and Future Work
+        •   6.1. Research Conclusions
+        •   6.2. Limitations
+        •   6.3. Future Research Directions
+
+
+8. Tiêu chí đánh giá bài tập lớn
+Tổng điểm: 10 điểm.
+    STT       Nội dung đánh giá                                                      Điểm
+    1         Nghiên cứu tổng quan và phân tích bài toán                             1,0
+    2         Thiết kế phương pháp sinh test bằng LLM                                2,0
+    3         Xây dựng công cụ và triển khai thực nghiệm                             2,0
+    4         Đánh giá coverage và mutation testing                                  2,0
+    5         So sánh, phân tích và thảo luận kết quả                                2,0
+    6         Báo cáo, trình bày và khả năng tái lập                                 1,0
+              Tổng cộng                                                              10,0
+
+
+Yêu cầu quan trọng trong đánh giá:
+•       Không chấm điểm cao chỉ vì sử dụng được API của LLM.
+•       Phải có thực nghiệm thực tế và số liệu đo lường.
+•       Phải có phương pháp đối chứng.
+•       Phải giải thích được các kết quả thu được.
+•       Phải chứng minh được tính đúng đắn của test oracle và tính hợp lệ của test case.
+•       Khuyến khích có cải tiến về phương pháp sinh test thay vì chỉ sử dụng prompt có sẵn.
+
+
+9. Định hướng mở rộng nghiên cứu
+Có thể lựa chọn một trong các hướng mở rộng sau:
+    Hướng       Nội dung nghiên cứu                                                  Mức độ
+                Prompt Engineering for High-Coverage Test
+    1                                                                                Cơ bản
+                Generation
+    2           Coverage-guided Iterative Test Generation using LLM                  Trung bình
+    3           Hybrid LLM and Search-based Testing                                  Nâng cao
+    4           LLM-based Test Generation with Mutation Feedback                     Nâng cao
+                Context-aware Test Generation using Program
+    5                                                                                Nâng cao
+                Analysis
+
+
+
+                                   Đề bài tập lớn – Đề tài 1: LLM-based Test Generation
+                               HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+Hướng nghiên cứu được khuyến nghị: Coverage-guided Iterative Test Generation using LLM.
+Học viên có thể nghiên cứu một thuật toán sinh test lặp, sử dụng thông tin về các nhánh chưa được bao
+phủ để điều chỉnh prompt và định hướng LLM sinh các đầu vào mới.
+Ví dụ thuật toán:
+   Algorithm: Coverage-Guided LLM Test Generation
+
+   Input:
+     P: Program
+     LLM: Language Model
+     C_target: Target Coverage
+     N: Maximum Iterations
+
+   Output:
+     T: Generated Test Suite
+
+   1. T = LLM.GenerateInitialTests(P)
+
+   2. for i = 1 to N:
+
+   3.    Execute(P, T)
+
+   4.    C = MeasureCoverage(P, T)
+
+   5.    if C >= C_target:
+   6.       break
+
+   7.    U = IdentifyUncoveredBranches(P, T)
+
+   8.    R = ExtractBranchConditions(P, U)
+
+   9.    T_new = LLM.GenerateTests(P, R, U)
+
+   10.    T_new = ValidateAndFilter(T_new)
+
+   11.    T = T ∪ T_new
+
+   12. return T
+Đây là thuật toán khởi đầu để học viên triển khai. Có thể cải tiến bằng cách bổ sung phân tích điều kiện
+nhánh, lựa chọn test theo mức đóng góp coverage, loại bỏ test trùng lặp và phản hồi mutation testing.
+
+
+
+
+                                Đề bài tập lớn – Đề tài 1: LLM-based Test Generation
+                              HỌC PHẦN: KIỂM CHỨNG VÀ THẨM ĐỊNH PHẦN MỀM
+
+10. Yêu cầu nghiệm thu và trình diễn sản phẩm
+Học viên phải trình diễn trực tiếp hệ thống đã xây dựng.
+1. Giới thiệu chương trình đối tượng kiểm thử.
+2. Trình diễn việc sử dụng LLM để sinh test case.
+3. Chạy các test case bằng công cụ kiểm thử.
+4. Hiển thị báo cáo coverage ban đầu.
+5. Xác định các nhánh chưa được kiểm thử.
+6. Trình diễn quá trình cung cấp thông tin coverage cho LLM để sinh test bổ sung.
+7. Chạy lại test và hiển thị kết quả coverage mới.
+8. Trình diễn kết quả Mutation Testing.
+9. So sánh kết quả giữa các phương pháp.
+10. Giải thích những hạn chế và đóng góp của phương pháp nghiên cứu.
+
+
+Sản phẩm phải có khả năng chạy lại theo hướng dẫn. Các kết quả trình diễn phải tương ứng với kết quả
+được báo cáo, không sử dụng số liệu giả lập thay cho số liệu thực nghiệm.
+
+
+11. Tài liệu tham khảo
+1. Godefroid, P., Klarlund, N., Sen, K. – DART: Directed Automated Random Testing.
+2. Fraser, G., Arcuri, A. – EvoSuite: Automatic Test Suite Generation for Object-Oriented Software.
+3. Chen, M. et al. – Evaluating Large Language Models Trained on Code.
+4. Jimenez, C. E. et al. – SWE-bench: Can Language Models Resolve Real-World GitHub Issues?
+5. Các nghiên cứu gần đây về LLM-based Unit Test Generation, Coverage-guided Testing và
+    Mutation Testing.
+
+
+Học viên cần kiểm tra thông tin thư mục, năm công bố và phiên bản xuất bản chính thức trước khi đưa
+tài liệu vào danh mục tham khảo.
+
+
+12. Kết quả học tập kỳ vọng
+Sau khi hoàn thành đề tài, học viên phải thể hiện được năng lực:
+•   Phân tích và thiết kế một phương pháp kiểm thử phần mềm có sử dụng AI.
+•   Sử dụng LLM để tự động sinh test case.
+•   Vận dụng các tiêu chí coverage để đánh giá chất lượng kiểm thử.
+•   Sử dụng Mutation Testing để đánh giá khả năng phát hiện lỗi.
+•   Thiết kế và thực hiện nghiên cứu thực nghiệm có phương pháp đối chứng.
+•   Phân tích số liệu, đưa ra kết luận và xác định hạn chế của phương pháp.
+•   Xây dựng được một nguyên mẫu công cụ có thể ứng dụng trong thực tế.
+Yêu cầu cốt lõi của đề tài: Học viên phải chứng minh bằng thực nghiệm rằng phương pháp sinh test
+dựa trên LLM có thể tạo ra các test case hữu ích, cải thiện độ bao phủ mã nguồn và/hoặc nâng cao khả
+năng phát hiện lỗi so với các phương pháp đối chứng. Không mặc định LLM luôn tốt hơn các phương
+pháp truyền thống.
+
+                               Đề bài tập lớn – Đề tài 1: LLM-based Test Generation
+
