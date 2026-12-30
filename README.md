@@ -8,6 +8,10 @@ Công cụ sinh và chạy testcase REST API từ OpenAPI, có Web UI và CLI.
 
 [Báo cáo phương pháp sinh testcase và cơ sở nghiên cứu](docs/research/05-current-test-generation-method-report.md).
 
+[Đánh giá phương pháp, khảo sát công trình gần đây và thiết kế metric](docs/research/06-method-evaluation-and-metrics.md).
+
+[Research gap và phương pháp đề xuất](docs/research/07-research-gap-and-proposed-method.md).
+
 ## 1. Cài đặt lần đầu
 
 Cần **Conda, Python 3.12 và Node.js 22/npm**. Docker chỉ cần khi chạy môi trường QAirline thử nghiệm. Tool dùng SQLite, tự tạo DB; không cần cài DB riêng.

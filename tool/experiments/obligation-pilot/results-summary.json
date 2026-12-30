@@ -1,0 +1,1816 @@
+{
+ "note": "Pilot only. Proposals and fault verdicts are not independently reviewed.",
+ "control": {
+  "1:aircraft-type-filter": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "getAircraftsByType",
+     404
+    ]
+   ]
+  },
+  "1:airport-code-unique": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createAirport",
+     201
+    ],
+    [
+     "createAirport",
+     400
+    ]
+   ]
+  },
+  "1:airport-delete-referenced": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "deleteAirport",
+     200
+    ],
+    [
+     "getAirport",
+     404
+    ]
+   ]
+  },
+  "1:airport-empty-update-rejected": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "updateAirport",
+     400
+    ]
+   ]
+  },
+  "1:airport-partial-update": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createAirport",
+     201
+    ],
+    [
+     "updateAirport",
+     200
+    ],
+    [
+     "getAirport",
+     200
+    ]
+   ]
+  },
+  "1:booking-added-to-user": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getUser",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "getUser",
+     200
+    ]
+   ]
+  },
+  "1:booking-cancel-restores-seats": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "deleteBooking",
+     200
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "1:booking-cancel-then-not-found": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "deleteBooking",
+     200
+    ],
+    [
+     "getBooking",
+     404
+    ],
+    [
+     "deleteBooking",
+     404
+    ]
+   ]
+  },
+  "1:booking-class-change-moves-seats": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "updateBooking",
+     200
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "1:booking-class-change-reprices": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "updateBooking",
+     200
+    ],
+    [
+     "getBooking",
+     200
+    ]
+   ]
+  },
+  "1:booking-count-mismatch-rejected": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     400
+    ]
+   ]
+  },
+  "1:booking-decrements-seats": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "1:booking-mismatch-no-seat-change": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     400
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "1:booking-overbook-rejected": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createBooking",
+     400
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "1:booking-persisted": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "getBooking",
+     200
+    ]
+   ]
+  },
+  "1:booking-total-price": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ]
+   ]
+  },
+  "1:booking-unknown-flight": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     404
+    ]
+   ]
+  },
+  "1:booking-unknown-passenger": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     404
+    ]
+   ]
+  },
+  "1:booking-unknown-user": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     500
+    ]
+   ]
+  },
+  "1:content-update-unknown-not-found": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "updateContent",
+     404
+    ]
+   ]
+  },
+  "1:flight-arrival-before-departure": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     400
+    ]
+   ]
+  },
+  "1:flight-code-unique": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createFlight",
+     201
+    ]
+   ]
+  },
+  "1:flight-lookup-by-code": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "getFlightByCode",
+     200
+    ]
+   ]
+  },
+  "1:flight-negative-fare": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ]
+   ]
+  },
+  "1:flight-same-airports": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ]
+   ]
+  },
+  "1:flight-search-seat-filter": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "searchFlights",
+     200
+    ]
+   ]
+  },
+  "1:flight-unknown-airport": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     500
+    ]
+   ]
+  },
+  "1:flight-update-arrival-before-departure": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "updateFlight",
+     400
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "1:login-after-password-change": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ],
+    [
+     "updateUser",
+     200
+    ],
+    [
+     "loginUser",
+     401
+    ],
+    [
+     "loginUser",
+     200
+    ]
+   ]
+  },
+  "1:scheduler-state": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "startScheduler",
+     200
+    ],
+    [
+     "getSchedulerStatus",
+     200
+    ],
+    [
+     "stopScheduler",
+     200
+    ],
+    [
+     "getSchedulerStatus",
+     200
+    ]
+   ]
+  },
+  "1:statistics-reflect-booking": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getStatistics",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "getStatistics",
+     200
+    ]
+   ]
+  },
+  "1:user-bookings-only-own": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "listUserBookings",
+     200
+    ]
+   ]
+  },
+  "1:user-create-no-password": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ]
+   ]
+  },
+  "1:user-delete-lifecycle": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ],
+    [
+     "deleteUser",
+     200
+    ],
+    [
+     "getUser",
+     404
+    ],
+    [
+     "loginUser",
+     401
+    ]
+   ]
+  },
+  "1:user-get-no-password": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "getUser",
+     200
+    ]
+   ]
+  },
+  "1:username-unique": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ],
+    [
+     "createUser",
+     400
+    ]
+   ]
+  },
+  "2:aircraft-by-type": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "getAircraftsByType",
+     404
+    ]
+   ]
+  },
+  "2:airport-code-unique": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createAirport",
+     201
+    ],
+    [
+     "createAirport",
+     400
+    ]
+   ]
+  },
+  "2:airport-empty-update": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "updateAirport",
+     400
+    ]
+   ]
+  },
+  "2:airport-partial-update": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createAirport",
+     201
+    ],
+    [
+     "updateAirport",
+     200
+    ],
+    [
+     "getAirport",
+     200
+    ]
+   ]
+  },
+  "2:booking-added-to-user": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getUser",
+     200
+    ],
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "getUser",
+     200
+    ]
+   ]
+  },
+  "2:booking-cancel-gone": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "deleteBooking",
+     200
+    ],
+    [
+     "getBooking",
+     404
+    ]
+   ]
+  },
+  "2:booking-cancel-restores-seats": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "deleteBooking",
+     200
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "2:booking-change-flight-seats": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "updateBooking",
+     200
+    ],
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "2:booking-double-cancel": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "deleteBooking",
+     200
+    ],
+    [
+     "deleteBooking",
+     404
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "2:booking-no-oversell": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createBooking",
+     400
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "2:booking-passenger-count-mismatch": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     400
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "2:booking-read-back": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "getBooking",
+     200
+    ]
+   ]
+  },
+  "2:booking-seats-decrease": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "2:booking-total-price": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createBooking",
+     201
+    ]
+   ]
+  },
+  "2:booking-unknown-flight": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     404
+    ]
+   ]
+  },
+  "2:booking-unknown-passenger": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     404
+    ]
+   ]
+  },
+  "2:booking-unknown-user": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     500
+    ]
+   ]
+  },
+  "2:booking-upgrade-moves-seats": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "updateBooking",
+     200
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "2:booking-upgrade-price": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "updateBooking",
+     200
+    ],
+    [
+     "getBooking",
+     200
+    ]
+   ]
+  },
+  "2:flight-arrival-after-departure": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     400
+    ]
+   ]
+  },
+  "2:flight-code-unique": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createFlight",
+     201
+    ]
+   ]
+  },
+  "2:flight-delete-gone": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "deleteFlight",
+     200
+    ],
+    [
+     "getFlight",
+     404
+    ]
+   ]
+  },
+  "2:flight-duration-recomputed": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "updateFlight",
+     200
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "2:flight-lookup-by-code": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "getFlightByCode",
+     200
+    ]
+   ]
+  },
+  "2:flight-negative-price": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ]
+   ]
+  },
+  "2:flight-same-airports": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ]
+   ]
+  },
+  "2:flight-unknown-airport": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     500
+    ]
+   ]
+  },
+  "2:flight-update-arrival-order": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "updateFlight",
+     400
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "2:passenger-unknown-id": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getPassenger",
+     404
+    ]
+   ]
+  },
+  "2:scheduler-start-stop": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "startScheduler",
+     200
+    ],
+    [
+     "getSchedulerStatus",
+     200
+    ],
+    [
+     "stopScheduler",
+     200
+    ],
+    [
+     "getSchedulerStatus",
+     200
+    ]
+   ]
+  },
+  "2:search-excludes-insufficient-seats": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "searchFlights",
+     200
+    ]
+   ]
+  },
+  "2:statistics-after-booking": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "getStatistics",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "getStatistics",
+     200
+    ]
+   ]
+  },
+  "2:user-bookings-filtered": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "listUserBookings",
+     200
+    ]
+   ]
+  },
+  "2:user-default-role": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ]
+   ]
+  },
+  "2:user-delete-gone": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ],
+    [
+     "deleteUser",
+     200
+    ],
+    [
+     "getUser",
+     404
+    ]
+   ]
+  },
+  "2:user-no-password-in-responses": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ],
+    [
+     "getUser",
+     200
+    ],
+    [
+     "listUsers",
+     200
+    ]
+   ]
+  },
+  "2:user-password-change-login": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ],
+    [
+     "updateUser",
+     200
+    ],
+    [
+     "loginUser",
+     401
+    ],
+    [
+     "loginUser",
+     200
+    ]
+   ]
+  },
+  "2:user-username-unique": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ],
+    [
+     "createUser",
+     400
+    ]
+   ]
+  },
+  "2:user-wrong-password": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ],
+    [
+     "loginUser",
+     401
+    ]
+   ]
+  },
+  "3:aircraft-type-filter": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "getAircraftsByType",
+     404
+    ]
+   ]
+  },
+  "3:airport-code-unique": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createAirport",
+     201
+    ],
+    [
+     "createAirport",
+     400
+    ]
+   ]
+  },
+  "3:airport-delete-in-use": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "deleteAirport",
+     200
+    ],
+    [
+     "getAirport",
+     404
+    ]
+   ]
+  },
+  "3:airport-delete-lifecycle": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createAirport",
+     201
+    ],
+    [
+     "deleteAirport",
+     200
+    ],
+    [
+     "getAirport",
+     404
+    ],
+    [
+     "listAirports",
+     200
+    ]
+   ]
+  },
+  "3:airport-empty-update": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "updateAirport",
+     400
+    ]
+   ]
+  },
+  "3:airport-partial-update": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createAirport",
+     201
+    ],
+    [
+     "updateAirport",
+     200
+    ],
+    [
+     "getAirport",
+     200
+    ]
+   ]
+  },
+  "3:booking-cancel-restores-seats": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "deleteBooking",
+     200
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "3:booking-cancel-then-not-found": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "deleteBooking",
+     200
+    ],
+    [
+     "getBooking",
+     404
+    ],
+    [
+     "deleteBooking",
+     404
+    ]
+   ]
+  },
+  "3:booking-change-class-reprices": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "updateBooking",
+     200
+    ],
+    [
+     "getBooking",
+     200
+    ]
+   ]
+  },
+  "3:booking-change-flight-moves-seats": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "updateBooking",
+     200
+    ],
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "3:booking-create-read": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "getBooking",
+     200
+    ]
+   ]
+  },
+  "3:booking-overbooking-rejected": {
+   "verdict": "BLOCKED",
+   "why": "fixture flight_one_seat.id",
+   "statuses": []
+  },
+  "3:booking-passenger-count-mismatch": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     400
+    ]
+   ]
+  },
+  "3:booking-takes-seats": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "3:booking-total-price-business": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ]
+   ]
+  },
+  "3:booking-total-price-economy": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getFlight",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ]
+   ]
+  },
+  "3:booking-unknown-flight": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     404
+    ]
+   ]
+  },
+  "3:booking-unknown-passenger": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     404
+    ]
+   ]
+  },
+  "3:booking-unknown-user": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     500
+    ]
+   ]
+  },
+  "3:content-invalid-type": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createContent",
+     500
+    ]
+   ]
+  },
+  "3:flight-arrival-after-departure": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     400
+    ]
+   ]
+  },
+  "3:flight-by-code": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "getFlightByCode",
+     200
+    ]
+   ]
+  },
+  "3:flight-duplicate-code": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "createFlight",
+     201
+    ]
+   ]
+  },
+  "3:flight-same-airports": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ]
+   ]
+  },
+  "3:flight-search-capacity": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "searchFlights",
+     200
+    ]
+   ]
+  },
+  "3:flight-search-zero-passengers": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "searchFlights",
+     400
+    ]
+   ]
+  },
+  "3:flight-unknown-aircraft": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     500
+    ]
+   ]
+  },
+  "3:flight-unknown-departure": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     500
+    ]
+   ]
+  },
+  "3:flight-update-keeps-time-order": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createFlight",
+     201
+    ],
+    [
+     "updateFlight",
+     400
+    ],
+    [
+     "getFlight",
+     200
+    ]
+   ]
+  },
+  "3:statistics-reflect-booking": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "getStatistics",
+     200
+    ],
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "getStatistics",
+     200
+    ]
+   ]
+  },
+  "3:user-bookings-only-own": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createBooking",
+     201
+    ],
+    [
+     "listUserBookings",
+     200
+    ]
+   ]
+  },
+  "3:user-default-role": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ]
+   ]
+  },
+  "3:user-list-no-password": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "listUsers",
+     200
+    ]
+   ]
+  },
+  "3:user-login-lifecycle": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ],
+    [
+     "loginUser",
+     200
+    ],
+    [
+     "loginUser",
+     401
+    ],
+    [
+     "deleteUser",
+     200
+    ],
+    [
+     "loginUser",
+     401
+    ]
+   ]
+  },
+  "3:user-password-not-exposed": {
+   "verdict": "FAIL",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ],
+    [
+     "getUser",
+     200
+    ]
+   ]
+  },
+  "3:user-username-unique": {
+   "verdict": "PASS",
+   "why": null,
+   "statuses": [
+    [
+     "createUser",
+     201
+    ],
+    [
+     "createUser",
+     400
+    ]
+   ]
+  }
+ },
+ "faults": {
+  "accept-bad-times": {
+   "rerun": 25,
+   "detected_by": [
+    "1:flight-arrival-before-departure",
+    "2:flight-arrival-after-departure",
+    "3:flight-arrival-after-departure"
+   ],
+   "detected_by_status_only": [
+    "1:flight-arrival-before-departure",
+    "2:flight-arrival-after-departure",
+    "3:flight-arrival-after-departure"
+   ]
+  },
+  "accept-count-mismatch": {
+   "rerun": 40,
+   "detected_by": [
+    "1:booking-count-mismatch-rejected",
+    "1:booking-mismatch-no-seat-change",
+    "2:booking-passenger-count-mismatch",
+    "3:booking-passenger-count-mismatch"
+   ],
+   "detected_by_status_only": [
+    "1:booking-count-mismatch-rejected",
+    "1:booking-mismatch-no-seat-change",
+    "2:booking-passenger-count-mismatch",
+    "3:booking-passenger-count-mismatch"
+   ]
+  },
+  "booking-price": {
+   "rerun": 40,
+   "detected_by": [
+    "1:booking-total-price",
+    "2:booking-total-price",
+    "3:booking-total-price-business",
+    "3:booking-total-price-economy"
+   ],
+   "detected_by_status_only": []
+  },
+  "cancel-seats": {
+   "rerun": 7,
+   "detected_by": [
+    "1:booking-cancel-restores-seats",
+    "2:booking-cancel-restores-seats",
+    "2:booking-double-cancel",
+    "3:booking-cancel-restores-seats"
+   ],
+   "detected_by_status_only": []
+  },
+  "delete-airport-noop": {
+   "rerun": 1,
+   "detected_by": [
+    "3:airport-delete-lifecycle"
+   ],
+   "detected_by_status_only": [
+    "3:airport-delete-lifecycle"
+   ]
+  },
+  "no-seat-hold": {
+   "rerun": 40,
+   "detected_by": [
+    "1:booking-cancel-restores-seats",
+    "1:booking-class-change-moves-seats",
+    "1:booking-decrements-seats",
+    "2:booking-cancel-restores-seats",
+    "2:booking-change-flight-seats",
+    "2:booking-double-cancel",
+    "2:booking-seats-decrease",
+    "2:booking-upgrade-moves-seats",
+    "3:booking-cancel-restores-seats",
+    "3:booking-change-flight-moves-seats",
+    "3:booking-takes-seats"
+   ],
+   "detected_by_status_only": []
+  },
+  "passenger-shape": {
+   "rerun": 0,
+   "detected_by": [],
+   "detected_by_status_only": []
+  },
+  "price-ignores-count": {
+   "rerun": 40,
+   "detected_by": [
+    "1:booking-total-price",
+    "2:booking-total-price",
+    "3:booking-total-price-business",
+    "3:booking-total-price-economy"
+   ],
+   "detected_by_status_only": []
+  },
+  "search-wrong-destination": {
+   "rerun": 4,
+   "detected_by": [],
+   "detected_by_status_only": []
+  },
+  "update-aircraft-lost": {
+   "rerun": 0,
+   "detected_by": [],
+   "detected_by_status_only": []
+  },
+  "update-booking-stale-price": {
+   "rerun": 7,
+   "detected_by": [
+    "1:booking-class-change-reprices",
+    "2:booking-upgrade-price",
+    "3:booking-change-class-reprices"
+   ],
+   "detected_by_status_only": []
+  },
+  "user-link-missing": {
+   "rerun": 40,
+   "detected_by": [
+    "1:booking-added-to-user",
+    "2:booking-added-to-user"
+   ],
+   "detected_by_status_only": []
+  }
+ }
+}

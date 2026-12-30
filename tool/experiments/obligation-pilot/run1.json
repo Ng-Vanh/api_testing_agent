@@ -1,0 +1,2827 @@
+[
+ {
+  "id": "booking-count-mismatch-rejected",
+  "title": "Booking is rejected when the number of passenger IDs differs from passengerCount",
+  "evidence": {
+   "level": "explicit",
+   "pointer": "/paths/~1api~1bookings/post/description",
+   "quote": "passengerIDs.length phải bằng passengerCount"
+  },
+  "steps": [
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "action",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 3,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "book",
+    "in": [
+     400
+    ]
+   }
+  ]
+ },
+ {
+  "id": "booking-mismatch-no-seat-change",
+  "title": "A rejected booking does not change available seats",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1bookings/post/description",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "before",
+    "operation_id": "getFlight",
+    "role": "setup",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "flight.id"
+      }
+     }
+    }
+   },
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "action",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 3,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "after",
+    "operation_id": "getFlight",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "flight.id"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "book",
+    "in": [
+     400
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "after",
+      "/flightClass/economy/seatsAvailable"
+     ]
+    },
+    "right": {
+     "response": [
+      "before",
+      "/flightClass/economy/seatsAvailable"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "booking-unknown-user",
+  "title": "Booking referencing a nonexistent user is rejected",
+  "evidence": {
+   "level": "explicit",
+   "pointer": "/paths/~1api~1bookings/post/description",
+   "quote": "Cần User, Flight và các Passenger đã tồn tại"
+  },
+  "steps": [
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "action",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "nonexistent.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "book",
+    "in": [
+     400,
+     404
+    ]
+   }
+  ]
+ },
+ {
+  "id": "booking-unknown-flight",
+  "title": "Booking referencing a nonexistent flight is rejected",
+  "evidence": {
+   "level": "explicit",
+   "pointer": "/paths/~1api~1bookings/post/description",
+   "quote": "Cần User, Flight và các Passenger đã tồn tại"
+  },
+  "steps": [
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "action",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "nonexistent.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "book",
+    "in": [
+     400,
+     404
+    ]
+   }
+  ]
+ },
+ {
+  "id": "booking-unknown-passenger",
+  "title": "Booking referencing a nonexistent passenger is rejected",
+  "evidence": {
+   "level": "explicit",
+   "pointer": "/paths/~1api~1bookings/post/description",
+   "quote": "Cần User, Flight và các Passenger đã tồn tại"
+  },
+  "steps": [
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "action",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 1,
+      "passengerIDs": [
+       {
+        "fixture": "nonexistent.id"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "book",
+    "in": [
+     400,
+     404
+    ]
+   }
+  ]
+ },
+ {
+  "id": "booking-total-price",
+  "title": "totalPrice equals the chosen class fare times passengerCount",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1bookings/post/description",
+   "quote": "totalPrice được tính từ giá hạng ghế"
+  },
+  "steps": [
+   {
+    "id": "before",
+    "operation_id": "getFlight",
+    "role": "setup",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "flight.id"
+      }
+     }
+    }
+   },
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "action",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "business",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "book",
+    "in": [
+     201
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "book",
+      "/booking/totalPrice"
+     ]
+    },
+    "right": {
+     "mul": [
+      {
+       "response": [
+        "before",
+        "/flightClass/business/price"
+       ]
+      },
+      {
+       "request": [
+        "book",
+        "/body/passengerCount"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "booking-persisted",
+  "title": "A created booking reads back with the same data",
+  "evidence": {
+   "level": "structural",
+   "pointer": "/paths/~1api~1bookings~1{id}/get",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "action",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "get",
+    "operation_id": "getBooking",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "book",
+        "/booking/_id"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "book",
+    "in": [
+     201
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "get",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "get",
+      "/userID"
+     ]
+    },
+    "right": {
+     "request": [
+      "book",
+      "/body/userID"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "get",
+      "/flightID"
+     ]
+    },
+    "right": {
+     "request": [
+      "book",
+      "/body/flightID"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "get",
+      "/flightClass"
+     ]
+    },
+    "right": {
+     "request": [
+      "book",
+      "/body/flightClass"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "get",
+      "/passengerCount"
+     ]
+    },
+    "right": {
+     "request": [
+      "book",
+      "/body/passengerCount"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "len": {
+      "response": [
+       "get",
+       "/passengers"
+      ]
+     }
+    },
+    "right": {
+     "request": [
+      "book",
+      "/body/passengerCount"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "get",
+      "/totalPrice"
+     ]
+    },
+    "right": {
+     "response": [
+      "book",
+      "/booking/totalPrice"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "booking-decrements-seats",
+  "title": "Booking lowers available seats of the chosen class only",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1bookings/post",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "before",
+    "operation_id": "getFlight",
+    "role": "setup",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "flight.id"
+      }
+     }
+    }
+   },
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "action",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "after",
+    "operation_id": "getFlight",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "flight.id"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "book",
+    "in": [
+     201
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "after",
+      "/flightClass/economy/seatsAvailable"
+     ]
+    },
+    "right": {
+     "sub": [
+      {
+       "response": [
+        "before",
+        "/flightClass/economy/seatsAvailable"
+       ]
+      },
+      {
+       "literal": 2
+      }
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "after",
+      "/flightClass/business/seatsAvailable"
+     ]
+    },
+    "right": {
+     "response": [
+      "before",
+      "/flightClass/business/seatsAvailable"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "booking-overbook-rejected",
+  "title": "Booking more passengers than available seats is rejected and seats stay unchanged",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/components/schemas/Fare/properties/seatsAvailable",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "flight",
+    "operation_id": "createFlight",
+    "role": "setup",
+    "request": {
+     "body": {
+      "flightCode": {
+       "fixture": "new.flightCode"
+      },
+      "departureAirport": {
+       "fixture": "airportA.id"
+      },
+      "arrivalAirport": {
+       "fixture": "airportB.id"
+      },
+      "departureTime": {
+       "fixture": "time.departure"
+      },
+      "arrivalTime": {
+       "fixture": "time.arrivalAfterDeparture"
+      },
+      "flightClass": {
+       "economy": {
+        "price": 100,
+        "seatsAvailable": 1
+       },
+       "business": {
+        "price": 300,
+        "seatsAvailable": 1
+       }
+      },
+      "aircraft": {
+       "fixture": "aircraft.id"
+      },
+      "flightStatus": "Scheduled"
+     }
+    }
+   },
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "action",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "from": [
+        "flight",
+        "/flight/_id"
+       ]
+      },
+      "flightClass": "economy",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "after",
+    "operation_id": "getFlight",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "flight",
+        "/flight/_id"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "book",
+    "in": [
+     400
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "after",
+      "/flightClass/economy/seatsAvailable"
+     ]
+    },
+    "right": {
+     "literal": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "booking-cancel-restores-seats",
+  "title": "Cancelling a booking restores the seats it took",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1bookings~1{id}/delete/summary",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "before",
+    "operation_id": "getFlight",
+    "role": "setup",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "flight.id"
+      }
+     }
+    }
+   },
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "setup",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "cancel",
+    "operation_id": "deleteBooking",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "book",
+        "/booking/_id"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "after",
+    "operation_id": "getFlight",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "flight.id"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "cancel",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "after",
+      "/flightClass/economy/seatsAvailable"
+     ]
+    },
+    "right": {
+     "response": [
+      "before",
+      "/flightClass/economy/seatsAvailable"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "booking-cancel-then-not-found",
+  "title": "A cancelled booking can no longer be fetched or cancelled again",
+  "evidence": {
+   "level": "structural",
+   "pointer": "/paths/~1api~1bookings~1{id}/delete/summary",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "setup",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "cancel",
+    "operation_id": "deleteBooking",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "book",
+        "/booking/_id"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "get",
+    "operation_id": "getBooking",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "book",
+        "/booking/_id"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "again",
+    "operation_id": "deleteBooking",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "book",
+        "/booking/_id"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "cancel",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "get",
+    "in": [
+     404
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "again",
+    "in": [
+     404
+    ]
+   }
+  ]
+ },
+ {
+  "id": "booking-class-change-reprices",
+  "title": "Changing a booking's class recomputes totalPrice from the new fare",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1bookings/post/description",
+   "quote": "totalPrice được tính từ giá hạng ghế"
+  },
+  "steps": [
+   {
+    "id": "fl",
+    "operation_id": "getFlight",
+    "role": "setup",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "flight.id"
+      }
+     }
+    }
+   },
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "setup",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "upd",
+    "operation_id": "updateBooking",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "book",
+        "/booking/_id"
+       ]
+      }
+     },
+     "body": {
+      "flightClass": "business"
+     }
+    }
+   },
+   {
+    "id": "get",
+    "operation_id": "getBooking",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "book",
+        "/booking/_id"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "upd",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "get",
+      "/flightClass"
+     ]
+    },
+    "right": {
+     "literal": "business"
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "get",
+      "/totalPrice"
+     ]
+    },
+    "right": {
+     "mul": [
+      {
+       "response": [
+        "fl",
+        "/flightClass/business/price"
+       ]
+      },
+      {
+       "literal": 2
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "booking-class-change-moves-seats",
+  "title": "Changing class returns seats to the old class and takes them from the new one",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1bookings~1{id}/put/summary",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "before",
+    "operation_id": "getFlight",
+    "role": "setup",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "flight.id"
+      }
+     }
+    }
+   },
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "setup",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "upd",
+    "operation_id": "updateBooking",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "book",
+        "/booking/_id"
+       ]
+      }
+     },
+     "body": {
+      "flightClass": "business"
+     }
+    }
+   },
+   {
+    "id": "after",
+    "operation_id": "getFlight",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "flight.id"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "upd",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "after",
+      "/flightClass/economy/seatsAvailable"
+     ]
+    },
+    "right": {
+     "response": [
+      "before",
+      "/flightClass/economy/seatsAvailable"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "after",
+      "/flightClass/business/seatsAvailable"
+     ]
+    },
+    "right": {
+     "sub": [
+      {
+       "response": [
+        "before",
+        "/flightClass/business/seatsAvailable"
+       ]
+      },
+      {
+       "literal": 2
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "booking-added-to-user",
+  "title": "A new booking is added to the user's bookings list",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/components/schemas/User/properties/bookings",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "before",
+    "operation_id": "getUser",
+    "role": "setup",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "user.id"
+      }
+     }
+    }
+   },
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "action",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "after",
+    "operation_id": "getUser",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "user.id"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "book",
+    "in": [
+     201
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "len": {
+      "response": [
+       "after",
+       "/bookings"
+      ]
+     }
+    },
+    "right": {
+     "add": [
+      {
+       "len": {
+        "response": [
+         "before",
+         "/bookings"
+        ]
+       }
+      },
+      {
+       "literal": 1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "user-bookings-only-own",
+  "title": "Listing a user's bookings returns only that user's bookings",
+  "evidence": {
+   "level": "structural",
+   "pointer": "/paths/~1api~1bookings~1user~1{userID}/get/summary",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "list",
+    "operation_id": "listUserBookings",
+    "role": "observe",
+    "request": {
+     "path": {
+      "userID": {
+       "fixture": "user.id"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "list",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "forall",
+    "step": "list",
+    "list": "",
+    "item": "/userID",
+    "op": "eq",
+    "right": {
+     "request": [
+      "list",
+      "/path/userID"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "statistics-reflect-booking",
+  "title": "Statistics booking count and revenue grow by the new booking",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1statistics/get/summary",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "before",
+    "operation_id": "getStatistics",
+    "role": "setup",
+    "request": {}
+   },
+   {
+    "id": "book",
+    "operation_id": "createBooking",
+    "role": "action",
+    "request": {
+     "body": {
+      "userID": {
+       "fixture": "user.id"
+      },
+      "flightID": {
+       "fixture": "flight.id"
+      },
+      "flightClass": "economy",
+      "passengerCount": 2,
+      "passengerIDs": [
+       {
+        "fixture": "passenger1.id"
+       },
+       {
+        "fixture": "passenger2.id"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "after",
+    "operation_id": "getStatistics",
+    "role": "observe",
+    "request": {}
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "book",
+    "in": [
+     201
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "after",
+      "/totalBookings"
+     ]
+    },
+    "right": {
+     "add": [
+      {
+       "response": [
+        "before",
+        "/totalBookings"
+       ]
+      },
+      {
+       "literal": 1
+      }
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "after",
+      "/totalRevenue"
+     ]
+    },
+    "right": {
+     "add": [
+      {
+       "response": [
+        "before",
+        "/totalRevenue"
+       ]
+      },
+      {
+       "response": [
+        "book",
+        "/booking/totalPrice"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "flight-arrival-before-departure",
+  "title": "Flight whose arrivalTime precedes departureTime is rejected",
+  "evidence": {
+   "level": "explicit",
+   "pointer": "/paths/~1api~1flights/post/description",
+   "quote": "arrivalTime phải sau departureTime"
+  },
+  "steps": [
+   {
+    "id": "create",
+    "operation_id": "createFlight",
+    "role": "action",
+    "request": {
+     "body": {
+      "flightCode": {
+       "fixture": "new.flightCode"
+      },
+      "departureAirport": {
+       "fixture": "airportA.id"
+      },
+      "arrivalAirport": {
+       "fixture": "airportB.id"
+      },
+      "departureTime": "2027-03-01T10:00:00Z",
+      "arrivalTime": "2027-03-01T08:00:00Z",
+      "flightClass": {
+       "economy": {
+        "price": 100,
+        "seatsAvailable": 20
+       },
+       "business": {
+        "price": 300,
+        "seatsAvailable": 5
+       }
+      },
+      "aircraft": {
+       "fixture": "aircraft.id"
+      },
+      "flightStatus": "Scheduled"
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "create",
+    "in": [
+     400
+    ]
+   }
+  ]
+ },
+ {
+  "id": "flight-update-arrival-before-departure",
+  "title": "Updating a flight cannot make arrivalTime precede departureTime",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1flights/post/description",
+   "quote": "arrivalTime phải sau departureTime"
+  },
+  "steps": [
+   {
+    "id": "c",
+    "operation_id": "createFlight",
+    "role": "setup",
+    "request": {
+     "body": {
+      "flightCode": {
+       "fixture": "new.flightCode"
+      },
+      "departureAirport": {
+       "fixture": "airportA.id"
+      },
+      "arrivalAirport": {
+       "fixture": "airportB.id"
+      },
+      "departureTime": {
+       "fixture": "time.departure"
+      },
+      "arrivalTime": {
+       "fixture": "time.arrivalAfterDeparture"
+      },
+      "flightClass": {
+       "economy": {
+        "price": 100,
+        "seatsAvailable": 20
+       },
+       "business": {
+        "price": 300,
+        "seatsAvailable": 5
+       }
+      },
+      "aircraft": {
+       "fixture": "aircraft.id"
+      },
+      "flightStatus": "Scheduled"
+     }
+    }
+   },
+   {
+    "id": "upd",
+    "operation_id": "updateFlight",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "c",
+        "/flight/_id"
+       ]
+      }
+     },
+     "body": {
+      "arrivalTime": "2000-01-01T00:00:00Z"
+     }
+    }
+   },
+   {
+    "id": "after",
+    "operation_id": "getFlight",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "c",
+        "/flight/_id"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "upd",
+    "in": [
+     400
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "after",
+      "/arrivalTime"
+     ]
+    },
+    "right": {
+     "response": [
+      "c",
+      "/flight/arrivalTime"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "flight-unknown-airport",
+  "title": "Flight referencing a nonexistent airport is rejected",
+  "evidence": {
+   "level": "explicit",
+   "pointer": "/paths/~1api~1flights/post/description",
+   "quote": "Cần hai Airport và một Aircraft đã tồn tại"
+  },
+  "steps": [
+   {
+    "id": "create",
+    "operation_id": "createFlight",
+    "role": "action",
+    "request": {
+     "body": {
+      "flightCode": {
+       "fixture": "new.flightCode"
+      },
+      "departureAirport": {
+       "fixture": "nonexistent.id"
+      },
+      "arrivalAirport": {
+       "fixture": "airportB.id"
+      },
+      "departureTime": {
+       "fixture": "time.departure"
+      },
+      "arrivalTime": {
+       "fixture": "time.arrivalAfterDeparture"
+      },
+      "flightClass": {
+       "economy": {
+        "price": 100,
+        "seatsAvailable": 20
+       },
+       "business": {
+        "price": 300,
+        "seatsAvailable": 5
+       }
+      },
+      "aircraft": {
+       "fixture": "aircraft.id"
+      },
+      "flightStatus": "Scheduled"
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "create",
+    "in": [
+     400
+    ]
+   }
+  ]
+ },
+ {
+  "id": "flight-same-airports",
+  "title": "Flight with identical departure and arrival airports is rejected",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1flights/post/description",
+   "quote": "Cần hai Airport"
+  },
+  "steps": [
+   {
+    "id": "create",
+    "operation_id": "createFlight",
+    "role": "action",
+    "request": {
+     "body": {
+      "flightCode": {
+       "fixture": "new.flightCode"
+      },
+      "departureAirport": {
+       "fixture": "airportA.id"
+      },
+      "arrivalAirport": {
+       "fixture": "airportA.id"
+      },
+      "departureTime": {
+       "fixture": "time.departure"
+      },
+      "arrivalTime": {
+       "fixture": "time.arrivalAfterDeparture"
+      },
+      "flightClass": {
+       "economy": {
+        "price": 100,
+        "seatsAvailable": 20
+       },
+       "business": {
+        "price": 300,
+        "seatsAvailable": 5
+       }
+      },
+      "aircraft": {
+       "fixture": "aircraft.id"
+      },
+      "flightStatus": "Scheduled"
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "create",
+    "in": [
+     400
+    ]
+   }
+  ]
+ },
+ {
+  "id": "flight-negative-fare",
+  "title": "Flight with a negative fare price is rejected",
+  "evidence": {
+   "level": "explicit",
+   "pointer": "/components/schemas/Fare/properties/price/minimum",
+   "quote": "0"
+  },
+  "steps": [
+   {
+    "id": "create",
+    "operation_id": "createFlight",
+    "role": "action",
+    "request": {
+     "body": {
+      "flightCode": {
+       "fixture": "new.flightCode"
+      },
+      "departureAirport": {
+       "fixture": "airportA.id"
+      },
+      "arrivalAirport": {
+       "fixture": "airportB.id"
+      },
+      "departureTime": {
+       "fixture": "time.departure"
+      },
+      "arrivalTime": {
+       "fixture": "time.arrivalAfterDeparture"
+      },
+      "flightClass": {
+       "economy": {
+        "price": -1,
+        "seatsAvailable": 1
+       },
+       "business": {
+        "price": 1,
+        "seatsAvailable": 1
+       }
+      },
+      "aircraft": {
+       "fixture": "aircraft.id"
+      },
+      "flightStatus": "Scheduled"
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "create",
+    "in": [
+     400
+    ]
+   }
+  ]
+ },
+ {
+  "id": "flight-code-unique",
+  "title": "A second flight with the same flightCode is rejected",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1flights~1code~1{code}/get/summary",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "first",
+    "operation_id": "createFlight",
+    "role": "setup",
+    "request": {
+     "body": {
+      "flightCode": {
+       "fixture": "new.flightCode"
+      },
+      "departureAirport": {
+       "fixture": "airportA.id"
+      },
+      "arrivalAirport": {
+       "fixture": "airportB.id"
+      },
+      "departureTime": {
+       "fixture": "time.departure"
+      },
+      "arrivalTime": {
+       "fixture": "time.arrivalAfterDeparture"
+      },
+      "flightClass": {
+       "economy": {
+        "price": 100,
+        "seatsAvailable": 20
+       },
+       "business": {
+        "price": 300,
+        "seatsAvailable": 5
+       }
+      },
+      "aircraft": {
+       "fixture": "aircraft.id"
+      },
+      "flightStatus": "Scheduled"
+     }
+    }
+   },
+   {
+    "id": "create",
+    "operation_id": "createFlight",
+    "role": "action",
+    "request": {
+     "body": {
+      "flightCode": {
+       "fixture": "new.flightCode"
+      },
+      "departureAirport": {
+       "fixture": "airportA.id"
+      },
+      "arrivalAirport": {
+       "fixture": "airportB.id"
+      },
+      "departureTime": {
+       "fixture": "time.departure"
+      },
+      "arrivalTime": {
+       "fixture": "time.arrivalAfterDeparture"
+      },
+      "flightClass": {
+       "economy": {
+        "price": 100,
+        "seatsAvailable": 20
+       },
+       "business": {
+        "price": 300,
+        "seatsAvailable": 5
+       }
+      },
+      "aircraft": {
+       "fixture": "aircraft.id"
+      },
+      "flightStatus": "Scheduled"
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "first",
+    "in": [
+     201
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "create",
+    "in": [
+     400,
+     409
+    ]
+   }
+  ]
+ },
+ {
+  "id": "flight-lookup-by-code",
+  "title": "A created flight is found by its code and has a computed duration",
+  "evidence": {
+   "level": "structural",
+   "pointer": "/paths/~1api~1flights~1code~1{code}/get/summary",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "create",
+    "operation_id": "createFlight",
+    "role": "action",
+    "request": {
+     "body": {
+      "flightCode": {
+       "fixture": "new.flightCode"
+      },
+      "departureAirport": {
+       "fixture": "airportA.id"
+      },
+      "arrivalAirport": {
+       "fixture": "airportB.id"
+      },
+      "departureTime": {
+       "fixture": "time.departure"
+      },
+      "arrivalTime": {
+       "fixture": "time.arrivalAfterDeparture"
+      },
+      "flightClass": {
+       "economy": {
+        "price": 100,
+        "seatsAvailable": 20
+       },
+       "business": {
+        "price": 300,
+        "seatsAvailable": 5
+       }
+      },
+      "aircraft": {
+       "fixture": "aircraft.id"
+      },
+      "flightStatus": "Scheduled"
+     }
+    }
+   },
+   {
+    "id": "get",
+    "operation_id": "getFlightByCode",
+    "role": "observe",
+    "request": {
+     "path": {
+      "code": {
+       "from": [
+        "create",
+        "/flight/flightCode"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "create",
+    "in": [
+     201
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "get",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "get",
+      "/_id"
+     ]
+    },
+    "right": {
+     "response": [
+      "create",
+      "/flight/_id"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "get",
+      "/flightDuration"
+     ]
+    },
+    "right": {
+     "response": [
+      "create",
+      "/flight/flightDuration"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "flight-search-seat-filter",
+  "title": "Search does not return flights lacking enough seats for passengerCount",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1flights~1search/post/summary",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "s",
+    "operation_id": "searchFlights",
+    "role": "action",
+    "request": {
+     "body": {
+      "departureCity": {
+       "fixture": "search.departureCity"
+      },
+      "destinationCity": {
+       "fixture": "search.destinationCity"
+      },
+      "departureDate": {
+       "fixture": "search.date"
+      },
+      "passengerCount": 100000
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "s",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "len": {
+      "response": [
+       "s",
+       ""
+      ]
+     }
+    },
+    "right": {
+     "literal": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "username-unique",
+  "title": "Registering an existing username is rejected",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/components/schemas/UserCreate/properties/username",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "a",
+    "operation_id": "createUser",
+    "role": "setup",
+    "request": {
+     "body": {
+      "name": "A",
+      "username": {
+       "fixture": "new.username"
+      },
+      "password": {
+       "fixture": "new.password"
+      }
+     }
+    }
+   },
+   {
+    "id": "b",
+    "operation_id": "createUser",
+    "role": "action",
+    "request": {
+     "body": {
+      "name": "B",
+      "username": {
+       "fixture": "new.username"
+      },
+      "password": {
+       "fixture": "new.password"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "a",
+    "in": [
+     201
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "b",
+    "in": [
+     400,
+     409
+    ]
+   }
+  ]
+ },
+ {
+  "id": "airport-code-unique",
+  "title": "Creating an airport with an existing code is rejected",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/components/schemas/AirportCreate/properties/code",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "a",
+    "operation_id": "createAirport",
+    "role": "setup",
+    "request": {
+     "body": {
+      "code": {
+       "fixture": "new.airportCode"
+      },
+      "name": "N",
+      "city": "C"
+     }
+    }
+   },
+   {
+    "id": "b",
+    "operation_id": "createAirport",
+    "role": "action",
+    "request": {
+     "body": {
+      "code": {
+       "fixture": "new.airportCode"
+      },
+      "name": "M",
+      "city": "D"
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "a",
+    "in": [
+     201
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "b",
+    "in": [
+     400,
+     409
+    ]
+   }
+  ]
+ },
+ {
+  "id": "airport-partial-update",
+  "title": "Updating one airport field persists it and preserves the others",
+  "evidence": {
+   "level": "structural",
+   "pointer": "/paths/~1api~1airports~1{id}/put",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "c",
+    "operation_id": "createAirport",
+    "role": "setup",
+    "request": {
+     "body": {
+      "code": {
+       "fixture": "new.airportCode"
+      },
+      "name": "Old",
+      "city": "C"
+     }
+    }
+   },
+   {
+    "id": "u",
+    "operation_id": "updateAirport",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "c",
+        "/airport/_id"
+       ]
+      }
+     },
+     "body": {
+      "name": "New"
+     }
+    }
+   },
+   {
+    "id": "g",
+    "operation_id": "getAirport",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "c",
+        "/airport/_id"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "u",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "g",
+      "/airport/name"
+     ]
+    },
+    "right": {
+     "literal": "New"
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "g",
+      "/airport/code"
+     ]
+    },
+    "right": {
+     "response": [
+      "c",
+      "/airport/code"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "g",
+      "/airport/city"
+     ]
+    },
+    "right": {
+     "response": [
+      "c",
+      "/airport/city"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "airport-empty-update-rejected",
+  "title": "An airport update with an empty body is rejected",
+  "evidence": {
+   "level": "explicit",
+   "pointer": "/components/requestBodies/AirportUpdate/content/application~1json/schema/minProperties",
+   "quote": "1"
+  },
+  "steps": [
+   {
+    "id": "u",
+    "operation_id": "updateAirport",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "airport.id"
+      }
+     },
+     "body": {}
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "u",
+    "in": [
+     400
+    ]
+   }
+  ]
+ },
+ {
+  "id": "airport-delete-referenced",
+  "title": "Deleting an airport used by a flight is refused and the airport remains",
+  "evidence": {
+   "level": "hypothesis",
+   "pointer": "/paths/~1api~1flights/post/description",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "d",
+    "operation_id": "deleteAirport",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "airportInUse.id"
+      }
+     }
+    }
+   },
+   {
+    "id": "g",
+    "operation_id": "getAirport",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "airportInUse.id"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "d",
+    "in": [
+     400,
+     409
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "g",
+    "in": [
+     200
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aircraft-type-filter",
+  "title": "Filtering aircraft by type returns only that type",
+  "evidence": {
+   "level": "structural",
+   "pointer": "/paths/~1api~1aircrafts~1type~1{type}/get/summary",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "l",
+    "operation_id": "getAircraftsByType",
+    "role": "observe",
+    "request": {
+     "path": {
+      "type": "Wide Body"
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "l",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "forall",
+    "step": "l",
+    "list": "",
+    "item": "/type",
+    "op": "eq",
+    "right": {
+     "literal": "Wide Body"
+    }
+   }
+  ]
+ },
+ {
+  "id": "user-create-no-password",
+  "title": "Creating a user never returns password data and defaults role to user",
+  "evidence": {
+   "level": "explicit",
+   "pointer": "/components/schemas/User/description",
+   "quote": "implementation hiện có thể trả thêm password hash, cần đánh giá riêng như lỗi bảo mật"
+  },
+  "steps": [
+   {
+    "id": "c",
+    "operation_id": "createUser",
+    "role": "setup",
+    "request": {
+     "body": {
+      "name": "N",
+      "username": {
+       "fixture": "new.username"
+      },
+      "password": {
+       "fixture": "new.password"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "c",
+    "in": [
+     201
+    ]
+   },
+   {
+    "kind": "absent",
+    "step": "c",
+    "pointer": "/user/password"
+   },
+   {
+    "kind": "absent",
+    "step": "c",
+    "pointer": "/user/passwordHash"
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "c",
+      "/user/role"
+     ]
+    },
+    "right": {
+     "literal": "user"
+    }
+   }
+  ]
+ },
+ {
+  "id": "user-get-no-password",
+  "title": "Fetching a user does not expose the password or hash",
+  "evidence": {
+   "level": "explicit",
+   "pointer": "/components/schemas/User/description",
+   "quote": "implementation hiện có thể trả thêm password hash, cần đánh giá riêng như lỗi bảo mật"
+  },
+  "steps": [
+   {
+    "id": "g",
+    "operation_id": "getUser",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "user.id"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "g",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "absent",
+    "step": "g",
+    "pointer": "/password"
+   },
+   {
+    "kind": "absent",
+    "step": "g",
+    "pointer": "/passwordHash"
+   }
+  ]
+ },
+ {
+  "id": "login-after-password-change",
+  "title": "After a password change the old password fails and the new one works",
+  "evidence": {
+   "level": "structural",
+   "pointer": "/components/requestBodies/UserUpdate",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "c",
+    "operation_id": "createUser",
+    "role": "setup",
+    "request": {
+     "body": {
+      "name": "N",
+      "username": {
+       "fixture": "new.username"
+      },
+      "password": {
+       "fixture": "new.password"
+      }
+     }
+    }
+   },
+   {
+    "id": "u",
+    "operation_id": "updateUser",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "c",
+        "/user/_id"
+       ]
+      }
+     },
+     "body": {
+      "password": {
+       "fixture": "new.password2"
+      }
+     }
+    }
+   },
+   {
+    "id": "old",
+    "operation_id": "loginUser",
+    "role": "observe",
+    "request": {
+     "body": {
+      "username": {
+       "fixture": "new.username"
+      },
+      "password": {
+       "fixture": "new.password"
+      }
+     }
+    }
+   },
+   {
+    "id": "new",
+    "operation_id": "loginUser",
+    "role": "observe",
+    "request": {
+     "body": {
+      "username": {
+       "fixture": "new.username"
+      },
+      "password": {
+       "fixture": "new.password2"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "u",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "old",
+    "in": [
+     401
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "new",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "new",
+      "/user/userId"
+     ]
+    },
+    "right": {
+     "response": [
+      "c",
+      "/user/_id"
+     ]
+    }
+   },
+   {
+    "kind": "absent",
+    "step": "new",
+    "pointer": "/user/password"
+   }
+  ]
+ },
+ {
+  "id": "user-delete-lifecycle",
+  "title": "A deleted user cannot be fetched or log in",
+  "evidence": {
+   "level": "structural",
+   "pointer": "/paths/~1api~1users~1{id}/delete/summary",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "c",
+    "operation_id": "createUser",
+    "role": "setup",
+    "request": {
+     "body": {
+      "name": "N",
+      "username": {
+       "fixture": "new.username"
+      },
+      "password": {
+       "fixture": "new.password"
+      }
+     }
+    }
+   },
+   {
+    "id": "d",
+    "operation_id": "deleteUser",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "c",
+        "/user/_id"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "g",
+    "operation_id": "getUser",
+    "role": "observe",
+    "request": {
+     "path": {
+      "id": {
+       "from": [
+        "c",
+        "/user/_id"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "l",
+    "operation_id": "loginUser",
+    "role": "observe",
+    "request": {
+     "body": {
+      "username": {
+       "fixture": "new.username"
+      },
+      "password": {
+       "fixture": "new.password"
+      }
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "d",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "g",
+    "in": [
+     404
+    ]
+   },
+   {
+    "kind": "status",
+    "step": "l",
+    "in": [
+     401
+    ]
+   }
+  ]
+ },
+ {
+  "id": "content-update-unknown-not-found",
+  "title": "Updating nonexistent content returns 404",
+  "evidence": {
+   "level": "explicit",
+   "pointer": "/components/responses/NotFound/description",
+   "quote": "Không tìm thấy tài nguyên"
+  },
+  "steps": [
+   {
+    "id": "u",
+    "operation_id": "updateContent",
+    "role": "action",
+    "request": {
+     "path": {
+      "id": {
+       "fixture": "nonexistent.id"
+      }
+     },
+     "body": {
+      "title": "x"
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "u",
+    "in": [
+     404
+    ]
+   }
+  ]
+ },
+ {
+  "id": "scheduler-state",
+  "title": "Starting and stopping the scheduler is reflected in its status",
+  "evidence": {
+   "level": "structural",
+   "pointer": "/paths/~1scheduler~1status/get/summary",
+   "quote": ""
+  },
+  "steps": [
+   {
+    "id": "a",
+    "operation_id": "startScheduler",
+    "role": "action",
+    "request": {}
+   },
+   {
+    "id": "s1",
+    "operation_id": "getSchedulerStatus",
+    "role": "observe",
+    "request": {}
+   },
+   {
+    "id": "b",
+    "operation_id": "stopScheduler",
+    "role": "action",
+    "request": {}
+   },
+   {
+    "id": "s2",
+    "operation_id": "getSchedulerStatus",
+    "role": "observe",
+    "request": {}
+   }
+  ],
+  "checks": [
+   {
+    "kind": "status",
+    "step": "a",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "s1",
+      "/status"
+     ]
+    },
+    "right": {
+     "literal": "running"
+    }
+   },
+   {
+    "kind": "status",
+    "step": "b",
+    "in": [
+     200
+    ]
+   },
+   {
+    "kind": "compare",
+    "op": "eq",
+    "left": {
+     "response": [
+      "s2",
+      "/status"
+     ]
+    },
+    "right": {
+     "literal": "stopped"
+    }
+   }
+  ]
+ }
+]
