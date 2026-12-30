@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { api } from "./api/client";
-import CaseReview from "./components/CaseReview";
-import CaseExecution from "./components/CaseExecution";
+import EnvironmentProfiles from "./components/EnvironmentProfiles";
+import GenerationWorkspace from "./components/GenerationWorkspace";
 
 const post = (body) => ({ method: "POST", body: JSON.stringify(body) });
-const pretty = (value) => JSON.stringify(value, null, 2);
 
 export default function App() {
   const [specs, setSpecs] = useState([]),
@@ -25,9 +24,9 @@ export default function App() {
   const [id, setId] = useState(
     new URLSearchParams(location.search).get("generation") || "",
   );
-  const [result, setResult] = useState(null),
-    [filter, setFilter] = useState(""),
-    [selected, setSelected] = useState([]);
+  const [result, setResult] = useState(null);
+  const [manageProfiles, setManageProfiles] = useState(false);
+  const [profileRevision, setProfileRevision] = useState(0);
   const options = {
     spec_id: spec,
     operations: scope ? [scope] : [],
@@ -86,9 +85,8 @@ export default function App() {
     [spec, scope, limit, seed, kinds, mode, allocation],
   );
   function choose(key) {
+    if (key === id) return;
     setResult(null);
-    setSelected([]);
-    setFilter("");
     setId(key);
     history.replaceState({}, "", "?generation=" + encodeURIComponent(key));
   }
@@ -103,15 +101,16 @@ export default function App() {
       setBusy(false);
     }
   }
-  const running = result && ["queued", "running"].includes(result.status);
   return (
     <main>
       <header className="page-header">
         <div>
           <h1>Sinh testcase từ OpenAPI</h1>
-          <p>Tải đặc tả để phân tích, xem testcase và xuất bộ kiểm thử.</p>
         </div>
-        <span>Worker {worker ? "đang hoạt động" : "chưa sẵn sàng"}</span>
+        <div className="actions header-actions">
+          <span>Worker {worker ? "đang hoạt động" : "chưa sẵn sàng"}</span>
+          <button type="button" onClick={() => setManageProfiles(true)}>Môi trường</button>
+        </div>
       </header>
       {error && (
         <p role="alert" className="error">
@@ -276,111 +275,25 @@ export default function App() {
             ))}
           </section>
         </aside>
-        <section className="panel">
-          <h2>Bộ testcase</h2>
-          {result ? (
-            <>
-              <p>
-                {result.status} · {result.cases.length}/{result.total} ca
-              </p>
-              {result.error && <p role="alert">{result.error}</p>}
-              {running ? (
-                <button
-                  onClick={() =>
-                    act(() => api("/generations/" + id + "/cancel", post({})))
-                  }
-                >
-                  Hủy
-                </button>
-              ) : (
-                <p>
-                  {["json", "csv", "postman", "environment"].map((fmt) => (
-                    <React.Fragment key={fmt}>
-                      <a
-                        download
-                        href={
-                          "/api/generations/" +
-                          id +
-                          "/export?format=" +
-                          fmt +
-                          "&ids=" +
-                          selected.join(",")
-                        }
-                      >
-                        Tải {fmt.toUpperCase()}
-                      </a>
-                      {" · "}
-                    </React.Fragment>
-                  ))}
-                  {selected.length
-                    ? selected.length + " ca đã chọn"
-                    : "Tất cả ca"}
-                </p>
-              )}
-              {result.status === "completed" && (
-                <CaseExecution key={id} generationId={id} selected={selected} />
-              )}
-              {result.llm && (
-                <p>
-                  LLM · {result.llm.calls} calls · {result.llm.tokens} token ·{" "}
-                  {result.llm.errors} lỗi
-                </p>
-              )}
-              {result.plan && (
-                <p>
-                  {result.plan.selected} / {result.plan.available} mục tiêu được
-                  chọn
-                  {result.plan.budget_excluded > 0 &&
-                    ` · ${result.plan.budget_excluded} ngoài giới hạn số ca`}
-                </p>
-              )}
-              <label>
-                Lọc ca theo operation, loại hoặc trạng thái{" "}
-                <input
-                  value={filter}
-                  onChange={(e) => setFilter(e.target.value)}
-                />
-              </label>
-              {result.cases
-                .filter((c) =>
-                  [c.operation_id, c.intent, c.readiness, c.feasibility?.status]
-                    .join(" ")
-                    .toLowerCase()
-                    .includes(filter.toLowerCase()),
-                )
-                .map((c) => (
-                  <article key={c.case_id}>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={selected.includes(c.case_id)}
-                        onChange={() =>
-                          setSelected((old) =>
-                            old.includes(c.case_id)
-                              ? old.filter((k) => k !== c.case_id)
-                              : [...old, c.case_id],
-                          )
-                        }
-                      />{" "}
-                      Chọn ca {c.case_id.slice(0, 8)}
-                    </label>
-                    <details>
-                      <summary>
-                        {c.method} {c.path} · {c.intent} · {c.readiness}
-                        {c.feasibility && ` · ${c.feasibility.status}`}
-                      </summary>
-                      <p>{c.objective}</p>
-                      <pre>{pretty(c)}</pre>
-                    </details>
-                    {!running && <CaseReview generationId={id} testCase={c} />}
-                  </article>
-                ))}
-            </>
-          ) : (
-            <p>Chọn một lượt sinh hoặc tải đặc tả để bắt đầu.</p>
-          )}
-        </section>
+        {result ? (
+          <GenerationWorkspace
+            key={result.id}
+            result={result}
+            profileRevision={profileRevision}
+            onManage={() => setManageProfiles(true)}
+            onCancel={() => act(() => api("/generations/" + id + "/cancel", post({})))}
+          />
+        ) : (
+          <section className="panel">
+            <h2>Bộ testcase</h2>
+            <p>{id ? "Đang tải lượt sinh…" : "Chọn một lượt sinh hoặc tải đặc tả để bắt đầu."}</p>
+          </section>
+        )}
       </div>
+      {manageProfiles && (
+        <EnvironmentProfiles onClose={() => setManageProfiles(false)}
+          onSaved={() => setProfileRevision((revision) => revision + 1)} />
+      )}
     </main>
   );
 }

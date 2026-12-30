@@ -1,168 +1,123 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../api/client";
+import ExecutionRequest from "./ExecutionRequest";
 
-const post = (body) => ({ method: "POST", body: JSON.stringify(body) });
+const sensitiveKeys = new Set([
+  "authorization", "proxy_authorization", "cookie", "set_cookie", "password",
+  "token", "access_token", "refresh_token", "api_key", "apikey", "secret", "x_api_key",
+]);
 
-export default function CaseExecution({ generationId, selected }) {
-  const [environments, setEnvironments] = useState([]);
-  const [environment, setEnvironment] = useState("");
-  const [runs, setRuns] = useState([]);
-  const [runId, setRunId] = useState("");
-  const [report, setReport] = useState(null);
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+function describeCase(testCase, draft, profile) {
+  const overrides = Object.create(null);
+  const values = Object.create(null);
+  const entries = Object.entries(testCase.variables ?? {}).map(([name, kind]) => {
+    const raw = Object.hasOwn(draft ?? {}, name) ? draft[name] : "";
+    const fixture = Object.hasOwn(profile?.fixtures ?? {}, name) ? profile.fixtures[name] : null;
+    const usableFixture = kind === "integer" ? Number.isSafeInteger(fixture) :
+      typeof fixture === "string" && fixture !== "";
+    const fallback = usableFixture ? fixture : null;
+    const sensitive = sensitiveKeys.has(name.toLowerCase().replaceAll("-", "_"));
+    const value = raw.trim() && kind === "integer" && /^-?\d+$/.test(raw.trim())
+      ? Number(raw)
+      : raw;
+    let issue = "";
+    if (sensitive) issue = "Giá trị nhạy cảm. Dùng xác thực từ profile cho Bearer token.";
+    else if (!raw.trim() && fallback == null) issue = "Cần nhập giá trị.";
+    else if (raw.trim() && kind === "integer" && !Number.isSafeInteger(value)) issue = "Cần nhập số nguyên hợp lệ.";
+    if (!issue && raw.trim()) overrides[name] = value;
+    if (!issue) values[name] = raw.trim() ? value : fallback;
+    return { name, kind, raw, fallback, issue, sensitive };
+  });
+
+  const security = testCase.security ?? [];
+  const authRequired = security.length > 0 && security.every((group) => Object.keys(group).length);
+  const bearer = authRequired && security.some((group) => {
+    const schemes = Object.keys(group);
+    return schemes.length === 1 && testCase.security_schemes?.[schemes[0]]?.scheme?.toLowerCase() === "bearer";
+  });
+  const authReady = bearer && profile && profile.auth_mode !== "none";
+  let authMessage;
+  if (authRequired) {
+    authMessage = bearer
+      ? authReady ? "Xác thực · Bearer từ profile" : "Cần cấu hình Bearer token trong profile."
+      : "Kiểu xác thực của ca này chưa được runner hỗ trợ.";
+  }
+  const blocked = entries.some((entry) => entry.issue) || (authRequired && !authReady);
+  return { testCase, entries, overrides, values, authMessage, blocked };
+}
+
+export default function CaseExecution({
+  run, cases, selectedCount, pending, active, profileRevision, onManage, onReview, onRun,
+}) {
+  const [draft, setDraft] = useState({});
+  const [profileState, setProfileState] = useState(null);
+  const profileKey = `${run.environment}:${profileRevision}`;
+  const current = profileState?.key === profileKey ? profileState : null;
+  const profile = current?.profile;
+  const requests = cases.map((testCase) => describeCase(testCase, draft[testCase.case_id], profile));
+  const missing = requests.filter(({ testCase, blocked }) => blocked && testCase.review?.review_status === "approved").length;
+  const label = selectedCount ? `Chạy ${selectedCount} ca đã chọn` : "Chạy bộ ca";
 
   useEffect(() => {
-    let active = true;
-    async function refresh() {
-      try {
-        const [available, history, current] = await Promise.all([
-          api("/testing/environments"),
-          api(
-            `/testing/runs?generation_id=${encodeURIComponent(generationId)}`,
-          ),
-          runId ? api(`/testing/runs/${runId}`) : null,
-        ]);
-        if (active) {
-          setEnvironments(available);
-          setRuns(history);
-          setEnvironment((name) =>
-            available.includes(name) ? name : (available[0] ?? ""),
-          );
-          setReport(current);
-        }
-      } catch (err) {
-        if (active) setError(err.message);
-      }
-    }
-    refresh();
-    const timer = setInterval(refresh, 2000);
-    return () => {
-      active = false;
-      clearInterval(timer);
-    };
-  }, [generationId, runId]);
+    if (!active || !run.environment) return;
+    const controller = new AbortController();
+    api(`/testing/environments/${encodeURIComponent(run.environment)}`, { signal: controller.signal })
+      .then((loaded) => { if (!controller.signal.aborted) setProfileState({ key: profileKey, profile: loaded }); })
+      .catch((error) => { if (!controller.signal.aborted) setProfileState({ key: profileKey, error: error.message }); });
+    return () => controller.abort();
+  }, [active, profileKey, run.environment]);
 
-  async function execute(replay = false) {
-    setBusy(true);
-    setError("");
-    try {
-      const run = replay
-        ? await api(`/testing/runs/${runId}/replay`, post({ environment }))
-        : await api(
-            "/testing/runs",
-            post({
-              generation_id: generationId,
-              environment,
-              case_ids: selected,
-            }),
-          );
-      setRunId(run.id);
-      setReport(null);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setBusy(false);
-    }
+  function changeValue(caseId, name, value) {
+    setDraft((previous) => ({ ...previous, [caseId]: { ...previous[caseId], [name]: value } }));
+  }
+
+  function submit(event) {
+    event.preventDefault();
+    const inputs = Object.fromEntries(requests
+      .filter(({ overrides }) => Object.keys(overrides).length)
+      .map(({ testCase, overrides }) => [testCase.case_id, overrides]));
+    onRun(inputs);
   }
 
   return (
-    <section>
-      <h3>Thực thi testcase</h3>
-      {error && <p role="alert">{error}</p>}
-      {environments.length ? (
-        <>
-          <label>
-            Môi trường thử nghiệm
-            <select
-              value={environment}
-              onChange={(event) => setEnvironment(event.target.value)}
-            >
-              {environments.map((name) => (
-                <option key={name}>{name}</option>
-              ))}
-            </select>
-          </label>
-          <button onClick={() => execute()} disabled={busy || !environment}>
-            {selected.length
-              ? `Chạy ${selected.length} ca đã chọn`
-              : "Chạy bộ ca"}
-          </button>
-        </>
-      ) : (
-        <p>
-          Chưa có cấu hình môi trường chạy. Thêm profile thử nghiệm để thực thi
-          tại đây.
-        </p>
-      )}
-      {!!runs.length && (
+    <>
+      <div className="workflow-heading execution-heading">
+        <h3>Thực thi testcase</h3>
+        <button type="button" onClick={onManage}>Cấu hình profile</button>
+      </div>
+      {run.listError && <p role="alert" className="error">{run.listError}</p>}
+      {run.actionError && <p role="alert" className="error">{run.actionError}</p>}
+      {current?.error && <p role="alert" className="error">{current.error}</p>}
+      {!run.environments && !run.listError && <p role="status">Đang tải môi trường thử nghiệm…</p>}
+      {run.environments?.length === 0 && <p>Hãy tạo profile để chọn môi trường chạy.</p>}
+      {!!run.environments?.length && (
         <label>
-          Lịch sử thực thi
-          <select
-            value={runId}
-            onChange={(event) => {
-              setReport(null);
-              setRunId(event.target.value);
-            }}
-          >
-            <option value="">Chọn lượt chạy</option>
-            {runs.map((run) => (
-              <option key={run.id} value={run.id}>
-                {run.id.slice(0, 8)} · {run.environment} · {run.status}
-              </option>
-            ))}
+          Môi trường thử nghiệm
+          <select value={run.environment} onChange={(event) => run.setEnvironment(event.target.value)}>
+            {run.environments.map((name) => <option key={name}>{name}</option>)}
           </select>
         </label>
       )}
-      {report && (
-        <>
-          <p aria-live="polite">
-            Lượt thực thi · {report.status} · {report.results.length}/
-            {report.total} ca
-          </p>
-          {report.error && <p role="alert">{report.error}</p>}
-          <a href={`/api/testing/runs/${runId}`} download={`run-${runId}.json`}>
-            Tải báo cáo JSON
-          </a>{" "}
-          {report.status === "completed" && (
-            <button
-              onClick={() => execute(true)}
-              disabled={busy || !environment}
-            >
-              Chạy hồi quy
-            </button>
-          )}
-          {Object.keys(report.summary).length > 0 && (
-            <p>
-              {Object.entries(report.summary)
-                .map(([label, value]) => `${label} ${value}`)
-                .join(" · ")}
-            </p>
-          )}
-          {report.baseline && (
-            <details open>
-              <summary>
-                {report.changes.length} ca đổi kết quả so với lượt gốc
-              </summary>
-              {report.changes.map((change) => (
-                <p key={change.case_id}>
-                  {change.case_id} · {change.before} → {change.after} ·{" "}
-                  {change.assertions.join(", ")}
-                </p>
-              ))}
-            </details>
-          )}
-          {report.results.map((result) => (
-            <details key={result.case_id}>
-              <summary>
-                {result.operation_id} · {result.verdict} · phiên bản{" "}
-                {result.revision}
-              </summary>
-              <pre>{JSON.stringify(result, null, 2)}</pre>
-            </details>
-          ))}
-        </>
+      {run.environment && !current && <p role="status">Đang tải cấu hình profile…</p>}
+      {pending > 0 && (
+        <div className="notice">
+          <p>{pending} ca chưa duyệt expected sẽ nhận UNKNOWN.</p>
+          <button type="button" onClick={onReview}>Mở tab Expected</button>
+        </div>
       )}
-    </section>
+      <form onSubmit={submit}>
+        <h4>{cases.length} ca trong lượt chạy</h4>
+        {active && requests.map(({ testCase, ...request }) => (
+          <ExecutionRequest key={testCase.case_id} testCase={testCase} {...request}
+            baseUrl={profile?.base_url} onChange={changeValue} />
+        ))}
+        {!!missing && <p className="notice">{missing} ca cần bổ sung đầu vào hoặc xác thực.</p>}
+        <button className="primary workflow-action" type="submit"
+          disabled={run.busy || !cases.length || !profile || missing > 0}
+        >
+          {run.busy ? "Đang gửi lượt chạy…" : label}
+        </button>
+      </form>
+    </>
   );
 }

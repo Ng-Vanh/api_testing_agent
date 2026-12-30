@@ -1,19 +1,17 @@
 import React, { useState } from "react";
 import { api } from "../api/client";
 
-export default function CaseReview({ generationId, testCase }) {
-  const [statusCode, setStatusCode] = useState("");
-  const [media, setMedia] = useState("");
-  const [schema, setSchema] = useState(false);
-  const [reviewer, setReviewer] = useState("");
-  const [evidence, setEvidence] = useState("");
+export default function CaseReview({ generationId, testCase, onApproved }) {
+  const current = testCase.review;
+  const status = current?.assertions.find(({ kind }) => kind === "status");
+  const contentType = current?.assertions.find(({ kind }) => kind === "content_type");
+  const [statusCode, setStatusCode] = useState(status?.expected ?? "");
+  const [media, setMedia] = useState(contentType?.expected ?? "");
+  const [schema, setSchema] = useState(current?.assertions.some(({ kind }) => kind === "schema") ?? false);
+  const [reviewer, setReviewer] = useState(current?.reviewer ?? "");
+  const [evidence, setEvidence] = useState(status?.source ?? "");
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(null);
-  const [saved, setSaved] = useState(null);
-  const current =
-    (saved?.revision ?? 0) > (testCase.review?.revision ?? 0)
-      ? saved
-      : testCase.review;
 
   async function approve(event) {
     event.preventDefault();
@@ -34,7 +32,7 @@ export default function CaseReview({ generationId, testCase }) {
           }),
         },
       );
-      setSaved(version);
+      onApproved(version);
       setFeedback({ message: `Đã duyệt phiên bản ${version.revision}.` });
     } catch (error) {
       setFeedback({ error: true, message: error.message });
@@ -52,6 +50,9 @@ export default function CaseReview({ generationId, testCase }) {
           ? `Expected đã duyệt · phiên bản ${current.revision}`
           : "Duyệt expected"}
       </summary>
+      {!!testCase.expected?.documented_responses?.length && (
+        <p className="field-hint">HTTP status trong OpenAPI · {testCase.expected.documented_responses.join(", ")}</p>
+      )}
       {current && (
         <ul>
           {current.assertions.map((assertion) => (

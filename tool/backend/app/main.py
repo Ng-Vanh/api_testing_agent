@@ -5,6 +5,8 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StrictInt, StrictStr
@@ -51,6 +53,12 @@ def create_app(manager=None, *, directory=None):
     @app.exception_handler(ValueError)
     async def invalid(request, exc):
         return JSONResponse({"detail": str(exc)[:300]}, 422)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request, exc):
+        if request.url.path.startswith("/api/testing/environments"):
+            return JSONResponse({"detail": "Thông tin cấu hình môi trường chưa hợp lệ."}, 422)
+        return await request_validation_exception_handler(request, exc)
 
     @app.get("/health")
     @app.get("/api/health")

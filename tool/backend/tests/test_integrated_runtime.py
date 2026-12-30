@@ -160,3 +160,112 @@ def test_trace_masks_a_bearer_token_echo_in_unrelated_json_fields():
         },
     )
     assert token not in json.dumps(public_trace(trace))
+
+
+def test_profile_token_and_case_inputs_remain_separate_from_the_run_snapshot(tmp_path):
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    token = "fixture-bearer-token"
+    seen = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            authorization = self.headers.get("Authorization")
+            seen.append((self.path, authorization))
+            status = 200 if self.path == "/health" or authorization == f"Bearer {token}" else 401
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({"echo": token}).encode())
+
+        def log_message(self, *_args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        target = f"http://127.0.0.1:{server.server_port}"
+        client = TestClient(create_app(directory=tmp_path), base_url="http://localhost")
+        profile = {
+            "base_url": target,
+            "probe_path": "/health",
+            "auth_probe_path": "/private-health",
+            "bearer_token": token,
+        }
+        route = "/api/testing/environments"
+        checked = client.post(route + "/test", json=profile)
+        assert checked.status_code == 200
+        assert checked.json()["status_code"] == 200
+        assert checked.json()["auth"] == "verified"
+        assert seen == [("/health", None), ("/private-health", f"Bearer {token}")]
+        saved = client.post(route, json={"name": "local", **profile})
+        assert saved.status_code == 201 and saved.json()["auth_mode"] == "bearer"
+        assert token not in saved.text and token not in client.get(route + "/local").text
+        invalid = client.post(route + "/test", json={**profile, "bearer_token": [token]})
+        assert invalid.status_code == 422 and token not in invalid.text
+        without_secret = {key: value for key, value in profile.items() if key != "bearer_token"}
+        edited = client.put(route + "/local", json=without_secret)
+        assert edited.status_code == 200 and edited.json()["auth_mode"] == "bearer"
+        moved = client.put(
+            route + "/local", json={**without_secret, "base_url": "http://127.0.0.1:1"}
+        )
+        assert moved.status_code == 422
+
+        library = Library(tmp_path)
+        runner = Runner(library)
+        schema = {
+            "openapi": "3.0.3",
+            "info": {"title": "Read objects", "version": "1"},
+            "components": {"securitySchemes": {"login": {"type": "http", "scheme": "bearer"}}},
+            "paths": {
+                "/objects/{id}": {
+                    "get": {
+                        "operationId": "readObject",
+                        "security": [{"login": []}],
+                        "parameters": [
+                            {
+                                "name": "id",
+                                "in": "path",
+                                "required": True,
+                                "schema": {"type": "integer"},
+                            }
+                        ],
+                        "responses": {"200": {"description": "OK"}},
+                    }
+                }
+            },
+        }
+        spec_id = library.upload("objects.json", json.dumps(schema))["id"]
+        job = library.enqueue(Options(spec_id=spec_id, kinds=["valid"]))["id"]
+        assert library.work_once()
+        case_id = library.detail(job)["cases"][0]["case_id"]
+        library.approve_case(
+            job,
+            case_id,
+            ReviewInput(based_on=1, reviewer="QA", evidence="Object read", status_code=200),
+        )
+        request = {"generation_id": job, "environment": "local", "case_ids": [case_id]}
+        invalid = client.post(
+            "/api/testing/runs", json={**request, "inputs": {case_id: {"id": "71"}}}
+        )
+        assert invalid.status_code == 422
+        queued = client.post("/api/testing/runs", json={**request, "inputs": {case_id: {"id": 71}}})
+        assert queued.status_code == 202
+        run_id = queued.json()["id"]
+        assert runner.work_once()
+        report = runner.detail(run_id)
+        assert report["summary"] == {"PASS": 1}
+        assert seen[-1] == ("/objects/71", f"Bearer {token}")
+        assert token not in json.dumps(report)
+        assert token not in json.dumps(runner._snapshot(run_id))
+        replay = runner.replay(run_id, environment="local")
+        assert runner.work_once()
+        assert runner.detail(replay["id"])["summary"] == {"PASS": 1}
+        assert seen[-1][0] == "/objects/71"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()

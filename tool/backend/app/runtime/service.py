@@ -3,26 +3,25 @@
 import hashlib
 import json
 import os
-import re
 import time
 from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 
 from app.config import TargetProfile
 from app.contracts import ConcreteRequest, case_verdict
 from app.engine.execution.http_executor import execute, public_trace
-from app.engine.preflight import check, origin
+from app.engine.preflight import check
 from app.generation.core import Options, bind_inputs, build_base, plan, quality
 from app.generation.export import scalar
 from app.runtime.assertions import evaluate_assertions
+from app.runtime.profiles import IDENTIFIER, ProfileStore
 from app.storage import redact
 from app.storage.locking import ProcessLock
 
-IDENTIFIER = r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
 READ_METHODS = {"GET", "HEAD", "OPTIONS"}
 
 
@@ -31,6 +30,9 @@ class RunInput(BaseModel):
     generation_id: str = Field(pattern=r"^[0-9a-f]{32}$")
     environment: str = Field(pattern=IDENTIFIER)
     case_ids: list[str] = Field(default_factory=list, max_length=500)
+    inputs: dict[str, dict[str, StrictStr | StrictInt]] = Field(
+        default_factory=dict, max_length=500
+    )
 
 
 class ReplayInput(BaseModel):
@@ -41,8 +43,11 @@ class ReplayInput(BaseModel):
 class Runner:
     def __init__(self, library, *, directory=None):
         self.library = library
-        self.directory = Path(
-            directory or os.getenv("APITEST_RUNTIME_PROFILES_DIR", library.root / "environments")
+        self.profiles = ProfileStore(
+            Path(
+                directory
+                or os.getenv("APITEST_RUNTIME_PROFILES_DIR", library.root / "environments")
+            )
         )
         with library.db() as db:
             db.executescript("""
@@ -58,26 +63,13 @@ class Runner:
             """)
 
     def environments(self):
-        return [
-            name
-            for path in sorted(self.directory.glob("*.json"))
-            if re.fullmatch(IDENTIFIER, name := path.stem)
-        ]
+        return self.profiles.names()
 
     def profile(self, name):
-        if not re.fullmatch(IDENTIFIER, name):
-            raise ValueError("Tên môi trường không hợp lệ")
-        path = self.directory / f"{name}.json"
-        if not path.is_file():
-            raise KeyError(name)
-        profile = TargetProfile.load(path)
-        if origin(profile.base_url) not in {origin(url) for url in profile.allowed_origins}:
-            raise ValueError("URL của môi trường nằm ngoài allowlist")
+        profile, token = self.profiles.read(name)
         snapshot = profile.model_dump(mode="json")
-        if redact(profile.fixtures) != profile.fixtures:
-            raise ValueError(
-                "Dùng tham chiếu môi trường cho credential thay vì đặt trực tiếp trong fixture"
-            )
+        if token:
+            snapshot["managed_bearer"] = True
         return snapshot
 
     def _queue(self, generation, environment, versions, baseline=None):
@@ -100,11 +92,26 @@ class Runner:
             raise ValueError("Bộ testcase chưa sinh xong")
         selected = set(options.case_ids)
         cases = [case for case in suite["cases"] if not selected or case["case_id"] in selected]
-        if selected - {case["case_id"] for case in cases}:
+        if (selected | options.inputs.keys()) - {case["case_id"] for case in cases}:
             raise ValueError("Bộ testcase không chứa ca đã chọn")
         versions = [
             self.library.case_versions(options.generation_id, case["case_id"])[-1] for case in cases
         ]
+        for version in versions:
+            values = options.inputs.get(version["case_id"], {})
+            variables = version["case"]["variables"]
+            if values.keys() - variables.keys():
+                raise ValueError("Dữ liệu có biến ngoài danh sách của testcase")
+            if redact(values) != values:
+                raise ValueError(
+                    "Dùng profile cho xác thực. Không nhập token hoặc mật khẩu vào biến lượt chạy."
+                )
+            for name, value in values.items():
+                expected = int if variables[name] == "integer" else str
+                if type(value) is not expected:
+                    raise ValueError(f"Biến {name} cần dữ liệu kiểu {variables[name]}")
+            if values:
+                version["inputs"] = values
         return self._queue(options.generation_id, options.environment, versions)
 
     def _snapshot(self, key):
@@ -208,9 +215,16 @@ class Runner:
     def _execute(self, run):
         key = run["id"]
         try:
-            profile = TargetProfile.model_validate_json(run["profile"])
+            snapshot = json.loads(run["profile"])
+            managed_bearer = snapshot.pop("managed_bearer", False)
+            profile = TargetProfile.model_validate(snapshot)
+            authorization = self.profiles.authorization(run["environment"], profile, managed_bearer)
             started = time.monotonic()
-            preflight = check(profile)
+            if managed_bearer:
+                auth_probe = authorization if profile.auth_probe_path else ""
+                preflight = check(profile, authorization=auth_probe)
+            else:
+                preflight = check(profile)
             versions = json.loads(run["versions"])
             suite = self.library.detail(run["generation"], include_reviews=False)
             options = Options.model_validate(suite["options"])
@@ -220,7 +234,9 @@ class Runner:
             }
             for version in versions:
                 remaining = profile.time_budget_seconds - (time.monotonic() - started)
-                result = self._attempt(key, version, targets, profile, preflight.ready, remaining)
+                result = self._attempt(
+                    key, version, targets, profile, preflight, remaining, authorization
+                )
                 with self.library.db() as db:
                     db.execute(
                         "INSERT INTO test_attempts VALUES(?,?,?)",
@@ -240,7 +256,7 @@ class Runner:
                     (type(exc).__name__, key),
                 )
 
-    def _attempt(self, key, version, targets, profile, environment_ready, remaining):
+    def _attempt(self, key, version, targets, profile, preflight, remaining, authorization):
         case = version["case"]
         result = dict(
             case_id=version["case_id"],
@@ -252,10 +268,8 @@ class Runner:
             trace=None,
             assertions=[],
         )
-        if not environment_ready or remaining <= 0:
-            result["reason"] = (
-                "Preflight failed" if not environment_ready else "Time budget exhausted"
-            )
+        if not preflight.ready or remaining <= 0:
+            result["reason"] = "; ".join(preflight.issues) or "Time budget exhausted"
             return result
         if version["review_status"] != "approved":
             return {**result, "verdict": "UNKNOWN", "reason": "Expected is not approved"}
@@ -267,13 +281,20 @@ class Runner:
             values = {
                 key: profile.fixtures[key] for key in case["variables"] if key in profile.fixtures
             }
+            values.update(version.get("inputs", {}))
+            missing = case["variables"].keys() - values.keys()
+            if missing:
+                return {**result, "reason": "Thiếu giá trị cho biến " + ", ".join(sorted(missing))}
             request = bind_inputs(case, values)
             original, _ = build_base(endpoint, target)
             if not quality(endpoint, target, request, original)["valid"]:
                 raise ValueError("Bound request fails intent check")
-            concrete = self._request(case, request, profile)
-        except (ValueError, KeyError, TypeError):
-            result["reason"] = "Required input, auth, URL or intent could not be verified"
+            concrete = self._request(case, request, profile, authorization)
+        except ValueError as exc:
+            result["reason"] = str(exc)
+            return result
+        except (KeyError, TypeError):
+            result["reason"] = "Không thể dựng request từ dữ liệu của testcase"
             return result
         trace = execute(
             concrete,
@@ -291,7 +312,7 @@ class Runner:
         }
 
     @staticmethod
-    def _request(case, request, profile):
+    def _request(case, request, profile, authorization):
         path = case["path"]
         if not path.startswith("/") or path.startswith("//") or any(c in path for c in "\r\n?#"):
             raise ValueError("Invalid operation path")
@@ -314,13 +335,12 @@ class Runner:
                 )
                 for group in case["security"]
             )
-            secret = os.getenv(profile.auth_env, "") if profile.auth_env else ""
-            if not bearer or not secret.lower().startswith("bearer "):
-                raise ValueError("Configured bearer authentication is required")
+            if not bearer or not authorization.lower().startswith("bearer "):
+                raise ValueError("Ca này cần Bearer token đã cấu hình trong profile")
             headers = {
                 key: value for key, value in headers.items() if key.lower() != "authorization"
             }
-            headers["Authorization"] = secret
+            headers["Authorization"] = authorization
         return ConcreteRequest(
             method=case["method"],
             url=profile.base_url.rstrip("/") + path,

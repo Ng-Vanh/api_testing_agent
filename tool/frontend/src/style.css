@@ -107,3 +107,47 @@ a { color: #126258; text-underline-offset: 3px; }
 .benchmark-results .actions { margin-top: 16px; }
 .benchmark-results table { min-width: 480px; }
 @media (max-width: 540px) { .case-filters { grid-template-columns: 1fr; } .case-card summary { gap: 8px; } }
+
+.workflow-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.workflow-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 20px 0 0; border-bottom: 1px solid var(--border); }
+.workflow-tabs [role=tab] { min-width: 0; padding: 12px 4px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; overflow-wrap: anywhere; }
+.workflow-tabs [role=tab][aria-selected=true] { color: var(--accent); border-bottom-color: var(--accent); background: #eff5f4; }
+.workflow [role=tabpanel] > h3 { margin-top: 20px; }
+.workflow-action { width: auto; max-width: 100%; }
+.workflow-search input, .workflow-case input:not([type=checkbox]), .workflow-case textarea {
+  display: block; width: 100%; margin-top: 8px; border: 1px solid #a5b7c2; border-radius: 6px;
+  padding: 8px; color: inherit; background: var(--surface); font: inherit;
+}
+.workflow-case > label { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+.workflow-case > h4 { margin: 0; }
+.workflow-case summary { cursor: pointer; overflow-wrap: anywhere; }
+.workflow-case summary .badge { margin-inline-start: 8px; }
+.export-panel { margin: 16px 0; padding: 12px; border: 1px solid var(--border); border-radius: 6px; }
+.export-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 8px; }
+.export-controls label { min-width: min(100%, 12rem); margin: 0; }
+.export-controls select { display: block; margin-top: 4px; }
+.button-link {
+  display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid #a5b7c2;
+  border-radius: 6px; color: var(--accent); font-size: .85rem; font-weight: 650; text-decoration: none;
+}
+.button-link:hover { background: #eff5f4; border-color: var(--accent); }
+.report-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.report-summary:empty { display: none; }
+.report-case td { overflow-wrap: anywhere; }
+
+.header-actions { align-items: center; }
+.profile-dialog { width: min(calc(100% - 32px), 560px); max-height: calc(100% - 32px); color: inherit; overflow: auto; }
+.profile-dialog::backdrop { background: #182f4273; }
+.profile-dialog .workflow-heading { justify-content: space-between; }
+.profile-form fieldset { margin: 0; }
+.profile-form .actions { margin-top: 16px; align-items: center; }
+.profile-form .primary { margin-top: 0; }
+.profile-form input:not([type=checkbox]), .execution-request input:not([type=checkbox]) {
+  display: block; width: 100%; margin-top: 8px; border: 1px solid #a5b7c2; border-radius: 6px;
+  padding: 8px; color: inherit; background: var(--surface); font: inherit;
+}
+.execution-heading { margin-top: 20px; justify-content: space-between; }
+.execution-heading h3, .execution-request h4 { margin: 0; }
+.execution-url { margin: 8px 0; }
+.execution-request summary { cursor: pointer; margin-top: 8px; font-size: .85rem; }
+.execution-request label:last-child { margin-bottom: 0; }
