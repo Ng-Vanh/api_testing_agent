@@ -2,6 +2,8 @@
 
 Thư mục `datasets/` chứa **một file JSON cho mỗi cặp HTTP method + path** trong OpenAPI của QAirline. Hiện có 48 file: 34 operation JSON nghiệp vụ thuộc phạm vi V1 (`scope: core`) và 14 operation mở rộng (`scope: extension`). Tổng cộng có 91 nghĩa vụ kiểm thử. Đây là **đáp án đánh giá**, không phải input cho Agent sinh test; Agent chỉ nhận OpenAPI và cấu hình môi trường.
 
+Thành viên làm đáp án thủ công bắt đầu từ [hướng dẫn làm đáp án độc lập](huong-dan-dap-an-doc-lap.md).
+
 ## Cấu trúc một file
 
 Ví dụ đầy đủ: [`datasets/bookings/createBooking.json`](datasets/bookings/createBooking.json).

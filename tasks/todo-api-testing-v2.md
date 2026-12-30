@@ -1,6 +1,6 @@
 # Checklist triển khai và nghiệm thu API Testing V2
 
-Phạm vi và quyết định kỹ thuật ở [roadmap V2](plan-api-testing-v2.md). **P1–P3 đã được kiểm chứng trong phạm vi công bố**, kèm [baseline P1](evidence/api-testing-v2-p1.md), [kết quả P2](evidence/api-testing-v2-p2.md) và [kết quả P3](evidence/api-testing-v2-p3.md). P4–P5 là phần việc tiếp theo. Bằng chứng cũ vẫn dùng để xác định phần tái sử dụng.
+Phạm vi và quyết định kỹ thuật ở [roadmap V2](plan-api-testing-v2.md). **P1–P3 đã được kiểm chứng trong phạm vi công bố**, kèm [baseline P1](evidence/api-testing-v2-p1.md), [kết quả P2](evidence/api-testing-v2-p2.md) và [kết quả P3](evidence/api-testing-v2-p3.md). P4–P5 là phần việc tiếp theo, triển khai theo [plan nghĩa vụ kiểm thử](plan-obligation-method.md). Bằng chứng cũ vẫn dùng để xác định phần tái sử dụng.
 
 ## Phần việc và mốc kiểm tra
 
