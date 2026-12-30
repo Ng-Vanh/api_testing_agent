@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 
-from app.adapters.llm import LLMClient, LLMConfig
+from app.adapters.llm import REQUEST_DATA_PROMPT_VERSION, REQUEST_DATA_SYSTEM, LLMClient, LLMConfig
 from app.engine.spec import analyze
 from app.generation.core import Options, bind_inputs, build_base, build_case, plan, quality
 from app.generation.review import CaseVersion, approve
@@ -93,6 +93,8 @@ class Library:
                         LLMConfig.from_env(),
                         max_calls=options.llm_max_calls,
                         token_budget=options.llm_token_budget,
+                        system=REQUEST_DATA_SYSTEM,
+                        prompt_version=REQUEST_DATA_PROMPT_VERSION,
                     )
                 for e, t in targets[: options.max_cases]:
                     with self.db() as db:
@@ -103,7 +105,15 @@ class Library:
                             break
                     patch = None
                     advice = None
-                    if client and client.usage["calls"] < options.llm_max_calls:
+                    has_request_data = e.request_body is not None or any(
+                        p["in"] in ("query", "header") for p in e.parameters
+                    )
+                    if (
+                        client
+                        and has_request_data
+                        and t.intent != "invalid"
+                        and client.usage["calls"] < options.llm_max_calls
+                    ):
                         try:
                             patch = client.propose(
                                 {

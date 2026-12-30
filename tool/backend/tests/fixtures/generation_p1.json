@@ -38,6 +38,21 @@
         "parameters": [{"name":"resourceId", "in":"path", "required":true, "schema":{"type":"integer", "minimum":1}}],
         "responses": {"200": {"description": "Accepted"}}
       }
+    },
+    "/resources": {
+      "patch": {
+        "operationId": "patchResource",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object", "minProperties": 1, "maxProperties": 1,
+          "properties": {
+            "readOnlyID": {"type": "string", "readOnly": true},
+            "serialID": {"type": "string", "pattern": "^RF-[0-9]{5}$"},
+            "name": {"type": "string"},
+            "category": {"type": "string"}
+          }
+        }}}},
+        "responses": {"200": {"description": "Accepted"}}
+      }
     }
   }
 }

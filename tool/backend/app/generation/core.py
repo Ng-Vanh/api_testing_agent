@@ -72,7 +72,23 @@ def plan(endpoints, options):
     return result
 
 
-def sample(endpoint, schema, name, variables, reference=False, depth=0, budget=None):
+def fixture_name(name):
+    return name.lower().replace("-", "_") in SENSITIVE or bool(
+        re.search(r"(?:^id$|ID$|Id$|_id$)", name)
+    )
+
+
+def sample(
+    endpoint,
+    schema,
+    name,
+    variables,
+    reference=False,
+    depth=0,
+    budget=None,
+    *,
+    preferred_property=None,
+):
     budget = [2000] if budget is None else budget
     budget[0] -= 1
     if budget[0] < 0:
@@ -80,14 +96,9 @@ def sample(endpoint, schema, name, variables, reference=False, depth=0, budget=N
     if depth > 12 or "$ref" in schema:
         raise UnsupportedConstraint("Schema đệ quy cần chuẩn bị dữ liệu thủ công")
     kind = schema.get("type")
-    if (
-        reference
-        or name.lower().replace("-", "_") in SENSITIVE
-        or re.search(r"(?:^id$|ID$|Id$|_id$)", name)
-    ):
-        if kind in ("integer", "string"):
-            variables[name] = kind
-            # A witness is used only for local validation. The artifact carries a variable.
+    if (reference or fixture_name(name)) and kind in ("integer", "string"):
+        # A witness is used only for local validation. The artifact carries a variable.
+        variables[name] = kind
     if any(k in schema for k in ("oneOf", "anyOf", "allOf", "not", "if")) or isinstance(kind, list):
         raise UnsupportedConstraint("Schema kết hợp cần review thủ công")
     candidates = [schema[k] for k in ("example", "default", "const") if k in schema]
@@ -96,11 +107,36 @@ def sample(endpoint, schema, name, variables, reference=False, depth=0, budget=N
         if validator_for(endpoint, schema).is_valid(value):
             return copy.deepcopy(value)
     if kind == "object" or "properties" in schema:
-        return {
+        properties = schema.get("properties", {})
+        required = set(schema.get("required", []))
+        obj = {
             k: sample(endpoint, v, k, variables, depth=depth + 1, budget=budget)
-            for k, v in schema.get("properties", {}).items()
-            if k in schema.get("required", []) and not v.get("readOnly")
+            for k, v in properties.items()
+            if k in required and not v.get("readOnly")
         }
+        minimum = schema.get("minProperties", 0)
+        if len(obj) >= minimum:
+            return obj
+        # Prefer the field selected for mutation so a single-property PATCH/PUT stays isolated.
+        for k in sorted(properties, key=lambda key: key != preferred_property):
+            prop = properties[k]
+            if k in obj or not isinstance(prop, dict) or prop.get("readOnly"):
+                continue
+            optional_variables = {}
+            try:
+                value = sample(
+                    endpoint, prop, k, optional_variables, depth=depth + 1, budget=budget
+                )
+            except (ValueError, ArithmeticError):
+                if budget[0] < 0:
+                    raise
+                continue
+            if validator_for(endpoint, prop).is_valid(value):
+                obj[k] = value
+                variables.update(optional_variables)
+                if len(obj) >= minimum:
+                    break
+        return obj
     if kind == "array":
         n = schema.get("minItems", 0 if schema.get("maxItems") == 0 else 1)
         if n > 100:
@@ -153,7 +189,10 @@ def build_base(e, target):
         media = e.request_body["content"]["application/json"]
         if "example" in media:
             schema["example"] = media["example"]
-        base["body"] = sample(e, schema, "body", variables)
+        preferred = (
+            target.selector.get("field") if target.selector.get("location") == "body" else None
+        )
+        base["body"] = sample(e, schema, "body", variables, preferred_property=preferred)
     for p in e.parameters:
         loc, name = p["in"], p["name"]
         if (
@@ -228,6 +267,29 @@ def allowed_patch(endpoint, patch):
     return redact(patch) == patch
 
 
+def fixture_bindings(value, variables, location=()):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            child_location = (*location, key)
+            if key in variables or fixture_name(key):
+                yield child_location, child
+            else:
+                yield from fixture_bindings(child, variables, child_location)
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from fixture_bindings(child, variables, (*location, index))
+
+
+def apply_proposal(request, proposal):
+    candidate = dict(request)
+    for section, values in proposal.items():
+        original = request.get(section)
+        candidate[section] = (
+            original | values if isinstance(original, dict) and isinstance(values, dict) else values
+        )
+    return candidate
+
+
 def bind_inputs(case, values):
     variables = case["variables"]
     if set(values) - variables.keys():
@@ -292,11 +354,17 @@ def build_case(e, t, proposal=None):
             proposal
             and t.intent != "invalid"
             and allowed_patch(e, proposal)
-            and not variables
-            and quality(e, t, proposal, base)["valid"]
+            and "path" not in proposal
         ):
-            req = proposal
-            case["strategy"] = "llm-assisted"
+            candidate = apply_proposal(req, proposal)
+            if (
+                candidate != req
+                and dict(fixture_bindings(candidate, variables))
+                == dict(fixture_bindings(req, variables))
+                and quality(e, t, candidate, base)["valid"]
+            ):
+                req = copy.deepcopy(candidate)
+                case["strategy"] = "llm-assisted"
         if proposal and case["strategy"] == "schema-only":
             case["warnings"].append("Đề xuất model không được dùng; giữ mẫu theo schema.")
         check = quality(e, t, req, base)

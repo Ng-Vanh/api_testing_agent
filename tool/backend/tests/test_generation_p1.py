@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from app.contracts import EndpointSpec
 from app.engine.spec import analyze
 from app.generation.core import Options, build_case, plan
 from app.generation.store import Library
@@ -25,6 +26,49 @@ def test_required_empty_array_is_a_valid_request(outcomes):
     case = outcomes["emptyArray", None]
     assert case["request"] == {"body": {"items": []}}
     assert case["readiness"] == "ready"
+
+
+def test_fills_min_properties_from_optional_writable_fields():
+    options = Options(spec_id="0" * 64, operations=["patchResource"])
+    cases = [build_case(endpoint, target) for endpoint, target in plan(analyze(SPEC), options)]
+    valid = next(case for case in cases if case["intent"] == "valid")
+    assert valid["request"] == {"body": {"name": "sample"}}
+    assert valid["validation"]["valid"]
+    assert valid["variables"] == {}
+
+    negative = next(case for case in cases if case["selector"].get("field") == "category")
+    assert negative["request"] == {"body": {"category": []}}
+    assert negative["validation"]["errors"] == [("body", "category", "type")]
+    assert negative["validation"]["valid"]
+
+
+def test_llm_body_data_keeps_path_and_body_fixtures():
+    schema = {
+        "type": "object",
+        "required": ["ownerId", "name"],
+        "properties": {"ownerId": {"type": "integer"}, "name": {"type": "string"}},
+    }
+    endpoint = EndpointSpec(
+        operation_id="updateResource",
+        method="PATCH",
+        path="/resources/{id}",
+        provenance="fixture",
+        parameters=[{"name": "id", "in": "path", "required": True, "schema": {"type": "integer"}}],
+        request_body={"required": True, "content": {"application/json": {"schema": schema}}},
+        responses={"200": {"description": "Updated"}},
+    )
+    _, target = plan([endpoint], Options(spec_id="0" * 64, kinds=["valid"]))[0]
+    proposal = {"body": {"name": "Updated label"}}
+    case = build_case(endpoint, target, proposal)
+    assert case["strategy"] == "llm-assisted"
+    assert case["request"] == {
+        "path": {"id": "{{id}}"},
+        "body": {"ownerId": "{{ownerId}}", "name": "Updated label"},
+    }
+    assert case["variables"] == {"id": "integer", "ownerId": "integer"}
+
+    changed_owner = {"body": {"ownerId": 92, "name": "Updated label"}}
+    assert build_case(endpoint, target, changed_owner)["strategy"] == "schema-only"
 
 
 @pytest.mark.parametrize(
