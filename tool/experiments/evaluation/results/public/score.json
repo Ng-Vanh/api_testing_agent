@@ -1,0 +1,520 @@
+{
+ "note": "Development data; not a conclusion.",
+ "faults": 33,
+ "rq1": {
+  "direct": {
+   "rounds": 10,
+   "tests": 232.8,
+   "requests": 384.6,
+   "detection": 0.436,
+   "detection_ci": [
+    0.291,
+    0.591
+   ],
+   "at_budget": {
+    "100": 0.27,
+    "200": 0.358,
+    "400": 0.436,
+    "800": 0.436
+   },
+   "by_category": {
+    "computation": 0.4,
+    "exposure": 0.1,
+    "state": 0.42,
+    "status": 0.867,
+    "structure": 0.125,
+    "validation": 0.667
+   },
+   "disagreements": 29.9,
+   "proposed_minus_this": {
+    "mean": 0.236,
+    "ci": [
+     0.073,
+     0.397
+    ],
+    "p": 0.009,
+    "at_budget": {
+     "100": {
+      "mean": 0.091,
+      "ci": [
+       -0.097,
+       0.288
+      ],
+      "p": 0.3889
+     },
+     "200": {
+      "mean": 0.121,
+      "ci": [
+       -0.039,
+       0.279
+      ],
+      "p": 0.1747
+     },
+     "400": {
+      "mean": 0.115,
+      "ci": [
+       -0.03,
+       0.255
+      ],
+      "p": 0.1412
+     },
+     "800": {
+      "mean": 0.236,
+      "ci": [
+       0.073,
+       0.397
+      ],
+      "p": 0.0067
+     }
+    },
+    "only_proposed": [
+     "cancel-keeps-user-link",
+     "cancel-seats",
+     "class-change-single-price",
+     "duplicate-airport-code",
+     "move-keeps-old-seats",
+     "no-seat-hold",
+     "passenger-shape",
+     "revenue-as-text",
+     "search-ignores-seats",
+     "user-bookings-as-count"
+    ],
+    "only_this": [
+     "content-change-lost",
+     "flight-without-classes",
+     "passenger-any-email"
+    ]
+   }
+  },
+  "original": {
+   "rounds": 1,
+   "tests": 161.0,
+   "requests": 161.0,
+   "detection": 0.03,
+   "detection_ci": [
+    0.0,
+    0.091
+   ],
+   "at_budget": {
+    "100": 0.03,
+    "200": 0.03,
+    "400": 0.03,
+    "800": 0.03
+   },
+   "by_category": {
+    "computation": 0.0,
+    "exposure": 0.0,
+    "state": 0.0,
+    "status": 0.0,
+    "structure": 0.25,
+    "validation": 0.0
+   },
+   "disagreements": 69.0,
+   "proposed_minus_this": {
+    "mean": 0.642,
+    "ci": [
+     0.497,
+     0.779
+    ],
+    "p": 0.0002,
+    "at_budget": {
+     "100": {
+      "mean": 0.33,
+      "ci": [
+       0.164,
+       0.497
+      ],
+      "p": 0.0012
+     },
+     "200": {
+      "mean": 0.448,
+      "ci": [
+       0.279,
+       0.603
+      ],
+      "p": 0.0002
+     },
+     "400": {
+      "mean": 0.521,
+      "ci": [
+       0.342,
+       0.685
+      ],
+      "p": 0.0002
+     },
+     "800": {
+      "mean": 0.642,
+      "ci": [
+       0.5,
+       0.779
+      ],
+      "p": 0.0002
+     }
+    },
+    "only_proposed": [
+     "accept-bad-times",
+     "accept-count-mismatch",
+     "booking-price",
+     "cancel-keeps-user-link",
+     "cancel-seats",
+     "cancel-unknown-booking-ok",
+     "class-change-single-price",
+     "create-airport-says-200",
+     "delete-airport-noop",
+     "delete-user-noop",
+     "duplicate-airport-code",
+     "flight-status-lost",
+     "login-any-password",
+     "move-keeps-old-seats",
+     "no-seat-hold",
+     "passenger-shape",
+     "price-ignores-count",
+     "search-ignores-seats",
+     "statistics-count-off",
+     "unknown-flight-empty-200",
+     "update-aircraft-lost",
+     "update-booking-stale-price",
+     "user-bookings-as-count",
+     "user-bookings-of-everyone",
+     "user-link-missing"
+    ],
+    "only_this": []
+   }
+  },
+  "proposed": {
+   "rounds": 10,
+   "tests": 339.3,
+   "requests": 673.5,
+   "detection": 0.673,
+   "detection_ci": [
+    0.527,
+    0.8
+   ],
+   "at_budget": {
+    "100": 0.361,
+    "200": 0.479,
+    "400": 0.552,
+    "800": 0.673
+   },
+   "by_category": {
+    "computation": 0.657,
+    "exposure": 0.3,
+    "state": 0.76,
+    "status": 1.0,
+    "structure": 0.75,
+    "validation": 0.517
+   },
+   "disagreements": 90.2
+  },
+  "random": {
+   "rounds": 10,
+   "tests": 400.0,
+   "requests": 400.0,
+   "detection": 0.152,
+   "detection_ci": [
+    0.03,
+    0.273
+   ],
+   "at_budget": {
+    "100": 0.133,
+    "200": 0.145,
+    "400": 0.152,
+    "800": 0.152
+   },
+   "by_category": {
+    "computation": 0.0,
+    "exposure": 0.0,
+    "state": 0.0,
+    "status": 0.667,
+    "structure": 0.75,
+    "validation": 0.0
+   },
+   "disagreements": 63.8,
+   "proposed_minus_this": {
+    "mean": 0.521,
+    "ci": [
+     0.37,
+     0.673
+    ],
+    "p": 0.0002,
+    "at_budget": {
+     "100": {
+      "mean": 0.227,
+      "ci": [
+       0.03,
+       0.415
+      ],
+      "p": 0.0345
+     },
+     "200": {
+      "mean": 0.333,
+      "ci": [
+       0.124,
+       0.524
+      ],
+      "p": 0.003
+     },
+     "400": {
+      "mean": 0.4,
+      "ci": [
+       0.179,
+       0.6
+      ],
+      "p": 0.0007
+     },
+     "800": {
+      "mean": 0.521,
+      "ci": [
+       0.373,
+       0.667
+      ],
+      "p": 0.0002
+     }
+    },
+    "only_proposed": [
+     "accept-bad-times",
+     "accept-count-mismatch",
+     "booking-price",
+     "cancel-keeps-user-link",
+     "cancel-seats",
+     "cancel-unknown-booking-ok",
+     "class-change-single-price",
+     "delete-airport-noop",
+     "delete-user-noop",
+     "duplicate-airport-code",
+     "flight-status-lost",
+     "login-any-password",
+     "move-keeps-old-seats",
+     "no-seat-hold",
+     "price-ignores-count",
+     "search-ignores-seats",
+     "statistics-count-off",
+     "update-aircraft-lost",
+     "update-booking-stale-price",
+     "user-bookings-of-everyone",
+     "user-link-missing"
+    ],
+    "only_this": []
+   }
+  },
+  "rules": {
+   "rounds": 1,
+   "tests": 254.0,
+   "requests": 428.0,
+   "detection": 0.333,
+   "detection_ci": [
+    0.182,
+    0.515
+   ],
+   "at_budget": {
+    "100": 0.091,
+    "200": 0.242,
+    "400": 0.333,
+    "800": 0.333
+   },
+   "by_category": {
+    "computation": 0.0,
+    "exposure": 0.0,
+    "state": 0.3,
+    "status": 1.0,
+    "structure": 0.75,
+    "validation": 0.333
+   },
+   "disagreements": 83.0,
+   "proposed_minus_this": {
+    "mean": 0.339,
+    "ci": [
+     0.206,
+     0.479
+    ],
+    "p": 0.0007,
+    "at_budget": {
+     "100": {
+      "mean": 0.27,
+      "ci": [
+       0.139,
+       0.409
+      ],
+      "p": 0.0007
+     },
+     "200": {
+      "mean": 0.236,
+      "ci": [
+       0.033,
+       0.421
+      ],
+      "p": 0.0262
+     },
+     "400": {
+      "mean": 0.218,
+      "ci": [
+       0.009,
+       0.418
+      ],
+      "p": 0.0507
+     },
+     "800": {
+      "mean": 0.339,
+      "ci": [
+       0.203,
+       0.479
+      ],
+      "p": 0.0002
+     }
+    },
+    "only_proposed": [
+     "booking-price",
+     "cancel-keeps-user-link",
+     "cancel-seats",
+     "class-change-single-price",
+     "duplicate-airport-code",
+     "flight-status-lost",
+     "login-any-password",
+     "move-keeps-old-seats",
+     "no-seat-hold",
+     "price-ignores-count",
+     "search-ignores-seats",
+     "statistics-count-off",
+     "update-booking-stale-price",
+     "user-bookings-of-everyone",
+     "user-link-missing"
+    ],
+    "only_this": []
+   }
+  },
+  "schemathesis": {
+   "rounds": 2,
+   "requests": 3649.597222222222,
+   "detection": 0.152,
+   "detection_ci": [
+    0.03,
+    0.273
+   ]
+  }
+ },
+ "rq2_on_faults": [
+  {
+   "round": 1,
+   "found": 23,
+   "by_explicit": 9
+  },
+  {
+   "round": 2,
+   "found": 18,
+   "by_explicit": 5
+  },
+  {
+   "round": 3,
+   "found": 24,
+   "by_explicit": 8
+  },
+  {
+   "round": 4,
+   "found": 23,
+   "by_explicit": 7
+  },
+  {
+   "round": 5,
+   "found": 24,
+   "by_explicit": 6
+  },
+  {
+   "round": 6,
+   "found": 21,
+   "by_explicit": 6
+  },
+  {
+   "round": 7,
+   "found": 24,
+   "by_explicit": 9
+  },
+  {
+   "round": 8,
+   "found": 24,
+   "by_explicit": 6
+  },
+  {
+   "round": 9,
+   "found": 18,
+   "by_explicit": 7
+  },
+  {
+   "round": 10,
+   "found": 23,
+   "by_explicit": 6
+  }
+ ],
+ "rq4": [
+  {
+   "round": 1,
+   "agreeing_sequences": 124,
+   "vacuous": 0,
+   "status_only": 9,
+   "faults_lost": []
+  },
+  {
+   "round": 2,
+   "agreeing_sequences": 116,
+   "vacuous": 1,
+   "status_only": 15,
+   "faults_lost": []
+  },
+  {
+   "round": 3,
+   "agreeing_sequences": 120,
+   "vacuous": 0,
+   "status_only": 19,
+   "faults_lost": []
+  },
+  {
+   "round": 4,
+   "agreeing_sequences": 120,
+   "vacuous": 0,
+   "status_only": 14,
+   "faults_lost": []
+  },
+  {
+   "round": 5,
+   "agreeing_sequences": 129,
+   "vacuous": 0,
+   "status_only": 15,
+   "faults_lost": []
+  },
+  {
+   "round": 6,
+   "agreeing_sequences": 126,
+   "vacuous": 0,
+   "status_only": 15,
+   "faults_lost": []
+  },
+  {
+   "round": 7,
+   "agreeing_sequences": 132,
+   "vacuous": 0,
+   "status_only": 16,
+   "faults_lost": []
+  },
+  {
+   "round": 8,
+   "agreeing_sequences": 128,
+   "vacuous": 0,
+   "status_only": 15,
+   "faults_lost": []
+  },
+  {
+   "round": 9,
+   "agreeing_sequences": 115,
+   "vacuous": 0,
+   "status_only": 12,
+   "faults_lost": []
+  },
+  {
+   "round": 10,
+   "agreeing_sequences": 121,
+   "vacuous": 0,
+   "status_only": 12,
+   "faults_lost": []
+  }
+ ],
+ "labels": "Chưa có labels/nhan-chot.csv: chưa tính báo nhầm, RQ2 và RQ3."
+}

@@ -5,6 +5,7 @@ import ipaddress
 import json
 import os
 import threading
+import time
 from typing import Literal
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -123,12 +124,18 @@ class LLMClient:
         history=(),
         system=SYSTEM,
         prompt_version=PROMPT_VERSION,
+        on_exchange=None,
     ):
+        """`on_exchange` gets every request body and raw reply, never the credential.
+
+        The product leaves it unset and stores neither; experiments set it to be repeatable.
+        """
         config.validate_provider()
         self.config, self.max_calls, self.token_budget = config, max_calls, token_budget
         self.timeout = min(timeout_seconds or config.timeout_seconds, config.timeout_seconds)
         self.transport, self.on_event, self.events = transport, on_event, list(history)
         self.system, self.prompt_version = system, prompt_version
+        self.on_exchange = on_exchange
         self.lock = threading.RLock()  # Keeps the budget exact when callers use threads.
 
     @property
@@ -215,6 +222,26 @@ class LLMClient:
             )
         key = os.getenv(self.config.api_key_env)
         headers = {"Authorization": f"Bearer {key}"} if key else {}
+        payload = {
+            "model": self.config.model,
+            "messages": [
+                {"role": "system", "content": self.system},
+                {"role": "user", "content": content},
+            ],
+            "response_format": {"type": "json_object"},
+            self.config.token_field: self.config.output_limit,
+            **(
+                {"chat_template_kwargs": {"enable_thinking": self.config.enable_thinking}}
+                if self.config.enable_thinking is not None
+                else {}
+            ),
+            **(
+                {"reasoning_effort": self.config.reasoning_effort}
+                if self.config.reasoning_effort
+                else {}
+            ),
+        }
+        exchange = {"call_id": call_id, "started": time.time(), "request": payload}
         measured, cost = reserved, None
         try:
             with httpx.Client(
@@ -227,36 +254,16 @@ class LLMClient:
                     "POST",
                     self.config.base_url.rstrip("/") + "/chat/completions",
                     headers=headers,
-                    json={
-                        "model": self.config.model,
-                        "messages": [
-                            {"role": "system", "content": self.system},
-                            {"role": "user", "content": content},
-                        ],
-                        "response_format": {"type": "json_object"},
-                        self.config.token_field: self.config.output_limit,
-                        **(
-                            {
-                                "chat_template_kwargs": {
-                                    "enable_thinking": self.config.enable_thinking
-                                }
-                            }
-                            if self.config.enable_thinking is not None
-                            else {}
-                        ),
-                        **(
-                            {"reasoning_effort": self.config.reasoning_effort}
-                            if self.config.reasoning_effort
-                            else {}
-                        ),
-                    },
+                    json=payload,
                 ) as response:
+                    exchange["status"] = response.status_code
                     response.raise_for_status()
                     data = bytearray()
                     for chunk in response.iter_bytes():
                         data.extend(chunk)
                         if len(data) > 262144:
                             raise ValueError("LLM response exceeds size budget")
+            exchange["response"] = data.decode("utf-8", "replace")
             document = json.loads(data)
             usage = document.get("usage", {})
             if "prompt_tokens" in usage and "completion_tokens" in usage:
@@ -307,5 +314,11 @@ class LLMClient:
                     "error": type(exc).__name__,
                 }
             )
+            exchange["error"] = type(exc).__name__
             reason = str(exc) if isinstance(exc, ProposalRejected) else type(exc).__name__
             raise ValueError(f"LLM proposal rejected: {reason}") from None
+        finally:
+            if self.on_exchange:
+                self.on_exchange(
+                    {**exchange, "seconds": round(time.time() - exchange["started"], 3)}
+                )

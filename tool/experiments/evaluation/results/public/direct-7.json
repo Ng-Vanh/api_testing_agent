@@ -1,0 +1,2528 @@
+{
+ "arm": "direct",
+ "round": 7,
+ "variants": [
+  "booking-price",
+  "cancel-seats",
+  "passenger-shape",
+  "price-ignores-count",
+  "no-seat-hold",
+  "accept-count-mismatch",
+  "accept-bad-times",
+  "delete-airport-noop",
+  "update-aircraft-lost",
+  "update-booking-stale-price",
+  "user-link-missing",
+  "search-wrong-destination",
+  "cancel-unknown-booking-ok",
+  "create-airport-says-200",
+  "unknown-flight-empty-200",
+  "flight-without-classes",
+  "revenue-as-text",
+  "user-bookings-as-count",
+  "duplicate-airport-code",
+  "passenger-any-email",
+  "rename-to-taken-username",
+  "login-any-password",
+  "statistics-count-off",
+  "search-ignores-seats",
+  "class-change-single-price",
+  "delete-user-noop",
+  "flight-status-lost",
+  "move-keeps-old-seats",
+  "cancel-keeps-user-link",
+  "content-change-lost",
+  "login-returns-hash",
+  "user-bookings-of-everyone",
+  "passenger-list-shows-bookings"
+ ],
+ "tests": [
+  {
+   "id": "create-aircraft-valid",
+   "key": "b7ecf3170035058487243238",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-missing-required",
+   "key": "d37b4cfb22be371dba9a8021",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-invalid-type",
+   "key": "91ed0238d79522fa8b0e685f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "list-aircrafts-contains-created",
+   "key": "ada2a7666d75dd6a7b0a7fbd",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "filter-by-type-matches",
+   "key": "7933c5e891f47875e432bee5",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "filter-by-invalid-type-404",
+   "key": "dc8c154e862bc220eb26925a",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-aircraft-fields",
+   "key": "ade7bc47f33080f9d045be0e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-aircraft-lost"
+   ]
+  },
+  {
+   "id": "update-aircraft-not-found",
+   "key": "c74fa5ebb3fff645f6b45b4d",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "list-airports-200",
+   "key": "e908039c547aa107f43e70eb",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-airport-valid",
+   "key": "80c335dfad10d7e2190d29c3",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "create-airport-missing-fields",
+   "key": "a882c106128e9ca387f21562",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-airport-by-fixture",
+   "key": "b827b3f46c3b457c3f8608dc",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "get-airport-not-found",
+   "key": "9d5286f6d7df2eb10655d10f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-airport-fields",
+   "key": "6a2a7a824b2dd388b3964116",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-airport-empty-body",
+   "key": "581e165923cce92ba39c4aeb",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-airport-then-404",
+   "key": "2e6f46859bcdcf6e29703d1b",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-booking-valid",
+   "key": "74d2842e36646d24b2d021b3",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-booking-count-mismatch",
+   "key": "85fcc4e35e10824324e3fc2e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "accept-count-mismatch"
+   ]
+  },
+  {
+   "id": "create-booking-missing-field",
+   "key": "a7b262f96331a91da9ca95da",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-booking-unknown-flight",
+   "key": "2f3a835b55b5d492e366178e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-booking-not-found",
+   "key": "4eed7dba9bf00acbbfc7ba3d",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-booking-class",
+   "key": "fcf7e2316f069def0bedc034",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-booking-invalid-class",
+   "key": "6cece4705996722a048555a4",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-booking-then-get",
+   "key": "ad298d6849629c853801ae93",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-content-valid",
+   "key": "d608501f789dbfe3fa447235",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-content-missing-required",
+   "key": "0301160058e460b06f62df29",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-content-invalid-type",
+   "key": "ac30ada55008a05ba37c6236",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-content-after-create",
+   "key": "64cc0381b01a3d37183341ee",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-content",
+   "key": "e26be0e6d31ea663467cce82",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-content-invalid-type",
+   "key": "1908978d3a54285cef27c51f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "delete-content",
+   "key": "3729b650ff30d0097f84a5dc",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-content-not-found",
+   "key": "b53cbe5ee66964cfb48d9010",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "list-files-ok",
+   "key": "2ece4f7816ae6d99735c847d",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-image-not-found",
+   "key": "3b107d732b8b1815d574b8ca",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-file-not-found",
+   "key": "ab979013b03e7dd1bb8cb01a",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "delete-file-not-found",
+   "key": "5024e1382ee0c56c0fa794b9",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "delete-file-invalid-id",
+   "key": "7465b1b6f0c43a9bae5c8e49",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-file-invalid-id",
+   "key": "008c68c217183452fc6a1f06",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-image-empty-filename",
+   "key": "ab2af5133d58cb3550bc7988",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "list-flights-ok",
+   "key": "712f8e2e3eb9e4606b73d45a",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-flight-valid",
+   "key": "78cd625c958694a4688cb1a5",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-flight-arrival-before-departure",
+   "key": "610066c77d480f1a0fb24450",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "accept-bad-times"
+   ]
+  },
+  {
+   "id": "create-flight-missing-required",
+   "key": "4cd3ae75701eb0325d3a7dca",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-flight-by-code",
+   "key": "d7f1a47e040292ccb7839534",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-flight-by-code-not-found",
+   "key": "2fee453d0a27c73def27bac7",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-then-delete-flight",
+   "key": "790cb698a1137078647cd1a9",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "unknown-flight-empty-200"
+   ]
+  },
+  {
+   "id": "search-flights-valid-and-invalid",
+   "key": "bea736578d31c69502b81dfa",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "list-passengers-ok",
+   "key": "c6725f80ee36625f9eb73fe4",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-valid",
+   "key": "78a8c610f8b2be360bdc2b18",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-missing-name",
+   "key": "11d319921bef4837c93cb8f2",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-missing-email",
+   "key": "dea7ce144ed348bbde1773d0",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-invalid-email",
+   "key": "ecbb3158ad94cb4a4f8c6c14",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "passenger-any-email"
+   ]
+  },
+  {
+   "id": "get-passenger-by-id",
+   "key": "1b77c8e635cf9d79d794c670",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "get-passenger-not-found",
+   "key": "8dc2f5e8ae28b897c27f18cd",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-passenger-invalid-id-format",
+   "key": "378f1efa670cadfdea3d7b0d",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "stats-baseline",
+   "key": "2cce08949807ef69c29deb96",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-after-create-booking",
+   "key": "9870864aa0cf3e638f7462e3",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-after-create-user",
+   "key": "419f68a79d8460c194c3596e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-revenue-increases",
+   "key": "1eb34e6175bba2fbbf824a3f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-revenue-matches-booking-price",
+   "key": "143817ddf08c186ef8040387",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-consistent-with-lists",
+   "key": "e4829ee66cf348c022d845a4",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-user-valid",
+   "key": "895973f8ca447a86b0aecfec",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-user-admin",
+   "key": "b73c0c9140c0576321214615",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-user-missing-password",
+   "key": "f9623ab23af5cef216467477",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "login-success",
+   "key": "a8dacfd4caf8f31b0953f7dd",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "login-wrong-password",
+   "key": "e1a754f90b962bc87bc97721",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "login-any-password"
+   ]
+  },
+  {
+   "id": "get-user-by-id",
+   "key": "8dd9b1019859a21c0df8c2ac",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "get-user-invalid-id",
+   "key": "53474513a7acd77c05465881",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-then-delete-user",
+   "key": "0457249166433d26e40d3f01",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 5,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "delete-user-noop"
+   ]
+  },
+  {
+   "id": "start-scheduler-returns-200",
+   "key": "98ae09e165b985f0aaa8b7bd",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "status-running-after-start",
+   "key": "4d9c82d80d92237354c63a8e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stop-scheduler-returns-200",
+   "key": "12771aea99cc1bbed6202220",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "status-stopped-after-stop",
+   "key": "4be7af05cb001d254df5c81b",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "start-when-already-running",
+   "key": "2fd058099c217111e460bd0c",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "stop-when-already-stopped",
+   "key": "6517c71ceb9797a43e52cfea",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "restart-cycle-status-running",
+   "key": "0e455b5cd8b3d3344a4a49bf",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "status-valid-enum",
+   "key": "22b45baba5331d5a7f8b62b5",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "get-aircraft-by-id",
+   "key": "a16505a63f6b43710db7b8d3",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "get-aircraft-not-found",
+   "key": "f34695b3d49588654cf158ec",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-aircraft-invalid-id",
+   "key": "95cf0e88f739a14299b3ae14",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-aircraft-success",
+   "key": "8dc483427ab28804b5cc0b84",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-aircraft-not-found",
+   "key": "5dbd39de624a66790cc152a8",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-aircraft-invalid-type",
+   "key": "50ad9fe5eb6b11a3fb9e8ed1",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-aircraft-invalid-id-format",
+   "key": "a9584c2471c1e36e362af982",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "filter-type-returns-only-matching",
+   "key": "dc997f72bb96f6c45a809536",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-airport-then-get",
+   "key": "b7fda7031fe1e13c7c3c159a",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "create-airport-appears-in-list",
+   "key": "48e8c300f7974536f7221506",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "update-airport-persists",
+   "key": "8d11a78e73c0def14c2a9669",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-airport-not-found",
+   "key": "3e57f4a6ab163e6c4b9a31fd",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-airport-invalid-id",
+   "key": "50924bb4f25a7375ff938e8d",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-airport-invalid-id",
+   "key": "27f44d2141fca87b260bb04e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-airport-invalid-id",
+   "key": "297c3d35ed198e86384b1ebe",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-airport-invalid-field-types",
+   "key": "e1845d9f0e6fdabf87ee6b98",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "list-bookings-contains-fixture",
+   "key": "06bf2a07eb9f36cb720802dc",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-booking-invalid-class",
+   "key": "e8ce36e35fb91dc81ddecf87",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-booking-zero-count",
+   "key": "9c3d780c8835398b009f01a1",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "accept-count-mismatch"
+   ]
+  },
+  {
+   "id": "create-booking-malformed-user-id",
+   "key": "4f4638d774e282f02c7283ea",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-booking-fixture",
+   "key": "9cdd50ad0ca8153786c82c2e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "list-user-bookings-valid",
+   "key": "c8c19d4865652c5cca66b066",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "list-user-bookings-invalid-type",
+   "key": "d491052dd1425c40f0c89ca0",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-booking-unknown-flight",
+   "key": "07bf9ebd6ba432495264a1a9",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "list-content-returns-array",
+   "key": "4ad27030f75becb45aed67bd",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-content-with-isactive-false",
+   "key": "1bcd5fad320ded7b595da529",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-content-empty-title",
+   "key": "9a2f575d39d88f3ca3fd1507",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-content-null-description",
+   "key": "68614cab2743336a522354d1",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-content-not-found",
+   "key": "e847a3133a8b09f3d65ced2a",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-content-invalid-id-format",
+   "key": "1303be3f3261c18daf73aac8",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-content-invalid-id-format",
+   "key": "cb832469e2fa4a6e2d536224",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-file-by-filename",
+   "key": "1086855f3500623df4480815",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-file-filename-mismatch",
+   "key": "256931c594120c49d01ae523",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-image-existing",
+   "key": "f14fa4afe10db584e1c99de5",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "delete-file-by-id",
+   "key": "f6a6181c06c2a3e897d9394a",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-file-after-delete",
+   "key": "dcfa1de13226bcd809800676",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-image-random-filename",
+   "key": "2e76af59f17a40e4855bfab0",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-file-after-delete-by-id",
+   "key": "5ea309b4fdd2e5f94134bb48",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-flight-by-id",
+   "key": "e107bc32cdc23661d7b07633",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "flight-without-classes"
+   ]
+  },
+  {
+   "id": "get-flight-by-id-not-found",
+   "key": "4fc89edadd3570ce097773ec",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "unknown-flight-empty-200"
+   ]
+  },
+  {
+   "id": "get-flight-by-id-bad-format",
+   "key": "7e1c3021107c76a53e9ee813",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-flight-not-found",
+   "key": "ef57a962087596640e79f8d4",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-flight-twice",
+   "key": "adb92df37ddc0ae4361e1c6d",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-flight-invalid-status",
+   "key": "b466a87d9f139aaea083e657",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-flight-nonexistent",
+   "key": "0bbe23d92f0b857b0fe95d70",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-flight-negative-price",
+   "key": "d911a206bd810f5f586ac3a7",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-passenger-then-list",
+   "key": "40bb00b0e6d3709d23618cbb",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-passenger-then-get",
+   "key": "42fec8d306df50b9e329b934",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-empty-name",
+   "key": "6485076bc67f776d771b1062",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-empty-email",
+   "key": "50685f4672b75783af4ea68f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-empty-body",
+   "key": "55b7e5cf36aacfa65c306294",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-passenger-fixture-in-list",
+   "key": "e53262239d93c8673773d0eb",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-passenger-unknown-hex-id",
+   "key": "875d540ed8dfc65acab622a7",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-duplicate-email",
+   "key": "2c7f38444caac8d7fa8c2cef",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "stats-totals-non-negative",
+   "key": "c214528d9ae3fffe02cc0f1d",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-users-count-increases",
+   "key": "0faaa101fa3f5d65fb98bc30",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-revenue-adds-new-booking-price",
+   "key": "606951b316737d6c3698592b",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-booking-count-matches-list",
+   "key": "fb8ce40eab5d98ad6a754166",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-user-count-matches-list",
+   "key": "a6c5bfb31a59ecd037f02cdf",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "statistics-count-off"
+   ]
+  },
+  {
+   "id": "stats-stable-across-calls",
+   "key": "9545e8535a87fc542d940130",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-revenue-not-decreased-after-booking",
+   "key": "521d0c670e1264ef23c43806",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "list-users-returns-array",
+   "key": "c548f71c56ac6730d9949560",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "list-users-contains-created-user",
+   "key": "43d87d3e565780db8b7e145e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-user-missing-username",
+   "key": "f894a6b8e2337f6d16da8a76",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-user-invalid-role",
+   "key": "7947ecfe3fae36b09f464481",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "login-unknown-username",
+   "key": "d757e059a802d163a57a00b7",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "login-missing-fields",
+   "key": "f60e0baa542affff1660b190",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-user-nonexistent",
+   "key": "1d5030e58607bce6701ee792",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-user-nonexistent",
+   "key": "e642541fc3a7db430f8a270a",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "start-then-stop-status-running",
+   "key": "09b1c3c491ea59ee62a57b2d",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stop-then-status-stopped",
+   "key": "eea5da4474c5e05eacb1bc3c",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "full-cycle-start-stop-start",
+   "key": "ba6e4266a811284ddc33ef3e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "double-stop-then-status",
+   "key": "f32e6a51eba9ef68ba4c33a0",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "double-start-then-status",
+   "key": "15b5369c40c8937215d45b94",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "status-field-exists",
+   "key": "2468603d0b6acf757ad505c2",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "status-not-invalid-value",
+   "key": "f57b64d00c6a01ffea3e6b73",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "stop-after-start-cycle",
+   "key": "1c675f0980c4bf2951c74030",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-inservice-false",
+   "key": "b2ea65044bbf834ae939badd",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-seats-string",
+   "key": "09120ead7fa441958813f351",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-extra-field",
+   "key": "5e6c6d682438b10b2d7a98a1",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-aircraft-partial",
+   "key": "c3c4e388a37431bbd1c8271a",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-aircraft-lost"
+   ]
+  },
+  {
+   "id": "delete-then-get-404",
+   "key": "dc25649300fcbb1925fc828f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "list-contains-fixture-aircraft",
+   "key": "3a1189d2804dc5b6d5757be1",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-aircraft-valid-format-not-found",
+   "key": "d00e08a4716a6c379bef7e6e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-aircraft-invalid-id-format",
+   "key": "942561d9c450b3514fcc8c1a",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-airport-airport2-fixture",
+   "key": "5e81d081a83febaf2b8c0a41",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "list-contains-airport2",
+   "key": "9f0ccbd70cc5982b5c825c23",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-airport-extra-fields",
+   "key": "b616bc899bc6fb4dbe44ae7f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "create-airport-empty-strings",
+   "key": "203b23edaab6842872ab4ded",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-airport-invalid-field-type",
+   "key": "d91a89a52a691922040a7780",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-airport-code-only-persists",
+   "key": "5f5ae3b830fc05448ae920d7",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-airport-then-delete-twice",
+   "key": "9be90924d7d1e36797d32da9",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "delete-airport-noop"
+   ]
+  },
+  {
+   "id": "create-booking-business-price",
+   "key": "ead164a693f922798d99c485",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "booking-price",
+    "price-ignores-count"
+   ]
+  },
+  {
+   "id": "update-booking-change-flight",
+   "key": "d326e46f7c5bd599283fb64f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-booking-nonexistent",
+   "key": "22cb96d3928894359d85d98f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-booking-nonexistent",
+   "key": "d271cfcf72fb84e6e837a9ef",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "cancel-unknown-booking-ok"
+   ]
+  },
+  {
+   "id": "get-booking-malformed-id",
+   "key": "cc514af6579a25e8ed1208c5",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "list-popular-flights-returns-list",
+   "key": "d20f0a584c53a2a9375ab87b",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-booking-empty-passenger-list",
+   "key": "e13860482015d6df823e3a74",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "list-user-bookings-upcoming-contains-new",
+   "key": "6568a19092d1b3f5fb04850b",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "list-content-fields-present",
+   "key": "acfa702851bd0f7f116ef041",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "not_triggered",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-content-first-from-list",
+   "key": "b45a3fb22ba12c37a2639c7f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-content-toggle-isactive",
+   "key": "2845a33deed626fdbfe08d47",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-content-change-title-then-get",
+   "key": "34eb1aeb75a7fb84f8706a04",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-content-invalid-contenttype-enum",
+   "key": "0dd59a016a4403a6bbec8a76",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-content-invalid-id-format",
+   "key": "36feb30d5b0aa2df6bbccc36",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-content-twice-second-404",
+   "key": "0ce9438513755787714b3274",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-image-by-filename-from-list",
+   "key": "91de51dc12714081593ff262",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-file-unknown-filename-404",
+   "key": "31e7f2c26cd86295a1dbae14",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "delete-file-random-id-404",
+   "key": "1eed2c40a690dfd76cea1b63",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-invalid-identifier-format",
+   "key": "e49922c1666aa41bf7e8b812",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-flight-invalid-airport-id",
+   "key": "999e758e779c05c160df4863",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-flight-invalid-aircraft-id",
+   "key": "0018c912a4301eaea62c23fa",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-flight-negative-seats",
+   "key": "e57006d200cf422f49cf22d3",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-flight-then-list-contains",
+   "key": "9cd5f6ba4c7b30cc80707b2b",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-flight-valid-then-get",
+   "key": "1579404f3abba7ae11220432",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "flight-status-lost"
+   ]
+  },
+  {
+   "id": "update-flight-bad-id-format",
+   "key": "2c7c99b14f45df519c498ad6",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "search-flights-zero-passengers",
+   "key": "e0292d5abddc9c70265ae46b",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-flight-then-get-404",
+   "key": "8520ae84db4cc487f92f82e5",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "unknown-flight-empty-200"
+   ]
+  },
+  {
+   "id": "create-returns-passenger-object",
+   "key": "9fde1eb1184f9eec36f1738e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-extra-fields-ignored-or-accepted",
+   "key": "e3817db4464e9101c06cdc84",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-name-wrong-type",
+   "key": "1fe323d3d4fbcd2e662efbc7",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-email-missing-at",
+   "key": "06cd184a63569830e087cf71",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "passenger-any-email"
+   ]
+  },
+  {
+   "id": "get-passenger-uppercase-hex-id",
+   "key": "91d6222619a1d83ee42333de",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "get-passenger-all-zero-hex-id",
+   "key": "d09c5a81e49d9505effad12b",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-empty-code",
+   "key": "d28da7f7692cf79634cad192",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-negative-seats",
+   "key": "86ab15d84c404b1d8ce3cb84",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-then-update-in-service-toggle",
+   "key": "96a972883a889c68019bb566",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-aircraft-lost"
+   ]
+  },
+  {
+   "id": "list-aircrafts-fields-present",
+   "key": "72402019819547da9e81bae5",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "filter-by-regional-jet",
+   "key": "018f32bacac17cf1d5d67298",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-seats-persists",
+   "key": "7848ef3aa69a897ec4493f71",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-aircraft-lost"
+   ]
+  },
+  {
+   "id": "get-fixture-aircraft-consistent",
+   "key": "0fd03aba2928654d5ee0e1af",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-numeric-string-range",
+   "key": "49e9a6b2b11750c827ccf234",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-airport-city-persists",
+   "key": "1f242ce6db34f2a1bf8fc2bf",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-airport-then-update-and-delete",
+   "key": "95f7558cbade4783775f0ad6",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "delete-airport-noop",
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "update-airport-all-fields",
+   "key": "0f9735d74c26a143b55605f3",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-airport-fixture-then-list",
+   "key": "c0bd47d83b02d77c38c3d3a9",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "delete-airport-noop"
+   ]
+  },
+  {
+   "id": "create-airport-response-shape",
+   "key": "4e9599586cf3e56a14ce078e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "create-airport-null-values",
+   "key": "c2744f2af0dd11e1ef785705",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "update-airport-null-value",
+   "key": "c3c2f7212ed0e35b6e0e6a25",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "list-airports-item-shape",
+   "key": "5c1370add76bd46e5c26b698",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-cruisespeed-string",
+   "key": "5affc34cfb4346aff105136f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-aircraft-empty-body",
+   "key": "3418f29884079274da054ac0",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-after-delete-404",
+   "key": "25b045d62cc00dbc11a6f75b",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-long-code",
+   "key": "2db65194c167238e4929b8c5",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-inservice-string",
+   "key": "3db5e2e598fbfb45c364f044",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-then-get-consistent",
+   "key": "4f334bb6e1eea6021cf59350",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-aircraft-lost"
+   ]
+  },
+  {
+   "id": "create-airport-unicode",
+   "key": "c8f21d6e82fd51c5ac83c28d",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "create-airport-long-values",
+   "key": "582b0119386d194dd140036c",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "create-airport-numeric-strings",
+   "key": "b45951ad514464aba87f6b79",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "update-airport-whitespace-name",
+   "key": "f8c1e119b0f4cf7304812888",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-airport-then-update-name-persists",
+   "key": "a0d49a3e32541a50debdbd29",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-airport2-fixture-then-get-404",
+   "key": "7b19015c942eb191eba26595",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "delete-airport-noop"
+   ]
+  },
+  {
+   "id": "update-airport-code-and-city",
+   "key": "11b2f34677aa2efe8345f641",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-then-filter-by-type",
+   "key": "341973ba4677a2b37c6471a3",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-boolean-inservice-persists",
+   "key": "fcb975c8513b3c6b3cbd3587",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-negative-range",
+   "key": "1ab57ef0209f76ddb2be0419",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-aircraft-lost"
+   ]
+  },
+  {
+   "id": "update-all-fields-on-fixture",
+   "key": "cc80baf67242274fe78f5d3f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-aircraft-lost"
+   ]
+  },
+  {
+   "id": "create-missing-nextmaintenance",
+   "key": "f57c9fca9719c4aeb8839e57",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-fixture-then-get-404",
+   "key": "74fad5ed4ae87f6b0e9471a9",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "delete-airport-noop"
+   ]
+  },
+  {
+   "id": "create-update-delete-lifecycle",
+   "key": "8b88c3de841b6ddbd547c7ef",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "delete-airport-noop",
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "list-length-decreases-after-delete",
+   "key": "f91333a2b0e7e97e8b6beab1",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 4,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-airport2-all-then-list",
+   "key": "2455a0f518ccb49aa8714a7e",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-created-then-update-404",
+   "key": "31c7b1f1f042b0bd35ebd0a3",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "delete-airport-noop"
+   ]
+  }
+ ]
+}

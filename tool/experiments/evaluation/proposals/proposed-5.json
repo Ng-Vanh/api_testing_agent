@@ -1,0 +1,7158 @@
+{
+ "model": "glm-5.3",
+ "reasoning_effort": "low",
+ "prompt_version": "obligations-v3",
+ "usage": {
+  "calls": 24,
+  "tokens": 107001,
+  "cost_usd": null,
+  "errors": 0,
+  "model": "glm-5.3",
+  "prompt_version": "obligations-v3"
+ },
+ "seconds": 99,
+ "errors": [],
+ "gate1": {
+  "received": 95,
+  "passed_first_time": 64,
+  "of_which_brackets_mended": 18,
+  "passed_after_repair": 27,
+  "duplicates": 1,
+  "accepted": 90,
+  "levels": {
+   "structural": 58,
+   "explicit": 17,
+   "hypothesis": 15
+  },
+  "rejected": [
+   {
+    "group": "airports",
+    "id": "update-empty-body-400",
+    "problems": [
+     "Trích dẫn không khớp nguyên văn tại vị trí đã nêu"
+    ]
+   },
+   {
+    "group": "airports",
+    "id": "create-missing-required-400",
+    "problems": [
+     "Trích dẫn không khớp nguyên văn tại vị trí đã nêu"
+    ]
+   },
+   {
+    "group": "statistics",
+    "id": "stats-revenue-sum-of-bookings",
+    "problems": [
+     "JSON sai cú pháp hoặc bị cắt"
+    ]
+   },
+   {
+    "group": "statistics",
+    "id": "stats-fields-nonnegative",
+    "problems": [
+     "JSON sai cú pháp hoặc bị cắt"
+    ]
+   }
+  ],
+  "failed_groups": {}
+ },
+ "raw": {
+  "aircrafts": {
+   "first": [
+    {
+     "id": "filter-by-type-returns-only-that-type",
+     "title": "Lọc máy bay theo loại chỉ trả về máy bay thuộc đúng loại đó",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1aircrafts~1type~1{type}/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAircraft",
+       "role": "setup",
+       "request": {
+        "body": {
+         "code": {
+          "generate": "unique"
+         },
+         "manufacturer": "Boeing",
+         "model": "737",
+         "seats": 180,
+         "type": "Narrow Body",
+         "range": 5000,
+         "cruiseSpeed": 850,
+         "engineType": "Jet",
+         "inService": true,
+         "lastMaintenance": "2024-01-01",
+         "nextMaintenance": "2025-01-01"
+        }
+       }
+      },
+      {
+       "id": "filter",
+       "operation_id": "getAircraftsByType",
+       "role": "observe",
+       "request": {
+        "path": {
+         "type": "Wide Body"
+        }
+       }
+      },
+      {
+       "id": "filter2",
+       "operation_id": "getAircraftsByType",
+       "role": "observe",
+       "request": {
+        "path": {
+         "type": "Narrow Body"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "filter",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "forall",
+       "step": "filter",
+       "list": "",
+       "item": "/type",
+       "op": "ne",
+       "right": {
+        "literal": "Narrow Body"
+       }
+      },
+      {
+       "kind": "status",
+       "step": "filter2",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "filter2",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/aircraft/_id"
+        ]
+       }
+      },
+      {
+       "kind": "forall",
+       "step": "filter2",
+       "list": "",
+       "item": "/type",
+       "op": "eq",
+       "right": {
+        "literal": "Narrow Body"
+       }
+      }
+     ]
+    },
+    {
+     "id": "create-then-list-contains-new-aircraft",
+     "title": "Máy bay vừa tạo xuất hiện trong danh sách máy bay",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1aircrafts/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAircraft",
+       "role": "setup",
+       "request": {
+        "body": {
+         "code": {
+          "generate": "unique"
+         },
+         "manufacturer": "Airbus",
+         "model": "A320",
+         "seats": 150,
+         "type": "Narrow Body",
+         "range": 6000,
+         "cruiseSpeed": 830,
+         "engineType": "Jet",
+         "inService": true,
+         "lastMaintenance": "2024-01-01",
+         "nextMaintenance": "2025-01-01"
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listAircrafts",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "list",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/aircraft/_id"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "update-changes-visible-in-get",
+     "title": "Cập nhật máy bay thay đổi dữ liệu được trả về khi lấy lại máy bay đó",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1aircrafts~1{id}/put",
+      "quote": "Đã cập nhật máy bay"
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAircraft",
+       "role": "setup",
+       "request": {
+        "body": {
+         "code": {
+          "generate": "unique"
+         },
+         "manufacturer": "Boeing",
+         "model": "737",
+         "seats": 180,
+         "type": "Narrow Body",
+         "range": 5000,
+         "cruiseSpeed": 850,
+         "engineType": "Jet",
+         "inService": true,
+         "lastMaintenance": "2024-01-01",
+         "nextMaintenance": "2025-01-01"
+        }
+       }
+      },
+      {
+       "id": "update",
+       "operation_id": "updateAircraft",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/aircraft/_id"
+          ]
+         }
+        },
+        "body": {
+         "seats": 200
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getAircraft",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/aircraft/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "update",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/seats"
+        ]
+       },
+       "right": {
+        "literal": 200
+       }
+      }
+     ]
+    },
+    {
+     "id": "update-partial-keeps-other-fields",
+     "title": "Cập nhật một phần không ghi đè các trường khác của máy bay",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1aircrafts~1{id}/put",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAircraft",
+       "role": "setup",
+       "request": {
+        "body": {
+         "code": {
+          "generate": "unique"
+         },
+         "manufacturer": "Boeing",
+         "model": "737",
+         "seats": 180,
+         "type": "Narrow Body",
+         "range": 5000,
+         "cruiseSpeed": 850,
+         "engineType": "Jet",
+         "inService": true,
+         "lastMaintenance": "2024-01-01",
+         "nextMaintenance": "2025-01-01"
+        }
+       }
+      },
+      {
+       "id": "update",
+       "operation_id": "updateAircraft",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/aircraft/_id"
+          ]
+         }
+        },
+        "body": {
+         "inService": false
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getAircraft",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/aircraft/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "update",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/inService"
+        ]
+       },
+       "right": {
+        "literal": false
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/seats"
+        ]
+       },
+       "right": {
+        "request": [
+         "create",
+         "/body/seats"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/code"
+        ]
+       },
+       "right": {
+        "request": [
+         "create",
+         "/body/code"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "delete-removes-from-list",
+     "title": "Xóa máy bay làm máy bay đó biến mất khỏi danh sách và không lấy được nữa",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1aircrafts~1{id}/delete",
+      "quote": "Thao tác thành công"
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAircraft",
+       "role": "setup",
+       "request": {
+        "body": {
+         "code": {
+          "generate": "unique"
+         },
+         "manufacturer": "Airbus",
+         "model": "A350",
+         "seats": 300,
+         "type": "Wide Body",
+         "range": 15000,
+         "cruiseSpeed": 900,
+         "engineType": "Jet",
+         "inService": true,
+         "lastMaintenance": "2024-01-01",
+         "nextMaintenance": "2025-01-01"
+        }
+       }
+      },
+      {
+       "id": "delete",
+       "operation_id": "deleteAircraft",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/aircraft/_id"
+          ]
+         }
+        }
+       },
+       "checks_placeholder": null
+      },
+      {
+       "id": "get",
+       "operation_id": "getAircraft",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/aircraft/_id"
+          ]
+         }
+        }
+       },
+       "checks_placeholder": null
+      },
+      {
+       "id": "list",
+       "operation_id": "listAircrafts",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "delete",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "get",
+       "in": [
+        404
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/aircraft/_id"
+        ]
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "fixture": "aircraft.id"
+       }
+      }
+     ]
+    },
+    "{\"id\":\"update-reflected-in-type-filter\",\"title\":\"Máy bay được cập nhật sang loại khác xuất hiện khi lọc theo loại mới\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1aircrafts~1type~1{type}/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createAircraft\",\"role\":\"setup\",\"request\":{\"body\":{\"code\":{\"generate\":\"unique\"},\"manufacturer\":\"Embraer\",\"model\":\"E190\",\"seats\":100,\"type\":\"Regional Jet\",\"range\":4000,\"cruiseSpeed\":800,\"engineType\":\"Jet\",\"inService\":true,\"lastMaintenance\":\"2024-01-01\",\"nextMaintenance\":\"2025-01-01\"}}},{\"id\":\"update\",\"operation_id\":\"updateAircraft\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/aircraft/_id\"]}},\"body\":{\"type\":\"Wide Body\"}}},{\"id\":\"filterNew\",\"operation_id\":\"getAircraftsByType\",\"role\":\"observe\",\"request\":{\"path\":{\"type\":\"Wide Body\"}}},{\"id\":\"filterOld\",\"operation_id\":\"getAircraftsByType\",\"role\":\"observe\",\"request\":{\"path\":{\"type\":\"Regional Jet\"}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"update\",\"in\":[200]},{\"kind\":\"contains\",\"step\":\"filterNew\",\"list\":\"\",\"item\":\"/_id\",\"right\":{\"response\":[\"create\",\"/aircraft/_id\"]}},{\"kind\":\"not_contains\",\"step\":\"filterOld\",\"list\":\"\",\"item\":\"/_id\",\"right\":{\"response\":[\"create\",\"/aircraft/_id\"]}]}]}"
+   ],
+   "repair": [
+    {
+     "id": "delete-removes-from-list",
+     "title": "Xóa máy bay làm máy bay đó biến mất khỏi danh sách và không lấy được nữa",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1aircrafts~1{id}/delete",
+      "quote": "Thao tác thành công"
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAircraft",
+       "role": "setup",
+       "request": {
+        "body": {
+         "code": {
+          "generate": "unique"
+         },
+         "manufacturer": "Airbus",
+         "model": "A350",
+         "seats": 300,
+         "type": "Wide Body",
+         "range": 15000,
+         "cruiseSpeed": 900,
+         "engineType": "Jet",
+         "inService": true,
+         "lastMaintenance": "2024-01-01",
+         "nextMaintenance": "2025-01-01"
+        }
+       }
+      },
+      {
+       "id": "delete",
+       "operation_id": "deleteAircraft",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/aircraft/_id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getAircraft",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/aircraft/_id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listAircrafts",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "delete",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "get",
+       "in": [
+        404
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/aircraft/_id"
+        ]
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "fixture": "aircraft.id"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "airports": {
+   "first": [
+    {
+     "id": "create-then-get-airport",
+     "title": "Sân bay vừa tạo có thể lấy theo ID với đầy đủ thông tin",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAirport",
+       "role": "setup",
+       "request": {
+        "body": {
+         "code": {
+          "generate": "unique"
+         },
+         "name": "Sân bay Test",
+         "city": "Hà Nội"
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getAirport",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/airport/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "get",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/airport/code"
+        ]
+       },
+       "right": {
+        "request": [
+         "create",
+         "/body/code"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "new-airport-in-list",
+     "title": "Sân bay mới tạo xuất hiện trong danh sách sân bay",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAirport",
+       "role": "setup",
+       "request": {
+        "body": {
+         "code": {
+          "generate": "unique"
+         },
+         "name": "Sân bay Liệt kê",
+         "city": "Đà Nẵng"
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listAirports",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "list",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "/airports",
+       "item": "/_id",
+       "right": {
+        "from": [
+         "create",
+         "/airport/_id"
+        ]
+       }
+      }
+     ]
+    },
+    "{\"id\":\"delete-removes-from-list\",\"title\":\"Sân bay đã xóa không còn trong danh sách\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createAirport\",\"role\":\"setup\",\"request\":{\"body\":{\"code\":{\"generate\":\"unique\"},\"name\":\"Sân bay Xóa\",\"city\":\"Hải Phòng\"}}},{\"id\":\"del\",\"operation_id\":\"deleteAirport\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/airport/_id\"]}}},{\"id\":\"list\",\"operation_id\":\"listAirports\",\"role\":\"observe\",\"request\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"not_contains\",\"step\":\"list\",\"list\":\"/airports\",\"item\":\"/_id\",\"right\":{\"from\":[\"create\",\"/airport/_id\"]}}]}",
+    "{\"id\":\"delete-then-get-404\",\"title\":\"Sân bay đã xóa trả về 404 khi lấy theo ID\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createAirport\",\"role\":\"setup\",\"request\":{\"body\":{\"code\":{\"generate\":\"unique\"},\"name\":\"Sân bay 404\",\"city\":\"Cần Thơ\"}}},{\"id\":\"del\",\"operation_id\":\"deleteAirport\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/airport/_id\"]}}},{\"id\":\"get\",\"operation_id\":\"getAirport\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/airport/_id\"]}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"get\",\"in\":[404]}]}",
+    {
+     "id": "update-changes-fields",
+     "title": "Cập nhật sân bay thay đổi giá trị trường được gửi và giữ nguyên trường khác",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAirport",
+       "role": "setup",
+       "request": {
+        "body": {
+         "code": {
+          "generate": "unique"
+         },
+         "name": "Tên cũ",
+         "city": "TP HCM"
+        }
+       }
+      },
+      {
+       "id": "update",
+       "operation_id": "updateAirport",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/airport/_id"
+          ]
+         }
+        },
+        "body": {
+         "name": "Tên mới"
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getAirport",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/airport/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "update",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/airport/name"
+        ]
+       },
+       "right": {
+        "literal": "Tên mới"
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/airport/city"
+        ]
+       },
+       "right": {
+        "request": [
+         "create",
+         "/body/city"
+        ]
+       }
+      }
+     ]
+    },
+    "{\"id\":\"update-empty-body-400\",\"title\":\"Cập nhật với body rỗng bị từ chối với 400\",\"evidence\":{\"level\":\"explicit\",\"pointer\":\"/paths/~1api~1airports~1{id}/put\",\"quote\":\"minProperties: 1\"},\"steps\":[{\"id\":\"update\",\"operation_id\":\"updateAirport\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport.id\"}},\"body\":{}}},\"checks\":[{\"kind\":\"status\",\"step\":\"update\",\"in\":[400]}]}",
+    {
+     "id": "create-missing-required-400",
+     "title": "Tạo sân bay thiếu trường bắt buộc bị từ chối với 400",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1airports/post",
+      "quote": "required: code, name, city"
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAirport",
+       "role": "action",
+       "request": {
+        "body": {
+         "name": "Chỉ tên"
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listAirports",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        400
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "list",
+       "list": "/airports",
+       "item": "/name",
+       "right": {
+        "literal": "Chỉ tên"
+       }
+      }
+     ]
+    },
+    {
+     "id": "update-unknown-id-404",
+     "title": "Cập nhật sân bay không tồn tại trả về 404",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1airports~1{id}/put",
+      "quote": "404: Không tìm thấy tài nguyên"
+     },
+     "steps": [
+      {
+       "id": "update",
+       "operation_id": "updateAirport",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": "000000000000000000000000"
+        },
+        "body": {
+         "name": "Không tồn tại"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "update",
+       "in": [
+        404
+       ]
+      }
+     ]
+    }
+   ],
+   "repair": [
+    {
+     "id": "new-airport-in-list",
+     "title": "Sân bay mới tạo xuất hiện trong danh sách sân bay",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAirport",
+       "role": "setup",
+       "request": {
+        "body": {
+         "code": {
+          "generate": "unique"
+         },
+         "name": "Sân bay Liệt kê",
+         "city": "Đà Nẵng"
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listAirports",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "list",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "/airports",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/airport/_id"
+        ]
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "/airports",
+       "item": "/name",
+       "right": {
+        "request": [
+         "create",
+         "/body/name"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "delete-removes-from-list",
+     "title": "Sân bay đã xóa không còn trong danh sách",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAirport",
+       "role": "setup",
+       "request": {
+        "body": {
+         "code": {
+          "generate": "unique"
+         },
+         "name": "Sân bay Xóa",
+         "city": "Hải Phòng"
+        }
+       }
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteAirport",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/airport/_id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listAirports",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "list",
+       "list": "/airports",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/airport/_id"
+        ]
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "/airports",
+       "item": "/_id",
+       "right": {
+        "fixture": "airport.id"
+       }
+      }
+     ]
+    },
+    "{\"id\":\"update-empty-body-400\",\"title\":\"Cập nhật với body rỗng bị từ chối với 400\",\"evidence\":{\"level\":\"explicit\",\"pointer\":\"/paths/~1api~1airports~1{id}/put\",\"quote\":\"minProperties: 1\"},\"steps\":[{\"id\":\"update\",\"operation_id\":\"updateAirport\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport.id\"}},\"body\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"update\",\"in\":[400]}]}",
+    {
+     "id": "create-missing-required-400",
+     "title": "Tạo sân bay thiếu trường bắt buộc bị từ chối với 400",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1airports/post",
+      "quote": "\"required\": [\"code\", \"name\", \"city\"]"
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createAirport",
+       "role": "action",
+       "request": {
+        "body": {
+         "name": "Chỉ tên"
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listAirports",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        400
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "list",
+       "list": "/airports",
+       "item": "/name",
+       "right": {
+        "literal": "Chỉ tên"
+       }
+      }
+     ]
+    },
+    {
+     "id": "update-unknown-id-404",
+     "title": "Cập nhật sân bay không tồn tại trả về 404",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1airports~1{id}/put",
+      "quote": "Không tìm thấy tài nguyên"
+     },
+     "steps": [
+      {
+       "id": "update",
+       "operation_id": "updateAirport",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": "000000000000000000000000"
+        },
+        "body": {
+         "name": "Không tồn tại"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "update",
+       "in": [
+        404
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bookings": {
+   "first": [
+    {
+     "id": "total-price-from-class-price",
+     "title": "totalPrice bằng giá hạng ghế của chuyến bay nhân với passengerCount",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1bookings/post",
+      "quote": "totalPrice được tính từ giá hạng ghế"
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "action",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 2,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          },
+          {
+           "fixture": "passenger2.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "flight",
+       "operation_id": "getFlight",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "flight.id"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "create",
+         "/booking/totalPrice"
+        ]
+       },
+       "right": {
+        "mul": [
+         {
+          "response": [
+           "flight",
+           "/flightClass/economy/price"
+          ]
+         },
+         {
+          "literal": 2
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "passenger-count-mismatch-rejected",
+     "title": "passengerIDs.length khác passengerCount thì bị từ chối",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1bookings/post",
+      "quote": "passengerIDs.length phải bằng passengerCount"
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "action",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 2,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "ok",
+       "operation_id": "createBooking",
+       "role": "observe",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        400
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "ok",
+       "in": [
+        201
+       ]
+      }
+     ]
+    },
+    {
+     "id": "update-class-recomputes-price",
+     "title": "Đổi hạng ghế sang business tính lại totalPrice theo giá business",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1bookings~1{id}/put",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "update",
+       "operation_id": "updateBooking",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/booking/_id"
+          ]
+         }
+        },
+        "body": {
+         "flightClass": "business"
+        }
+       }
+      },
+      {
+       "id": "flight",
+       "operation_id": "getFlight",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "flight.id"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "update",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "update",
+         "/booking/flightClass"
+        ]
+       },
+       "right": {
+        "literal": "business"
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "update",
+         "/booking/totalPrice"
+        ]
+       },
+       "right": {
+        "response": [
+         "flight",
+         "/flightClass/business/price"
+        ]
+       }
+      }
+     ]
+    },
+    "{\"id\":\"update-flight-changes-booking\",\"title\":\"Đổi flightID của booking cập nhật flightID và tính lại giá theo chuyến mới\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1bookings~1{id}/put\",\"quote\":\"\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createBooking\",\"role\":\"setup\",\"request\":{\"body\":{\"userID\":{\"fixture\":\"user.id\"},\"flightID\":{\"fixture\":\"flight.id\"},\"flightClass\":\"economy\",\"passengerCount\":1,\"passengerIDs\":[{\"fixture\":\"passenger.id\"}]}}},{\"id\":\"update\",\"operation_id\":\"updateBooking\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/booking/_id\"]}},\"body\":{\"flightID\":{\"fixture\":\"flight2.id\"}}},{\"id\":\"flight2\",\"operation_id\":\"getFlight\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"fixture\":\"flight2.id\"}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"update\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"update\",\"/booking/flightID\"]},\"right\":{\"fixture\":\"flight2.id\"}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"update\",\"/booking/totalPrice\"]},\"right\":{\"response\":[\"flight2\",\"/flightClass/economy/price\"]}}]}",
+    {
+     "id": "delete-removes-booking",
+     "title": "Hủy booking làm booking biến mất khỏi GET theo ID và danh sách",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1bookings~1{id}/delete",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteBooking",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/booking/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "s4",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "s4",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "from": [
+         "create",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "status",
+       "step": "s5",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "s4",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "fixture": "booking.id"
+       }
+      }
+     ]
+    },
+    {
+     "id": "user-bookings-filtered-by-user",
+     "title": "Danh sách booking của một người dùng chỉ chứa booking của người đó",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1bookings~1user~1{userID}/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listUserBookings",
+       "role": "observe",
+       "request": {
+        "path": {
+         "userID": {
+          "fixture": "user.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "listOther",
+       "operation_id": "listUserBookings",
+       "role": "observe",
+       "request": {
+        "path": {
+         "userID": {
+          "fixture": "user2.id"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "list",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "forall",
+       "step": "list",
+       "list": "",
+       "item": "/userID",
+       "op": "eq",
+       "right": {
+        "fixture": "user.id"
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "from": [
+         "create",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "status",
+       "step": "listOther",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "listOther",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "from": [
+         "create",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "listOther",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "fixture": "booking2.id"
+       }
+      }
+     ]
+    },
+    {
+     "id": "user-bookings-upcoming-past-filter",
+     "title": "type=Upcoming chỉ trả booking của chuyến bay chưa khởi hành, type=Past chỉ trả booking đã qua",
+     "evidence": {
+      "level": "hypothesis",
+      "pointer": "/paths/~1api~1bookings~1user~1{userID}/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "futureFlight",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2099-01-01T00:00:00Z",
+         "arrivalTime": "2099-01-01T02:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 10
+          },
+          "business": {
+           "price": 200,
+           "seatsAvailable": 5
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "pastFlight",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2020-01-01T00:00:00Z",
+         "arrivalTime": "2020-01-01T02:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 10
+          },
+          "business": {
+           "price": 200,
+           "seatsAvailable": 5
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Landed"
+        }
+       }
+      },
+      {
+       "id": "upcoming",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "from": [
+           "futureFlight",
+           "/flight/_id"
+          ]
+         },
+         "flightClass": "economy",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "past",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "from": [
+           "pastFlight",
+           "/flight/_id"
+          ]
+         },
+         "flightClass": "economy",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "upList",
+       "operation_id": "listUserBookings",
+       "role": "observe",
+       "request": {
+        "path": {
+         "userID": {
+          "fixture": "user.id"
+         }
+        },
+        "query": {
+         "type": "Upcoming"
+        }
+       }
+      },
+      {
+       "id": "pastList",
+       "operation_id": "listUserBookings",
+       "role": "observe",
+       "request": {
+        "path": {
+         "userID": {
+          "fixture": "user.id"
+         }
+        },
+        "query": {
+         "type": "Past"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "upList",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "upList",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "from": [
+         "upcoming",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "not_contains",
+       "step": "upList",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "from": [
+         "past",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "status",
+       "step": "pastList",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "pastList",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "from": [
+         "past",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "not_contains",
+       "step": "pastList",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "from": [
+         "upcoming",
+         "/booking/_id"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "new-booking-in-global-list",
+     "title": "Booking mới tạo xuất hiện trong danh sách booking",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1bookings/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "action",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "business",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listBookings",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "list",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "from": [
+         "create",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "fixture": "booking.id"
+       }
+      }
+     ]
+    }
+   ],
+   "repair": [
+    "{\"id\":\"delete-removes-booking\",\"title\":\"Hủy booking làm booking biến mất khỏi GET theo ID và danh sách\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1bookings~1{id}/delete\",\"quote\":\"\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createBooking\",\"role\":\"setup\",\"request\":{\"body\":{\"userID\":{\"fixture\":\"user.id\"},\"flightID\":{\"fixture\":\"flight.id\"},\"flightClass\":\"economy\",\"passengerCount\":1,\"passengerIDs\":[{\"fixture\":\"passenger.id\"}]}}},{\"id\":\"del\",\"operation_id\":\"deleteBooking\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/booking/_id\"]}}}}},{\"id\":\"after\",\"operation_id\":\"listBookings\",\"role\":\"observe\",\"request\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"not_contains\",\"step\":\"after\",\"list\":\"\",\"item\":\"/_id\",\"right\":{\"response\":[\"create\",\"/booking/_id\"]}},{\"kind\":\"status\",\"step\":\"after\",\"in\":[200]},{\"kind\":\"contains\",\"step\":\"after\",\"list\":\"\",\"item\":\"/_id\",\"right\":{\"fixture\":\"booking.id\"}}]}",
+    {
+     "id": "user-bookings-filtered-by-user",
+     "title": "Danh sách booking của một người dùng chỉ chứa booking của người đó",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1bookings~1user~1{userID}/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listUserBookings",
+       "role": "observe",
+       "request": {
+        "path": {
+         "userID": {
+          "fixture": "user.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "listOther",
+       "operation_id": "listUserBookings",
+       "role": "observe",
+       "request": {
+        "path": {
+         "userID": {
+          "fixture": "user2.id"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "list",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "forall",
+       "step": "list",
+       "list": "",
+       "item": "/userID",
+       "op": "eq",
+       "right": {
+        "fixture": "user.id"
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "status",
+       "step": "listOther",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "listOther",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "listOther",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "fixture": "booking2.id"
+       }
+      }
+     ]
+    },
+    {
+     "id": "user-bookings-upcoming-past-filter",
+     "title": "type=Upcoming chỉ trả booking của chuyến bay chưa khởi hành, type=Past chỉ trả booking đã qua",
+     "evidence": {
+      "level": "hypothesis",
+      "pointer": "/paths/~1api~1bookings~1user~1{userID}/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "futureFlight",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2099-01-01T00:00:00Z",
+         "arrivalTime": "2099-01-01T02:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 10
+          },
+          "business": {
+           "price": 200,
+           "seatsAvailable": 5
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "pastFlight",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2020-01-01T00:00:00Z",
+         "arrivalTime": "2020-01-01T02:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 10
+          },
+          "business": {
+           "price": 200,
+           "seatsAvailable": 5
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Landed"
+        }
+       }
+      },
+      {
+       "id": "upcoming",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "from": [
+           "futureFlight",
+           "/flight/_id"
+          ]
+         },
+         "flightClass": "economy",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "past",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "from": [
+           "pastFlight",
+           "/flight/_id"
+          ]
+         },
+         "flightClass": "economy",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "upList",
+       "operation_id": "listUserBookings",
+       "role": "observe",
+       "request": {
+        "path": {
+         "userID": {
+          "fixture": "user.id"
+         }
+        },
+        "query": {
+         "type": "Upcoming"
+        }
+       }
+      },
+      {
+       "id": "pastList",
+       "operation_id": "listUserBookings",
+       "role": "observe",
+       "request": {
+        "path": {
+         "userID": {
+          "fixture": "user.id"
+         }
+        },
+        "query": {
+         "type": "Past"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "upList",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "upList",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "upcoming",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "not_contains",
+       "step": "upList",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "past",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "status",
+       "step": "pastList",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "pastList",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "past",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "not_contains",
+       "step": "pastList",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "upcoming",
+         "/booking/_id"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "new-booking-in-global-list",
+     "title": "Booking mới tạo xuất hiện trong danh sách booking",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1bookings/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "action",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "business",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listBookings",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "list",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "fixture": "booking.id"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "bookings/effects": {
+   "first": [
+    "{\"id\":\"create-booking-adds-to-user-bookings\",\"title\":\"Tạo booking thêm booking vào danh sách bookings của người dùng\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1users~1{id}/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"u\",\"operation_id\":\"createUser\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"U\",\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}}},{\"id\":\"p1\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P1\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"p2\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P2\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"before\",\"operation_id\":\"getUser\",\"role\":\"setup\",\"request\":{\"path\":{\"id\":{\"from\":[\"u\",\"/user/_id\"]}}}},{\"id\":\"create\",\"operation_id\":\"createBooking\",\"role\":\"action\",\"request\":{\"body\":{\"userID\":{\"from\":[\"u\",\"/user/_id\"]},\"flightID\":{\"fixture\":\"flight.id\"},\"flightClass\":\"economy\",\"passengerCount\":2,\"passengerIDs\":[{\"from\":[\"p1\",\"/passenger/_id\"]},{\"from\":[\"p2\",\"/passenger/_id\"]}]}}},{\"id\":\"after\",\"operation_id\":\"getUser\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"from\":[\"u\",\"/user/_id\"]}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"create\",\"in\":[201]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"len\":{\"response\":[\"before\",\"/bookings\"]}},\"right\":{\"literal\":0}},{\"kind\":\"contains\",\"step\":\"after\",\"list\":\"/bookings\",\"item\":\"\",\"right\":{\"response\":[\"create\",\"/booking/_id\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"len\":{\"response\":[\"after\",\"/bookings\"]}},\"right\":{\"add\":[{\"len\":{\"response\":[\"before\",\"/bookings\"]}},{\"literal\":1}]}}]}",
+    "{\"id\":\"create-booking-total-price\",\"title\":\"totalPrice bằng giá hạng ghế của chuyến bay nhân với passengerCount\",\"evidence\":{\"level\":\"explicit\",\"pointer\":\"/paths/~1api~1bookings/post\",\"quote\":\"totalPrice được tính từ giá hạng ghế\"},\"steps\":[{\"id\":\"f\",\"operation_id\":\"createFlight\",\"role\":\"setup\",\"request\":{\"body\":{\"flightCode\":{\"generate\":\"unique\"},\"departureAirport\":{\"fixture\":\"airport.id\"},\"arrivalAirport\":{\"fixture\":\"airport2.id\"},\"departureTime\":\"2026-01-01T08:00:00Z\",\"arrivalTime\":\"2026-01-01T10:00:00Z\",\"flightClass\":{\"economy\":{\"price\":100,\"seatsAvailable\":10},\"business\":{\"price\":250,\"seatsAvailable\":5}},\"aircraft\":{\"fixture\":\"aircraft.id\"},\"flightStatus\":\"Scheduled\"}}},{\"id\":\"p1\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P1\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"p2\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P2\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"create\",\"operation_id\":\"createBooking\",\"role\":\"action\",\"request\":{\"body\":{\"userID\":{\"fixture\":\"user.id\"},\"flightID\":{\"from\":[\"f\",\"/flight/_id\"]},\"flightClass\":\"business\",\"passengerCount\":2,\"passengerIDs\":[{\"from\":[\"p1\",\"/passenger/_id\"]},{\"from\":[\"p2\",\"/passenger/_id\"]}]}}],\"checks\":[{\"kind\":\"status\",\"step\":\"create\",\"in\":[201]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"create\",\"/booking/totalPrice\"]},\"right\":{\"mul\":[{\"response\":[\"f\",\"/flight/flightClass/business/price\"]},{\"request\":[\"create\",\"/body/passengerCount\"]}]}}]}",
+    "{\"id\":\"create-booking-reduces-flight-seats\",\"title\":\"Tạo booking giảm seatsAvailable của hạng ghế trên chuyến bay đúng bằng passengerCount\",\"evidence\":{\"level\":\"hypothesis\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"f\",\"operation_id\":\"createFlight\",\"role\":\"setup\",\"request\":{\"body\":{\"flightCode\":{\"generate\":\"unique\"},\"departureAirport\":{\"fixture\":\"airport.id\"},\"arrivalAirport\":{\"fixture\":\"airport2.id\"},\"departureTime\":\"2026-01-01T08:00:00Z\",\"arrivalTime\":\"2026-01-01T10:00:00Z\",\"flightClass\":{\"economy\":{\"price\":100,\"seatsAvailable\":10},\"business\":{\"price\":250,\"seatsAvailable\":5}},\"aircraft\":{\"fixture\":\"aircraft.id\"},\"flightStatus\":\"Scheduled\"}}},{\"id\":\"p1\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P1\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"p2\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P2\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"create\",\"operation_id\":\"createBooking\",\"role\":\"action\",\"request\":{\"body\":{\"userID\":{\"fixture\":\"user.id\"},\"flightID\":{\"from\":[\"f\",\"/flight/_id\"]},\"flightClass\":\"economy\",\"passengerCount\":2,\"passengerIDs\":[{\"from\":[\"p1\",\"/passenger/_id\"]},{\"from\":[\"p2\",\"/passenger/_id\"]}]}}},{\"id\":\"after\",\"operation_id\":\"getFlight\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"from\":[\"f\",\"/flight/_id\"]}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"create\",\"in\":[201]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/flightClass/economy/seatsAvailable\"]},\"right\":{\"sub\":[{\"response\":[\"f\",\"/flight/flightClass/economy/seatsAvailable\"]},{\"literal\":2}]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/flightClass/business/seatsAvailable\"]},\"right\":{\"response\":[\"f\",\"/flight/flightClass/business/seatsAvailable\"]}}]}",
+    "{\"id\":\"delete-booking-restores-flight-seats\",\"title\":\"Hủy booking hoàn lại seatsAvailable của hạng ghế trên chuyến bay\",\"evidence\":{\"level\":\"hypothesis\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"f\",\"operation_id\":\"createFlight\",\"role\":\"setup\",\"request\":{\"body\":{\"flightCode\":{\"generate\":\"unique\"},\"departureAirport\":{\"fixture\":\"airport.id\"},\"arrivalAirport\":{\"fixture\":\"airport2.id\"},\"departureTime\":\"2026-01-01T08:00:00Z\",\"arrivalTime\":\"2026-01-01T10:00:00Z\",\"flightClass\":{\"economy\":{\"price\":100,\"seatsAvailable\":10},\"business\":{\"price\":250,\"seatsAvailable\":5}},\"aircraft\":{\"fixture\":\"aircraft.id\"},\"flightStatus\":\"Scheduled\"}}},{\"id\":\"p1\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P1\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"p2\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P2\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"create\",\"operation_id\":\"createBooking\",\"role\":\"setup\",\"request\":{\"body\":{\"userID\":{\"fixture\":\"user.id\"},\"flightID\":{\"from\":[\"f\",\"/flight/_id\"]},\"flightClass\":\"economy\",\"passengerCount\":2,\"passengerIDs\":[{\"from\":[\"p1\",\"/passenger/_id\"]},{\"from\":[\"p2\",\"/passenger/_id\"]}]}}},{\"id\":\"del\",\"operation_id\":\"deleteBooking\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/booking/_id\"]}}}},{\"id\":\"after\",\"operation_id\":\"getFlight\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"from\":[\"f\",\"/flight/_id\"]}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/flightClass/economy/seatsAvailable\"]},\"right\":{\"response\":[\"f\",\"/flight/flightClass/economy/seatsAvailable\"]}}]}",
+    "{\"id\":\"delete-booking-removes-from-user-bookings\",\"title\":\"Hủy booking xóa booking khỏi danh sách bookings của người dùng\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1users~1{id}/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"u\",\"operation_id\":\"createUser\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"U\",\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}}},{\"id\":\"p1\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P1\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"p2\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P2\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"create\",\"operation_id\":\"createBooking\",\"role\":\"setup\",\"request\":{\"body\":{\"userID\":{\"from\":[\"u\",\"/user/_id\"]},\"flightID\":{\"fixture\":\"flight.id\"},\"flightClass\":\"economy\",\"passengerCount\":2,\"passengerIDs\":[{\"from\":[\"p1\",\"/passenger/_id\"]},{\"from\":[\"p2\",\"/passenger/_id\"]}]}}},{\"id\":\"del\",\"operation_id\":\"deleteBooking\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/booking/_id\"]}}}},{\"id\":\"after\",\"operation_id\":\"getUser\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"from\":[\"u\",\"/user/_id\"]}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"not_contains\",\"step\":\"after\",\"list\":\"/bookings\",\"item\":\"\",\"right\":{\"response\":[\"create\",\"/booking/_id\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"len\":{\"response\":[\"after\",\"/bookings\"]}},\"right\":{\"literal\":0}}]}",
+    "{\"id\":\"update-booking-flight-moves-seats\",\"title\":\"Đổi chuyến bay của booking hoàn ghế chuyến cũ và giữ ghế chuyến mới đúng passengerCount\",\"evidence\":{\"level\":\"hypothesis\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"f1\",\"operation_id\":\"createFlight\",\"role\":\"setup\",\"request\":{\"body\":{\"flightCode\":{\"generate\":\"unique\"},\"departureAirport\":{\"fixture\":\"airport.id\"},\"arrivalAirport\":{\"fixture\":\"airport2.id\"},\"departureTime\":\"2026-01-01T08:00:00Z\",\"arrivalTime\":\"2026-01-01T10:00:00Z\",\"flightClass\":{\"economy\":{\"price\":100,\"seatsAvailable\":10},\"business\":{\"price\":250,\"seatsAvailable\":5}},\"aircraft\":{\"fixture\":\"aircraft.id\"},\"flightStatus\":\"Scheduled\"}}},{\"id\":\"f2\",\"operation_id\":\"createFlight\",\"role\":\"setup\",\"request\":{\"body\":{\"flightCode\":{\"generate\":\"unique\"},\"departureAirport\":{\"fixture\":\"airport2.id\"},\"arrivalAirport\":{\"fixture\":\"airport.id\"},\"departureTime\":\"2026-01-02T08:00:00Z\",\"arrivalTime\":\"2026-01-02T10:00:00Z\",\"flightClass\":{\"economy\":{\"price\":120,\"seatsAvailable\":10},\"business\":{\"price\":300,\"seatsAvailable\":5}},\"aircraft\":{\"fixture\":\"aircraft2.id\"},\"flightStatus\":\"Scheduled\"}}},{\"id\":\"p1\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P1\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"p2\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":\"P2\",\"email\":{\"generate\":\"email\"}}}},{\"id\":\"create\",\"operation_id\":\"createBooking\",\"role\":\"setup\",\"request\":{\"body\":{\"userID\":{\"fixture\":\"user.id\"},\"flightID\":{\"from\":[\"f1\",\"/flight/_id\"]},\"flightClass\":\"economy\",\"passengerCount\":2,\"passengerIDs\":[{\"from\":[\"p1\",\"/passenger/_id\"]},{\"from\":[\"p2\",\"/passenger/_id\"]}]}}},{\"id\":\"upd\",\"operation_id\":\"updateBooking\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/booking/_id\"]}},\"body\":{\"flightID\":{\"from\":[\"f2\",\"/flight/_id\"]}}}},{\"id\":\"after1\",\"operation_id\":\"getFlight\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"from\":[\"f1\",\"/flight/_id\"]}}}},{\"id\":\"after2\",\"operation_id\":\"getFlight\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"from\":[\"f2\",\"/flight/_id\"]}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"upd\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after1\",\"/flightClass/economy/seatsAvailable\"]},\"right\":{\"response\":[\"f1\",\"/flight/flightClass/economy/seatsAvailable\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after2\",\"/flightClass/economy/seatsAvailable\"]},\"right\":{\"sub\":[{\"response\":[\"f2\",\"/flight/flightClass/economy/seatsAvailable\"]},{\"literal\":2}]}}]}",
+    {
+     "id": "update-booking-class-recomputes-price",
+     "title": "Đổi hạng ghế tính lại totalPrice theo giá hạng ghế mới của chuyến bay",
+     "evidence": {
+      "level": "hypothesis",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "f",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2026-01-01T08:00:00Z",
+         "arrivalTime": "2026-01-01T10:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 10
+          },
+          "business": {
+           "price": 250,
+           "seatsAvailable": 5
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "p1",
+       "operation_id": "createPassenger",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": "P1",
+         "email": {
+          "generate": "email"
+         }
+        }
+       }
+      },
+      {
+       "id": "p2",
+       "operation_id": "createPassenger",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": "P2",
+         "email": {
+          "generate": "email"
+         }
+        }
+       }
+      },
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "from": [
+           "f",
+           "/flight/_id"
+          ]
+         },
+         "flightClass": "economy",
+         "passengerCount": 2,
+         "passengerIDs": [
+          {
+           "from": [
+            "p1",
+            "/passenger/_id"
+           ]
+          },
+          {
+           "from": [
+            "p2",
+            "/passenger/_id"
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "upd",
+       "operation_id": "updateBooking",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/booking/_id"
+          ]
+         }
+        },
+        "body": {
+         "flightClass": "business"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "upd",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "upd",
+         "/booking/totalPrice"
+        ]
+       },
+       "right": {
+        "mul": [
+         {
+          "response": [
+           "f",
+           "/flight/flightClass/business/price"
+          ]
+         },
+         {
+          "response": [
+           "create",
+           "/booking/passengerCount"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "update-booking-keeps-user-and-passengers",
+     "title": "Đổi chuyến bay hoặc hạng ghế không thay đổi userID, passengers và passengerCount của booking",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1bookings~1{id}/put",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "p1",
+       "operation_id": "createPassenger",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": "P1",
+         "email": {
+          "generate": "email"
+         }
+        }
+       }
+      },
+      {
+       "id": "p2",
+       "operation_id": "createPassenger",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": "P2",
+         "email": {
+          "generate": "email"
+         }
+        }
+       }
+      },
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "fixture": "user.id"
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 2,
+         "passengerIDs": [
+          {
+           "from": [
+            "p1",
+            "/passenger/_id"
+           ]
+          },
+          {
+           "from": [
+            "p2",
+            "/passenger/_id"
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "upd",
+       "operation_id": "updateBooking",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/booking/_id"
+          ]
+         }
+        },
+        "body": {
+         "flightClass": "business"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "upd",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "upd",
+         "/booking/userID"
+        ]
+       },
+       "right": {
+        "response": [
+         "create",
+         "/booking/userID"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "upd",
+         "/booking/passengerCount"
+        ]
+       },
+       "right": {
+        "response": [
+         "create",
+         "/booking/passengerCount"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "len": {
+         "response": [
+          "upd",
+          "/booking/passengers"
+         ]
+        }
+       },
+       "right": {
+        "len": {
+         "response": [
+          "create",
+          "/booking/passengers"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "content": {
+   "first": [
+    {
+     "id": "delete-content-removes-from-list",
+     "title": "Nội dung đã xóa không còn xuất hiện trong danh sách nội dung",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1content~1{id}/delete",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createContent",
+       "role": "setup",
+       "request": {
+        "body": {
+         "title": {
+          "generate": "unique"
+         },
+         "description": "mô tả",
+         "image": "img.png",
+         "contentType": "News"
+        }
+       }
+      },
+      {
+       "id": "list1",
+       "operation_id": "listContent",
+       "role": "setup",
+       "request": {}
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteContent",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/_id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "list2",
+       "operation_id": "listContent",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "list1",
+       "list": "",
+       "item": "/title",
+       "right": {
+        "request": [
+         "create",
+         "/body/title"
+        ]
+       }
+      },
+      {
+       "kind": "not_contains",
+       "step": "list2",
+       "list": "",
+       "item": "/title",
+       "right": {
+        "request": [
+         "create",
+         "/body/title"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "get-content-404-after-delete",
+     "title": "Nội dung đã xóa trả về 404 khi lấy theo ID",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1content~1{id}/delete",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createContent",
+       "role": "setup",
+       "request": {
+        "body": {
+         "title": {
+          "generate": "unique"
+         },
+         "description": "d",
+         "image": "i",
+         "contentType": "Alerts"
+        }
+       }
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteContent",
+       "role": "setup",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/_id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getContent",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "get",
+       "in": [
+        404
+       ]
+      }
+     ]
+    },
+    {
+     "id": "update-content-changes-fields",
+     "title": "Cập nhật nội dung thay đổi giá trị các trường khi đọc lại",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1content~1{id}/put",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createContent",
+       "role": "setup",
+       "request": {
+        "body": {
+         "title": {
+          "generate": "unique"
+         },
+         "description": "cũ",
+         "image": "a.png",
+         "contentType": "News"
+        }
+       }
+      },
+      {
+       "id": "upd",
+       "operation_id": "updateContent",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/_id"
+          ]
+         }
+        },
+        "body": {
+         "description": "mới",
+         "isActive": false
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getContent",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "upd",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/description"
+        ]
+       },
+       "right": {
+        "literal": "mới"
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/isActive"
+        ]
+       },
+       "right": {
+        "literal": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "create-content-appears-in-list",
+     "title": "Nội dung mới tạo xuất hiện trong danh sách nội dung",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1content/post",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createContent",
+       "role": "action",
+       "request": {
+        "body": {
+         "title": {
+          "generate": "unique"
+         },
+         "description": "mô tả",
+         "image": "img.png",
+         "contentType": "Promotions"
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listContent",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/title",
+       "right": {
+        "request": [
+         "create",
+         "/body/title"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "create-content-default-active",
+     "title": "Nội dung tạo không có isActive có trạng thái mặc định khi đọc lại",
+     "evidence": {
+      "level": "hypothesis",
+      "pointer": "/paths/~1api~1content/post",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createContent",
+       "role": "action",
+       "request": {
+        "body": {
+         "title": {
+          "generate": "unique"
+         },
+         "description": "d",
+         "image": "i",
+         "contentType": "Introduction"
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getContent",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "exists",
+       "step": "get",
+       "pointer": "/isActive"
+      }
+     ]
+    },
+    {
+     "id": "update-content-404-unknown-id",
+     "title": "Cập nhật nội dung không tồn tại trả về 404",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1content~1{id}/put",
+      "quote": "404: Không tìm thấy tài nguyên"
+     },
+     "steps": [
+      {
+       "id": "upd",
+       "operation_id": "updateContent",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": "000000000000000000000000"
+        },
+        "body": {
+         "title": "x"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "upd",
+       "in": [
+        404
+       ]
+      }
+     ]
+    },
+    {
+     "id": "delete-content-404-unknown-id",
+     "title": "Xóa nội dung không tồn tại trả về 404",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1content~1{id}/delete",
+      "quote": "404: Không tìm thấy tài nguyên"
+     },
+     "steps": [
+      {
+       "id": "del",
+       "operation_id": "deleteContent",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": "000000000000000000000000"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        404
+       ]
+      }
+     ]
+    },
+    {
+     "id": "update-content-type-changes-value",
+     "title": "Cập nhật contentType thay đổi loại nội dung khi đọc lại",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1content~1{id}/put",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createContent",
+       "role": "setup",
+       "request": {
+        "body": {
+         "title": {
+          "generate": "unique"
+         },
+         "description": "d",
+         "image": "i",
+         "contentType": "News"
+        }
+       }
+      },
+      {
+       "id": "upd",
+       "operation_id": "updateContent",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/_id"
+          ]
+         }
+        },
+        "body": {
+         "contentType": "Alerts"
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getContent",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "upd",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/contentType"
+        ]
+       },
+       "right": {
+        "literal": "Alerts"
+       }
+      }
+     ]
+    }
+   ],
+   "repair": [
+    {
+     "id": "update-content-404-unknown-id",
+     "title": "Cập nhật nội dung không tồn tại trả về 404",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1content~1{id}/put",
+      "quote": "Không tìm thấy tài nguyên"
+     },
+     "steps": [
+      {
+       "id": "upd",
+       "operation_id": "updateContent",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": "000000000000000000000000"
+        },
+        "body": {
+         "title": "x"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "upd",
+       "in": [
+        404
+       ]
+      }
+     ]
+    },
+    {
+     "id": "delete-content-404-unknown-id",
+     "title": "Xóa nội dung không tồn tại trả về 404",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1content~1{id}/delete",
+      "quote": "Không tìm thấy tài nguyên"
+     },
+     "steps": [
+      {
+       "id": "del",
+       "operation_id": "deleteContent",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": "000000000000000000000000"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        404
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "files": {
+   "first": [
+    {
+     "id": "delete-removes-file-from-list",
+     "title": "Xóa file theo ID thì file không còn xuất hiện trong danh sách",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1files~1{id}~1delete",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "list",
+       "operation_id": "listFiles",
+       "role": "setup",
+       "request": {}
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteFile",
+       "role": "action",
+       "request": {
+        "path": {
+         "identifier": {
+          "from": [
+           "list",
+           "/0/id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "list2",
+       "list": "/items",
+       "item": "/id",
+       "right": {
+        "from": [
+         "list",
+         "/0/id"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "delete-by-id-not-filename",
+     "title": "DELETE nhận MongoDB file ID, không nhận filename",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1files~1{identifier}/delete",
+      "quote": "GET nhận filename; DELETE nhận MongoDB file ID."
+     },
+     "steps": [
+      {
+       "id": "get",
+       "operation_id": "getFile",
+       "role": "setup",
+       "request": {
+        "path": {
+         "identifier": {
+          "fixture": "flight.id"
+         }
+        }
+       }
+      }
+     ],
+     "checks": []
+    },
+    {
+     "id": "get-by-filename-after-delete-404",
+     "title": "Sau khi xóa, GET theo filename trả về 404",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1files~1{identifier}/delete",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "get",
+       "operation_id": "getFile",
+       "role": "setup",
+       "request": {
+        "path": {
+         "identifier": {
+          "fixture": "flight.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteFile",
+       "role": "action",
+       "request": {
+        "path": {
+         "identifier": {
+          "from": [
+           "get",
+           "/id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "get2",
+       "in": [
+        404
+       ]
+      }
+     ]
+    },
+    {
+     "id": "image-404-after-delete",
+     "title": "Ảnh bị xóa không tải được nội dung",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1files~1image~1{filename}/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "get",
+       "operation_id": "getFile",
+       "role": "setup",
+       "request": {
+        "path": {
+         "identifier": {
+          "fixture": "flight.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteFile",
+       "role": "action",
+       "request": {
+        "path": {
+         "identifier": {
+          "from": [
+           "get",
+           "/id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "img",
+       "in": [
+        404
+       ]
+      }
+     ]
+    },
+    {
+     "id": "get-unknown-filename-404",
+     "title": "GET file với filename không tồn tại trả về 404",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1files~1{identifier}/get",
+      "quote": "Không tìm thấy tài nguyên"
+     },
+     "steps": [
+      {
+       "id": "get",
+       "operation_id": "getFile",
+       "role": "action",
+       "request": {
+        "path": {
+         "identifier": {
+          "generate": "unique"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "get",
+       "in": [
+        404
+       ]
+      }
+     ]
+    },
+    {
+     "id": "delete-unknown-id-404",
+     "title": "DELETE với ID không tồn tại trả về 404",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1files~1{identifier}/delete",
+      "quote": "Không tìm thấy tài nguyên"
+     },
+     "steps": [
+      {
+       "id": "del",
+       "operation_id": "deleteFile",
+       "role": "action",
+       "request": {
+        "path": {
+         "identifier": {
+          "generate": "object_id"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        404
+       ]
+      }
+     ]
+    },
+    {
+     "id": "image-unknown-404",
+     "title": "Tải ảnh với filename không tồn tại trả về 404",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1files~1image~1{filename}/get",
+      "quote": "Không tìm thấy tài nguyên"
+     },
+     "steps": [
+      {
+       "id": "img",
+       "operation_id": "getImage",
+       "role": "action",
+       "request": {
+        "path": {
+         "filename": {
+          "generate": "unique"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "img",
+       "in": [
+        404
+       ]
+      }
+     ]
+    },
+    {
+     "id": "delete-returns-message",
+     "title": "Xóa file thành công trả về thông báo",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1files~1{identifier}/delete",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "get",
+       "operation_id": "getFile",
+       "role": "setup",
+       "request": {
+        "path": {
+         "identifier": {
+          "fixture": "flight.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteFile",
+       "role": "action",
+       "request": {
+        "path": {
+         "identifier": {
+          "from": [
+           "get",
+           "/id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "exists",
+       "step": "del",
+       "pointer": "/message"
+      }
+     ]
+    }
+   ],
+   "repair": [
+    {
+     "id": "delete-removes-file-from-list",
+     "title": "Xóa file theo ID thì file không còn xuất hiện trong danh sách",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1files~1{identifier}/delete",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "list",
+       "operation_id": "listFiles",
+       "role": "setup",
+       "request": {}
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteFile",
+       "role": "action",
+       "request": {
+        "path": {
+         "identifier": {
+          "from": [
+           "list",
+           "/0/id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "list2",
+       "operation_id": "listFiles",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "list2",
+       "list": "",
+       "item": "/id",
+       "right": {
+        "response": [
+         "list",
+         "/0/id"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "gt",
+       "left": {
+        "len": {
+         "response": [
+          "list",
+          ""
+         ]
+        }
+       },
+       "right": {
+        "literal": 0
+       }
+      }
+     ]
+    },
+    "{\"id\":\"delete-by-id-not-filename\",\"title\":\"DELETE nhận MongoDB file ID, không nhận filename\",\"evidence\":{\"level\":\"explicit\",\"pointer\":\"/paths/~1api~1files~1{identifier}/delete\",\"quote\":\"GET nhận filename; DELETE nhận MongoDB file ID.\"},\"steps\":[{\"id\":\"get\",\"operation_id\":\"getFile\",\"role\":\"setup\",\"request\":{\"path\":{\"identifier\":{\"fixture\":\"flight.id\"}}},{\"id\":\"del\",\"operation_id\":\"deleteFile\",\"role\":\"action\",\"request\":{\"path\":{\"identifier\":{\"from\":[\"get\",\"/id\"]}}}},{\"id\":\"get2\",\"operation_id\":\"getFile\",\"role\":\"observe\",\"request\":{\"path\":{\"identifier\":{\"fixture\":\"flight.id\"}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"status\",\"step\":\"get2\",\"in\":[404]}]}",
+    "{\"id\":\"get-by-filename-after-delete-404\",\"title\":\"Sau khi xóa, GET theo filename trả về 404\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1files~1{identifier}/delete\",\"quote\":\"\"},\"steps\":[{\"id\":\"get\",\"operation_id\":\"getFile\",\"role\":\"setup\",\"request\":{\"path\":{\"identifier\":{\"fixture\":\"flight.id\"}}},{\"id\":\"del\",\"operation_id\":\"deleteFile\",\"role\":\"action\",\"request\":{\"path\":{\"identifier\":{\"from\":[\"get\",\"/id\"]}}}},{\"id\":\"get2\",\"operation_id\":\"getFile\",\"role\":\"observe\",\"request\":{\"path\":{\"identifier\":{\"fixture\":\"flight.id\"}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"status\",\"step\":\"get2\",\"in\":[404]}]}",
+    "{\"id\":\"image-404-after-delete\",\"title\":\"Ảnh bị xóa không tải được nội dung\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1files~1image~1{filename}/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"get\",\"operation_id\":\"getFile\",\"role\":\"setup\",\"request\":{\"path\":{\"identifier\":{\"fixture\":\"flight.id\"}}},{\"id\":\"del\",\"operation_id\":\"deleteFile\",\"role\":\"action\",\"request\":{\"path\":{\"identifier\":{\"from\":[\"get\",\"/id\"]}}}},{\"id\":\"img\",\"operation_id\":\"getImage\",\"role\":\"observe\",\"request\":{\"path\":{\"filename\":{\"fixture\":\"flight.id\"}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"status\",\"step\":\"img\",\"in\":[404]}]}]}"
+   ]
+  },
+  "flights": {
+   "first": [
+    {
+     "id": "arrival-after-departure",
+     "title": "Tạo chuyến bay với arrivalTime trước departureTime bị từ chối",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1flights/post",
+      "quote": "arrivalTime phải sau departureTime."
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createFlight",
+       "role": "action",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2025-06-02T10:00:00Z",
+         "arrivalTime": "2025-06-02T08:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 50
+          },
+          "business": {
+           "price": 300,
+           "seatsAvailable": 10
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listFlights",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        400
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "list",
+       "list": "",
+       "item": "/flightCode",
+       "right": {
+        "request": [
+         "create",
+         "/body/flightCode"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "flight-lookup-by-code",
+     "title": "Chuyến bay tạo xong có thể tra bằng mã chuyến bay",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1flights~1code~1{code}/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2025-06-02T10:00:00Z",
+         "arrivalTime": "2025-06-02T14:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 50
+          },
+          "business": {
+           "price": 300,
+           "seatsAvailable": 10
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "bycode",
+       "operation_id": "getFlightByCode",
+       "role": "observe",
+       "request": {
+        "path": {
+         "code": {
+          "request": [
+           "create",
+           "/body/flightCode"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "bycode",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "bycode",
+         "/flightCode"
+        ]
+       },
+       "right": {
+        "request": [
+         "create",
+         "/body/flightCode"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "delete-removes-flight",
+     "title": "Chuyến bay đã xóa không còn trong danh sách và tra theo mã trả 404",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1flights~1{id}/delete",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2025-06-02T10:00:00Z",
+         "arrivalTime": "2025-06-02T14:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 50
+          },
+          "business": {
+           "price": 300,
+           "seatsAvailable": 10
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteFlight",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/flight/_id"
+          ]
+         }
+        },
+        "query": {},
+        "body": {}
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getFlight",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/flight/_id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "bycode",
+       "operation_id": "getFlightByCode",
+       "role": "observe",
+       "request": {
+        "path": {
+         "code": {
+          "request": [
+           "create",
+           "/body/flightCode"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "get",
+       "in": [
+        404
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "bycode",
+       "in": [
+        404
+       ]
+      }
+     ]
+    },
+    {
+     "id": "update-changes-status",
+     "title": "Cập nhật flightStatus được phản ánh khi đọc lại chuyến bay",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1flights~1{id}/put",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "upd",
+       "operation_id": "updateFlight",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "flight.id"
+         }
+        },
+        "body": {
+         "flightStatus": "Delayed"
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getFlight",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "flight.id"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "upd",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/flightStatus"
+        ]
+       },
+       "right": {
+        "literal": "Delayed"
+       }
+      }
+     ]
+    },
+    {
+     "id": "search-by-city",
+     "title": "Tìm chuyến bay theo thành phố đi và thành phố đến trả đúng chuyến bay nối hai thành phố đó",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1flights~1search/post",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2025-06-02T10:00:00Z",
+         "arrivalTime": "2025-06-02T14:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 50
+          },
+          "business": {
+           "price": 300,
+           "seatsAvailable": 10
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "search",
+       "operation_id": "searchFlights",
+       "role": "observe",
+       "request": {
+        "body": {
+         "departureCity": {
+          "fixture": "airport.id"
+         },
+         "destinationCity": {
+          "fixture": "airport2.id"
+         },
+         "departureDate": "2025-06-02",
+         "passengerCount": 1
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "search",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "gt",
+       "left": {
+        "len": {
+         "response": [
+          "search",
+          ""
+         ]
+        }
+       },
+       "right": {
+        "literal": 0
+       }
+      }
+     ]
+    },
+    {
+     "id": "search-passenger-count-filter",
+     "title": "Tìm chuyến bay với số khách vượt số ghế trống không trả chuyến bay đó",
+     "evidence": {
+      "level": "hypothesis",
+      "pointer": "/paths/~1api~1flights~1search/post",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2025-06-02T10:00:00Z",
+         "arrivalTime": "2025-06-02T14:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 2
+          },
+          "business": {
+           "price": 300,
+           "seatsAvailable": 1
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "searchok",
+       "operation_id": "searchFlights",
+       "role": "setup",
+       "request": {
+        "body": {
+         "departureCity": {
+          "fixture": "airport.id"
+         },
+         "destinationCity": {
+          "fixture": "airport2.id"
+         },
+         "departureDate": "2025-06-02",
+         "passengerCount": 2
+        }
+       }
+      },
+      {
+       "id": "searchtoomany",
+       "operation_id": "searchFlights",
+       "role": "observe",
+       "request": {
+        "body": {
+         "departureCity": {
+          "fixture": "airport.id"
+         },
+         "destinationCity": {
+          "fixture": "airport2.id"
+         },
+         "departureDate": "2025-06-02",
+         "passengerCount": 3
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "searchok",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "gt",
+       "left": {
+        "len": {
+         "response": [
+          "searchok",
+          ""
+         ]
+        }
+       },
+       "right": {
+        "literal": 0
+       }
+      },
+      {
+       "kind": "status",
+       "step": "searchtoomany",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "len": {
+         "response": [
+          "searchtoomany",
+          ""
+         ]
+        }
+       },
+       "right": {
+        "literal": 0
+       }
+      }
+     ]
+    },
+    {
+     "id": "flight-duration-computed",
+     "title": "flightDuration được tính từ arrivalTime trừ departureTime",
+     "evidence": {
+      "level": "hypothesis",
+      "pointer": "/paths/~1api~1flights/post",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createFlight",
+       "role": "action",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2025-06-02T10:00:00Z",
+         "arrivalTime": "2025-06-02T13:30:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 50
+          },
+          "business": {
+           "price": 300,
+           "seatsAvailable": 10
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "exists",
+       "step": "create",
+       "pointer": "/flight/flightDuration"
+      }
+     ]
+    },
+    {
+     "id": "update-arrival-before-departure-rejected",
+     "title": "Cập nhật arrivalTime trước departureTime bị từ chối",
+     "evidence": {
+      "level": "hypothesis",
+      "pointer": "/paths/~1api~1flights~1{id}/put",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "upd",
+       "operation_id": "updateFlight",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "flight.id"
+         }
+        },
+        "body": {
+         "departureTime": "2025-06-02T10:00:00Z",
+         "arrivalTime": "2025-06-02T09:00:00Z"
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getFlight",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "flight.id"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "upd",
+       "in": [
+        400,
+        500
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "ne",
+       "left": {
+        "response": [
+         "get",
+         "/arrivalTime"
+        ]
+       },
+       "right": {
+        "literal": "2025-06-02T09:00:00Z"
+       }
+      }
+     ]
+    }
+   ],
+   "repair": [
+    {
+     "id": "delete-removes-flight",
+     "title": "Chuyến bay đã xóa không còn trong danh sách và tra theo mã trả 404",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1flights~1{id}/delete",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2025-06-02T10:00:00Z",
+         "arrivalTime": "2025-06-02T14:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 50
+          },
+          "business": {
+           "price": 300,
+           "seatsAvailable": 10
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteFlight",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/flight/_id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getFlight",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/flight/_id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "bycode",
+       "operation_id": "getFlightByCode",
+       "role": "observe",
+       "request": {
+        "path": {
+         "code": {
+          "request": [
+           "create",
+           "/body/flightCode"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "get",
+       "in": [
+        404
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "bycode",
+       "in": [
+        404
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "flights/effects": {
+   "first": [
+    {
+     "id": "create-flight-keeps-aircraft-unchanged",
+     "title": "Tạo chuyến bay không làm thay đổi thông tin máy bay",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "before",
+       "operation_id": "getAircraft",
+       "role": "setup",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "aircraft.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "create",
+       "operation_id": "createFlight",
+       "role": "action",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2026-01-01T08:00:00Z",
+         "arrivalTime": "2026-01-01T10:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 5
+          },
+          "business": {
+           "price": 200,
+           "seatsAvailable": 3
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "after",
+       "operation_id": "getAircraft",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "aircraft.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "cleanup",
+       "operation_id": "deleteFlight",
+       "role": "setup",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/flight/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/seats"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/seats"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/code"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/code"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/inService"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/inService"
+        ]
+       }
+      }
+     ]
+    },
+    "{\"id\":\"create-flight-keeps-airports-unchanged\",\"title\":\"Tạo chuyến bay không làm thay đổi sân bay đi và đến\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"before\",\"operation_id\":\"getAirport\",\"role\":\"setup\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport.id\"}}},{\"id\":\"before2\",\"operation_id\":\"getAirport\",\"role\":\"setup\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport2.id\"}}},{\"id\":\"create\",\"operation_id\":\"createFlight\",\"role\":\"action\",\"request\":{\"body\":{\"flightCode\":{\"generate\":\"unique\"},\"departureAirport\":{\"fixture\":\"airport.id\"},\"arrivalAirport\":{\"fixture\":\"airport2.id\"},\"departureTime\":\"2026-01-01T08:00:00Z\",\"arrivalTime\":\"2026-01-01T10:00:00Z\",\"flightClass\":{\"economy\":{\"price\":100,\"seatsAvailable\":5},\"business\":{\"price\":200,\"seatsAvailable\":3}},\"aircraft\":{\"fixture\":\"aircraft.id\"},\"flightStatus\":\"Scheduled\"}}},{\"id\":\"after\",\"operation_id\":\"getAirport\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport.id\"}}},{\"id\":\"after2\",\"operation_id\":\"getAirport\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport2.id\"}}},{\"id\":\"cleanup\",\"operation_id\":\"deleteFlight\",\"role\":\"setup\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/flight/_id\"]}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"create\",\"in\":[201]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/airport/code\"]},\"right\":{\"response\":[\"before\",\"/airport/code\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after2\",\"/airport/city\"]},\"right\":{\"response\":[\"before2\",\"/airport/city\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after2\",\"/airport/name\"]},\"right\":{\"response\":[\"before2\",\"/airport/name\"]}}]}",
+    "{\"id\":\"update-flight-keeps-aircraft-unchanged\",\"title\":\"Cập nhật chuyến bay không làm thay đổi máy bay\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"before\",\"operation_id\":\"getAircraft\",\"role\":\"setup\",\"request\":{\"path\":{\"id\":{\"fixture\":\"aircraft.id\"}}}},{\"id\":\"update\",\"operation_id\":\"updateFlight\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"fixture\":\"flight.id\"}},\"body\":{\"flightStatus\":\"Delayed\"}}},{\"id\":\"after\",\"operation_id\":\"getAircraft\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"fixture\":\"aircraft.id\"}}}},{\"id\":\"restore\",\"operation_id\":\"updateFlight\",\"role\":\"setup\",\"request\":{\"path\":{\"id\":{\"fixture\":\"flight.id\"}},\"body\":{\"flightStatus\":\"Scheduled\"}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"update\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/seats\"]},\"right\":{\"response[\"before\",\"/seats\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/inService\"]},\"right\":{\"response[\"before\",\"/inService\"]}}]}",
+    "{\"id\":\"update-flight-keeps-airports-unchanged\",\"title\":\"Cập nhật chuyến bay không làm thay đổi sân bay\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"before\",\"operation_id\":\"getAirport\",\"role\":\"setup\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport.id\"}}},{\"id\":\"update\",\"operation_id\":\"updateFlight\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"fixture\":\"flight.id\"}},\"body\":{\"flightClass\":{\"economy\":{\"price\":150,\"seatsAvailable\":10},\"business\":{\"price\":250,\"seatsAvailable\":4}}}}},{\"id\":\"after\",\"operation_id\":\"getAirport\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport.id\"}}}},{\"id\":\"restore\",\"operation_id\":\"updateFlight\",\"role\":\"setup\",\"request\":{\"path\":{\"id\":{\"fixture\":\"flight.id\"}},\"body\":{\"flightClass\":{\"economy\":{\"price\":100,\"seatsAvailable\":5},\"business\":{\"price\":200,\"seatsAvailable\":3}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"update\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response[\"after\",\"/airport/code\"]},\"right\":{\"response\":[\"before\",\"/airport/code\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/airport/city\"]},\"right\":{\"response[\"before\",\"/airport/city\"]}}]}",
+    "{\"id\":\"delete-flight-keeps-aircraft-unchanged\",\"title\":\"Xóa chuyến bay không làm thay đổi máy bay được tham chiếu\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createFlight\",\"role\":\"setup\",\"request\":{\"body\":{\"flightCode\":{\"generate\":\"unique\"},\"departureAirport\":{\"fixture\":\"airport.id\"},\"arrivalAirport\":{\"fixture\":\"airport2.id\"},\"departureTime\":\"2026-01-01T08:00:00Z\",\"arrivalTime\":\"2026-01-01T10:00:00Z\",\"flightClass\":{\"economy\":{\"price\":100,\"seatsAvailable\":5},\"business\":{\"price\":200,\"seatsAvailable\":3}},\"aircraft\":{\"fixture\":\"aircraft.id\"},\"flightStatus\":\"Scheduled\"}}},{\"id\":\"before\",\"operation_id\":\"getAircraft\",\"role\":\"setup\",\"request\":{\"path\":{\"id\":{\"fixture\":\"aircraft.id\"}}}},{\"id\":\"del\",\"operation_id\":\"deleteFlight\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/flight/_id\"]}}},{\"id\":\"after\",\"operation_id\":\"getAircraft\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"fixture\":\"aircraft.id\"}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/seats\"]},\"right\":{\"response\":[\"before\",\"/seats\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/code\"]},\"right\":{\"response[\"before\",\"/code\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/inService\"]},\"right\":{\"response[\"before\",\"/inService\"]}}]}",
+    "{\"id\":\"delete-flight-keeps-airports-unchanged\",\"title\":\"Xóa chuyến bay không làm thay đổi sân bay đi và đến\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createFlight\",\"role\":\"setup\",\"request\":{\"body\":{\"flightCode\":{\"generate\":\"unique\"},\"departureAirport\":{\"fixture\":\"airport.id\"},\"arrivalAirport\":{\"fixture\":\"airport2.id\"},\"departureTime\":\"2026-01-01T08:00:00Z\",\"arrivalTime\":\"2026-01-01T10:00:00Z\",\"flightClass\":{\"economy\":{\"price\":100,\"seatsAvailable\":5},\"business\":{\"price\":200,\"seatsAvailable\":3}},\"aircraft\":{\"fixture\":\"aircraft.id\"},\"flightStatus\":\"Scheduled\"}}},{\"id\":\"before\",\"operation_id\":\"getAirport\",\"role\":\"setup\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport.id\"}}},{\"id\":\"before2\",\"operation_id\":\"getAirport\",\"role\":\"setup\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport2.id\"}}},{\"id\":\"del\",\"operation_id\":\"deleteFlight\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/flight/_id\"]}}},{\"id\":\"after\",\"operation_id\":\"getAirport\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport.id\"}}},{\"id\":\"after2\",\"operation_id\":\"getAirport\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"fixture\":\"airport2.id\"}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/airport/code\"]},\"right\":{\"response[\"before\",\"/airport/code\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response[\"after2\",\"/airport/code\"]},\"right\":{\"response[\"before2\",\"/airport/code\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response[\"after2\",\"/airport/city\"]},\"right\":{\"response[\"before2\",\"/airport/city\"]}}]}",
+    "{\"id\":\"create-flight-appears-in-list\",\"title\":\"Chuyến bay mới xuất hiện trong danh sách chuyến bay và biến mất sau khi xóa\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createFlight\",\"role\":\"action\",\"request\":{\"body\":{\"flightCode\":{\"generate\":\"unique\"},\"departureAirport\":{\"fixture\":\"airport.id\"},\"arrivalAirport\":{\"fixture\":\"airport2.id\"},\"departureTime\":\"2026-01-01T08:00:00Z\",\"arrivalTime\":\"2026-01-01T10:00:00Z\",\"flightClass\":{\"economy\":{\"price\":100,\"seatsAvailable\":5},\"business\":{\"price\":200,\"seatsAvailable\":3}},\"aircraft\":{\"fixture\":\"aircraft.id\"},\"flightStatus\":\"Scheduled\"}}},{\"id\":\"listAfterCreate\",\"operation_id\":\"listFlights\",\"role\":\"observe\",\"request\":{}},{\"id\":\"del\",\"operation_id\":\"deleteFlight\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/flight/_id\"]}}},{\"id\":\"listAfterDelete\",\"operation_id\":\"listFlights\",\"role\":\"observe\",\"request\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"create\",\"in\":[201]},{\"kind\":\"contains\",\"step\":\"listAfterCreate\",\"list\":\"\",\"item\":\"/_id\",\"right\":{\"from\":[\"create\",\"/flight/_id\"]}},{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"not_contains\",\"step\":\"listAfterDelete\",\"list\":\"\",\"item\":\"/_id\",\"right\":{\"from\":[\"create\",\"/flight/_id\"]}},{\"kind\":\"contains\",\"step\":\"listAfterDelete\",\"list\":\"\",\"item\":\"/_id\",\"right\":{\"fixture\":\"flight.id\"}}]}]}"
+   ],
+   "repair": [
+    {
+     "id": "update-flight-keeps-aircraft-unchanged",
+     "title": "Cập nhật chuyến bay không làm thay đổi máy bay",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "before",
+       "operation_id": "getAircraft",
+       "role": "setup",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "aircraft.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "update",
+       "operation_id": "updateFlight",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "flight.id"
+         }
+        },
+        "body": {
+         "flightStatus": "Delayed"
+        }
+       }
+      },
+      {
+       "id": "after",
+       "operation_id": "getAircraft",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "aircraft.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "restore",
+       "operation_id": "updateFlight",
+       "role": "setup",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "flight.id"
+         }
+        },
+        "body": {
+         "flightStatus": "Scheduled"
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "update",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/seats"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/seats"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/inService"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/inService"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "update-flight-keeps-airports-unchanged",
+     "title": "Cập nhật chuyến bay không làm thay đổi sân bay",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "before",
+       "operation_id": "getAirport",
+       "role": "setup",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "airport.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "update",
+       "operation_id": "updateFlight",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "flight.id"
+         }
+        },
+        "body": {
+         "flightClass": {
+          "economy": {
+           "price": 150,
+           "seatsAvailable": 10
+          },
+          "business": {
+           "price": 250,
+           "seatsAvailable": 4
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": "after",
+       "operation_id": "getAirport",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "airport.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "restore",
+       "operation_id": "updateFlight",
+       "role": "setup",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "flight.id"
+         }
+        },
+        "body": {
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 5
+          },
+          "business": {
+           "price": 200,
+           "seatsAvailable": 3
+          }
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "update",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/airport/code"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/airport/code"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/airport/city"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/airport/city"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "delete-flight-keeps-aircraft-unchanged",
+     "title": "Xóa chuyến bay không làm thay đổi máy bay được tham chiếu",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2026-01-01T08:00:00Z",
+         "arrivalTime": "2026-01-01T10:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 5
+          },
+          "business": {
+           "price": 200,
+           "seatsAvailable": 3
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "before",
+       "operation_id": "getAircraft",
+       "role": "setup",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "aircraft.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteFlight",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/flight/_id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "after",
+       "operation_id": "getAircraft",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "aircraft.id"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/seats"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/seats"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/code"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/code"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/inService"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/inService"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "delete-flight-keeps-airports-unchanged",
+     "title": "Xóa chuyến bay không làm thay đổi sân bay đi và đến",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createFlight",
+       "role": "setup",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2026-01-01T08:00:00Z",
+         "arrivalTime": "2026-01-01T10:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 5
+          },
+          "business": {
+           "price": 200,
+           "seatsAvailable": 3
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "before",
+       "operation_id": "getAirport",
+       "role": "setup",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "airport.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "before2",
+       "operation_id": "getAirport",
+       "role": "setup",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "airport2.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteFlight",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/flight/_id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "after",
+       "operation_id": "getAirport",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "airport.id"
+         }
+        }
+       }
+      },
+      {
+       "id": "after2",
+       "operation_id": "getAirport",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "airport2.id"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/airport/code"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/airport/code"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after2",
+         "/airport/code"
+        ]
+       },
+       "right": {
+        "response": [
+         "before2",
+         "/airport/code"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after2",
+         "/airport/city"
+        ]
+       },
+       "right": {
+        "response": [
+         "before2",
+         "/airport/city"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "create-flight-appears-in-list",
+     "title": "Chuyến bay mới xuất hiện trong danh sách chuyến bay và biến mất sau khi xóa",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createFlight",
+       "role": "action",
+       "request": {
+        "body": {
+         "flightCode": {
+          "generate": "unique"
+         },
+         "departureAirport": {
+          "fixture": "airport.id"
+         },
+         "arrivalAirport": {
+          "fixture": "airport2.id"
+         },
+         "departureTime": "2026-01-01T08:00:00Z",
+         "arrivalTime": "2026-01-01T10:00:00Z",
+         "flightClass": {
+          "economy": {
+           "price": 100,
+           "seatsAvailable": 5
+          },
+          "business": {
+           "price": 200,
+           "seatsAvailable": 3
+          }
+         },
+         "aircraft": {
+          "fixture": "aircraft.id"
+         },
+         "flightStatus": "Scheduled"
+        }
+       }
+      },
+      {
+       "id": "listAfterCreate",
+       "operation_id": "listFlights",
+       "role": "observe",
+       "request": {}
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteFlight",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/flight/_id"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "id": "listAfterDelete",
+       "operation_id": "listFlights",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "listAfterCreate",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/flight/_id"
+        ]
+       }
+      },
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "not_contains",
+       "step": "listAfterDelete",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/flight/_id"
+        ]
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "listAfterDelete",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "fixture": "flight.id"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "passengers": {
+   "first": [
+    {
+     "id": "create-passenger-appears-in-list",
+     "title": "Hành khách mới tạo xuất hiện trong danh sách hành khách",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1passengers/post",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createPassenger",
+       "role": "action",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "email": {
+          "generate": "email"
+         }
+        }
+       }
+      },
+      {
+       "id": "list",
+       "operation_id": "listPassengers",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "list",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/email",
+       "right": {
+        "request": [
+         "create",
+         "/body/email"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "create-returns-created-passenger",
+     "title": "Phản hồi tạo hành khách trả về đúng tên và email đã gửi",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1passengers/post",
+      "quote": "Đã tạo hành khách"
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createPassenger",
+       "role": "action",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "email": {
+          "generate": "email"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "create",
+         "/passenger/name"
+        ]
+       },
+       "right": {
+        "request": [
+         "create",
+         "/body/name"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "create",
+         "/passenger/email"
+        ]
+       },
+       "right": {
+        "request": [
+         "create",
+         "/body/email"
+        ]
+       }
+      },
+      {
+       "kind": "exists",
+       "step": "create",
+       "pointer": "/passenger/_id"
+      }
+     ]
+    },
+    "{\"id\":\"get-returns-created-passenger\",\"title\":\"Có thể lấy hành khách vừa tạo theo ID trả về\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1passengers~1{id}/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"email\":{\"generate\":\"email\"}}}},{\"id\":\"get\",\"operation_id\":\"getPassenger\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/passenger/_id\"]}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"get\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"get\",\"/email\"]},\"right\":{\"request\":[\"create\",\"/body/email\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"get\",\"/name\"]},\"right\":{\"request\":[\"create\",\"/body/name\"]}]}",
+    {
+     "id": "get-fixture-passenger",
+     "title": "Lấy hành khách theo ID fixture thành công",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1passengers~1{id}/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "get",
+       "operation_id": "getPassenger",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "fixture": "passenger.id"
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "get",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "exists",
+       "step": "get",
+       "pointer": "/_id"
+      }
+     ]
+    },
+    {
+     "id": "list-contains-fixtures",
+     "title": "Danh sách hành khách chứa các hành khách fixture",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1passengers/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "list",
+       "operation_id": "listPassengers",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "list",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "fixture": "passenger.id"
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "list",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "fixture": "passenger2.id"
+       }
+      }
+     ]
+    },
+    "{\"id\":\"create-rejects-duplicate-email\",\"title\":\"Không thể tạo hai hành khách cùng một email\",\"evidence\":{\"level\":\"hypothesis\",\"pointer\":\"/paths/~1api~1passengers/post\",\"quote\":\"\"},\"steps\":[{\"id\":\"first\",\"operation_id\":\"createPassenger\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"email\":{\"generate\":\"email\"}}}},{\"id\":\"second\",\"operation_id\":\"createPassenger\",\"role\":\"action\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"email\":{\"request\":[\"first\",\"/body/email\"]}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"second\",\"in\":[400]}]}",
+    {
+     "id": "list-grows-after-create",
+     "title": "Danh sách hành khách dài hơn sau khi tạo hành khách mới",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1passengers/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "before",
+       "operation_id": "listPassengers",
+       "role": "setup",
+       "request": {}
+      },
+      {
+       "id": "create",
+       "operation_id": "createPassenger",
+       "role": "action",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "email": {
+          "generate": "email"
+         }
+        }
+       }
+      },
+      {
+       "id": "after",
+       "operation_id": "listPassengers",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "after",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         ""
+        ]
+       },
+       "right": {
+        "add": [
+         {
+          "response": [
+           "before",
+           ""
+          ]
+         },
+         {
+          "literal": 1
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "statistics": {
+   "first": [
+    {
+     "id": "stats-counts-new-booking",
+     "title": "Tạo booking mới làm tăng totalBookings lên 1",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1statistics/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "before",
+       "operation_id": "getStatistics",
+       "role": "setup",
+       "request": {}
+      },
+      {
+       "id": "user",
+       "operation_id": "createUser",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         }
+        }
+       }
+      },
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "action",
+       "request": {
+        "body": {
+         "userID": {
+          "from": [
+           "user",
+           "/user/_id"
+          ]
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "after",
+       "operation_id": "getStatistics",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "after",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "after",
+         "/totalBookings"
+        ]
+       },
+       "right": {
+        "add": [
+         {
+          "response": [
+           "before",
+           "/totalBookings"
+          ]
+         },
+         {
+          "literal": 1
+         }
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "gt",
+       "left": {
+        "response": [
+         "after",
+         "/totalBookings"
+        ]
+       },
+       "right": {
+        "response": [
+         "before",
+         "/totalBookings"
+        ]
+       }
+      }
+     ]
+    },
+    "{\"id\":\"stats-revenue-includes-booking-price\",\"title\":\"Doanh thu tăng đúng bằng totalPrice của booking mới\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1statistics/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"before\",\"operation_id\":\"getStatistics\",\"role\":\"setup\",\"request\":{}},{\"id\":\"user\",\"operation_id\":\"createUser\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}}},{\"id\":\"create\",\"operation_id\":\"createBooking\",\"role\":\"action\",\"request\":{\"body\":{\"userID\":{\"from\":[\"user\",\"/user/_id\"]},\"flightID\":{\"fixture\":\"flight.id\"},\"flightClass\":\"business\",\"passengerCount\":2,\"passengerIDs\":[{\"fixture\":\"passenger.id\"},{\"fixture\":\"passenger2.id\"}]}}},{\"id\":\"after\",\"operation_id\":\"getStatistics\",\"role\":\"observe\",\"request\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"create\",\"in\":[201]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/totalRevenue\"]},\"right\":{\"add\":[{\"response\":[\"before\",\"/totalRevenue\"]},{\"response\":[\"create\",\"/booking/totalPrice\"]}]}},{\"kind\":\"compare\",\"op\":\"gt\",\"left\":{\"response\":[\"after\",\"/totalRevenue\"]},\"right\":{\"response\":[\"before\",\"/totalRevenue\"]}]}",
+    "{\"id\":\"stats-counts-new-user\",\"title\":\"Tạo người dùng mới làm tăng totalUsers lên 1\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1statistics/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"before\",\"operation_id\":\"getStatistics\",\"role\":\"setup\",\"request\":{}},{\"id\":\"create\",\"operation_id\":\"createUser\",\"role\":\"action\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}},{\"id\":\"after\",\"operation_id\":\"getStatistics\",\"role\":\"observe\",\"request\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"create\",\"in\":[201]},{\"kind\":\"status\",\"step\":\"after\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/totalUsers\"]},\"right\":{\"add\":[{\"response[\"before\"],\"placeholder\":0}]}}],\"checks_placeholder\":true}",
+    {
+     "id": "stats-totalBookings-matches-list",
+     "title": "totalBookings bằng số booking trong danh sách booking",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1statistics/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "stats",
+       "operation_id": "getStatistics",
+       "role": "observe",
+       "request": {}
+      },
+      {
+       "id": "list",
+       "operation_id": "listBookings",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "stats",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "list",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "stats",
+         "/totalBookings"
+        ]
+       },
+       "right": {
+        "len": {
+         "response": [
+          "list",
+          ""
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "{\"id\":\"stats-totalUsers-matches-list\",\"title\":\"totalUsers bằng số người dùng trong danh sách người dùng\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1statistics/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"stats\",\"operation_id\":\"getStatistics\",\"role\":\"observe\",\"request\":{}},{\"id\":\"list\",\"operation_id\":\"listUsers\",\"role\":\"observe\",\"request\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"stats\",\"in\":[200]},{\"kind\":\"status\",\"step\":\"list\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response[\"stats\",\"/totalUsers\"]},\"right\":{\"len\":{\"response\":[\"list\",\"\"]}}}]}",
+    "{\"id\":\"stats-revenue-sum-of-bookings\",\"title\":\"totalRevenue bằng tổng totalPrice của tất cả booking\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1statistics/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"stats\",\"operation_id\":\"getStatistics\",\"role\":\"observe\",\"request\":{}},{\"id\":\"list\",\"operation_id\":\"listBookings\",\"role\":\"observe\",\"request\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"stats\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"stats\",\"/totalRevenue\"]},\"right\":{\"len\":{\"response\":[\"list\",\"\"]}}},{\"kind\":\"compare\",\"op\":\"gt\",\"left\":{\"response[\"stats\",\"/totalRevenue\"]},\"right\":{\"literal\":0}}]}",
+    "{\"id\":\"stats-fields-nonnegative\",\"title\":\"Các trường thống kê luôn không âm\",\"evidence\":{\"level\":\"hypothesis\",\"pointer\":\"/paths/~1api~1statistics/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"stats\",\"operation_id\":\"getStatistics\",\"role\":\"observe\",\"request\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"stats\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"ge\",\"left\":{\"response\":[\"stats\",\"/totalBookings\"]},\"right\":{\"literal\":0}},{\"kind\":\"compare\",\"op\":\"ge\",\"left\":{\"response[\"stats\",\"/totalUsers\"]},\"right\":{\"literal\":0}},{\"kind\":\"compare\",\"op\":\"ge\",\"left\":{\"response[\"stats\",\"/totalRevenue\"]},\"right\":{\"literal\":0}}]}",
+    {
+     "id": "booking-appears-in-user-bookings",
+     "title": "Booking mới xuất hiện trong danh sách bookings của người dùng",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1users~1{id}/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "user",
+       "operation_id": "createUser",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         }
+        }
+       }
+      },
+      {
+       "id": "create",
+       "operation_id": "createBooking",
+       "role": "action",
+       "request": {
+        "body": {
+         "userID": {
+          "from": [
+           "user",
+           "/user/_id"
+          ]
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 1,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getUser",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "user",
+           "/user/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "get",
+       "list": "/bookings",
+       "item": "",
+       "right": {
+        "response": [
+         "create",
+         "/booking/_id"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "repair": [
+    "{\"id\":\"stats-counts-new-user\",\"title\":\"Tạo người dùng mới làm tăng totalUsers lên 1\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1statistics/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"before\",\"operation_id\":\"getStatistics\",\"role\":\"setup\",\"request\":{}},{\"id\":\"create\",\"operation_id\":\"createUser\",\"role\":\"action\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}},{\"id\":\"after\",\"operation_id\":\"getStatistics\",\"role\":\"observe\",\"request\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"create\",\"in\":[201]},{\"kind\":\"status\",\"step\":\"after\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"after\",\"/totalUsers\"]},\"right\":{\"add\":[{\"response\":[\"before\",\"/totalUsers\"]},{\"literal\":1}]}}]}",
+    {
+     "id": "stats-totalUsers-matches-list",
+     "title": "totalUsers bằng số người dùng trong danh sách người dùng",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1statistics/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "stats",
+       "operation_id": "getStatistics",
+       "role": "observe",
+       "request": {}
+      },
+      {
+       "id": "list",
+       "operation_id": "listUsers",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "stats",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "list",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "stats",
+         "/totalUsers"
+        ]
+       },
+       "right": {
+        "len": {
+         "response": [
+          "list",
+          ""
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "users": {
+   "first": [
+    {
+     "id": "create-user-default-role",
+     "title": "Người dùng mới không chỉ định role sẽ có role mặc định là user",
+     "evidence": {
+      "level": "hypothesis",
+      "pointer": "/paths/~1api~1users/post",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createUser",
+       "role": "action",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         }
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getUser",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/user/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/role"
+        ]
+       },
+       "right": {
+        "literal": "user"
+       }
+      }
+     ]
+    },
+    {
+     "id": "create-user-explicit-role",
+     "title": "Người dùng mới có thể được tạo với role admin",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1api~1users/post",
+      "quote": "\"role\": {\"type\": \"string\", \"enum\": [\"user\", \"admin\"], \"default\": \"user\"}"
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createUser",
+       "role": "action",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         },
+         "role": "admin"
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getUser",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/user/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/role"
+        ]
+       },
+       "right": {
+        "literal": "admin"
+       }
+      }
+     ]
+    },
+    "{\"id\":\"create-user-unique-username\",\"title\":\"Không thể tạo hai người dùng trùng username\",\"evidence\":{\"level\":\"hypothesis\",\"pointer\":\"/paths/~1api~1users/post\",\"quote\":\"\"},\"steps\":[{\"id\":\"create1\",\"operation_id\":\"createUser\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}}},{\"id\":\"create2\",\"operation_id\":\"createUser\",\"role\":\"action\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"request\":[\"create1\",\"/body/username\"]},\"password\":{\"generate\":\"password\"}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"create1\",\"in\":[201]},{\"kind\":\"status\",\"step\":\"create2\",\"in\":[400]}]}",
+    "{\"id\":\"login-success\",\"title\":\"Đăng nhập đúng username và password trả về userId và role của người dùng\",\"evidence\":{\"level\":\"explicit\",\"pointer\":\"/paths/~1api~1users~1login/post\",\"quote\":\"Đăng nhập thành công\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createUser\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}}},{\"id\":\"login\",\"operation_id\":\"loginUser\",\"role\":\"action\",\"request\":{\"body\":{\"username\":{\"request\":[\"create\",\"/body/username\"]},\"password\":{\"request\":[\"create\",\"/body/password\"]}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"login\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"login\",\"/user/userId\"]},\"right\":{\"response\":[\"create\",\"/user/_id\"]}},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"login\",\"/user/role\"]},\"right\":{\"response\":[\"create\",\"/user/role\"]}]}",
+    "{\"id\":\"login-wrong-password\",\"title\":\"Đăng nhập với password sai trả về 401\",\"evidence\":{\"level\":\"explicit\",\"pointer\":\"/paths/~1api~1users~1login/post\",\"quote\":\"Sai username hoặc password\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createUser\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}}},{\"id\":\"login\",\"operation_id\":\"loginUser\",\"role\":\"action\",\"request\":{\"body\":{\"username\":{\"request\":[\"create\",\"/body/username\"]},\"password\":{\"generate\":\"password\"}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"login\",\"in\":[401]}]}",
+    {
+     "id": "delete-user-removes-from-list",
+     "title": "Người dùng đã xóa không còn xuất hiện trong danh sách người dùng",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1users~1{id}/delete",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createUser",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         }
+        }
+       }
+      },
+      {
+       "id": "before",
+       "operation_id": "listUsers",
+       "role": "setup",
+       "request": {}
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteUser",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/user/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "not_contains",
+       "step": "after",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "create",
+         "/user/_id"
+        ]
+       }
+      }
+     ]
+    },
+    "{\"id\":\"update-user-role\",\"title\":\"Cập nhật role của người dùng được phản ánh khi đọc lại\",\"evidence\":{\"level\":\"explicit\",\"pointer\":\"/paths/~1api~1users~1{id}/put\",\"quote\":\"Đã cập nhật người dùng\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createUser\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}}},{\"id\":\"update\",\"operation_id\":\"updateUser\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/user/_id\"]}},\"body\":{\"role\":\"admin\"}}}},{\"id\":\"get\",\"operation_id\":\"getUser\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/user/_id\"]}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"update\",\"in\":[200]},{\"kind\":\"compare\",\"op\":\"eq\",\"left\":{\"response\":[\"get\",\"/role\"]},\"right\":{\"literal\":\"admin\"}}]}",
+    "{\"id\":\"user-bookings-listed\",\"title\":\"Booking của người dùng xuất hiện trong trường bookings của người dùng\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1users~1{id}/get\",\"quote\":\"\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createUser\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}}},{\"id\":\"booking\",\"operation_id\":\"createBooking\",\"role\":\"setup\",\"request\":{\"body\":{\"userID\":{\"from\":[\"create\",\"/user/_id\"]},\"flightID\":{\"fixture\":\"flight.id\"},\"flightClass\":\"economy\",\"passengerCount\":1,\"passengerIDs\":[{\"fixture\":\"passenger.id\"}]}}},{\"id\":\"get\",\"operation_id\":\"getUser\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/user/_id\"]}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"booking\",\"in\":[201]},{\"kind\":\"contains\",\"step\":\"get\",\"list\":\"/bookings\",\"item\":\"\",\"right\":{\"response\":[\"booking\",\"/booking/_id\"]}]}"
+   ],
+   "repair": [
+    {
+     "id": "create-user-explicit-role",
+     "title": "Người dùng mới có thể được tạo với role admin",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1api~1users/post",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "create",
+       "operation_id": "createUser",
+       "role": "action",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         },
+         "role": "admin"
+        }
+       }
+      },
+      {
+       "id": "get",
+       "operation_id": "getUser",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "create",
+           "/user/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "create",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "get",
+         "/role"
+        ]
+       },
+       "right": {
+        "literal": "admin"
+       }
+      }
+     ]
+    },
+    "{\"id\":\"delete-user-removes-from-list\",\"title\":\"Người dùng đã xóa không còn xuất hiện trong danh sách người dùng\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"/paths/~1api~1users~1{id}/delete\",\"quote\":\"\"},\"steps\":[{\"id\":\"create\",\"operation_id\":\"createUser\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}},{\"id\":\"before\",\"operation_id\":\"listUsers\",\"role\":\"setup\",\"request\":{}},{\"id\":\"del\",\"operation_id\":\"deleteUser\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"create\",\"/user/_id\"]}}},{\"id\":\"after\",\"operation_id\":\"listUsers\",\"role\":\"observe\",\"request\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"not_contains\",\"step\":\"after\",\"list\":\"\",\"item\":\"/_id\",\"right\":{\"response\":[\"create\",\"/user/_id\"]}},{\"kind\":\"contains\",\"step\":\"before\",\"list\":\"\",\"item\":\"/_id\",\"right\":{\"response\":[\"create\",\"/user/_id\"]}}]}]}"
+   ]
+  },
+  "users/effects": {
+   "first": [
+    {
+     "id": "booking-added-to-user",
+     "title": "Tạo booking làm booking mới xuất hiện trong danh sách bookings của người dùng",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "createuser",
+       "operation_id": "createUser",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         }
+        }
+       }
+      },
+      {
+       "id": "book",
+       "operation_id": "createBooking",
+       "role": "action",
+       "request": {
+        "body": {
+         "userID": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 2,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          },
+          {
+           "fixture": "passenger2.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "getuser",
+       "operation_id": "getUser",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "book",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "getuser",
+       "list": "/bookings",
+       "item": "",
+       "right": {
+        "response": [
+         "book",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "len": {
+         "response": [
+          "getuser",
+          "/bookings"
+         ]
+        }
+       },
+       "right": {
+        "literal": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "second-booking-increments-count",
+     "title": "Mỗi booking mới thêm đúng một phần tử vào bookings của người dùng",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "createuser",
+       "operation_id": "createUser",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         }
+        }
+       }
+      },
+      {
+       "id": "book1",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 2,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          },
+          {
+           "fixture": "passenger2.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "book2",
+       "operation_id": "createBooking",
+       "role": "action",
+       "request": {
+        "body": {
+         "userID": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         },
+         "flightID": {
+          "fixture": "flight2.id"
+         },
+         "flightClass": "business",
+         "passengerCount": 2,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          },
+          {
+           "fixture": "passenger2.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "getuser",
+       "operation_id": "getUser",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "book2",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "len": {
+         "response": [
+          "getuser",
+          "/bookings"
+         ]
+        }
+       },
+       "right": {
+        "literal": 2
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "getuser",
+       "list": "/bookings",
+       "item": "",
+       "right": {
+        "response": [
+         "book2",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "getuser",
+       "list": "/bookings",
+       "item": "",
+       "right": {
+        "response": [
+         "book1",
+         "/booking/_id"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "update-user-keeps-bookings",
+     "title": "Cập nhật tên và vai trò của người dùng không làm thay đổi danh sách bookings của họ",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "createuser",
+       "operation_id": "createUser",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         }
+        }
+       }
+      },
+      {
+       "id": "book",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 2,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          },
+          {
+           "fixture": "passenger2.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "update",
+       "operation_id": "updateUser",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         }
+        },
+        "body": {
+         "name": "Tên mới",
+         "role": "admin"
+        }
+       }
+      },
+      {
+       "id": "getuser",
+       "operation_id": "getUser",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "update",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "len": {
+         "response": [
+          "getuser",
+          "/bookings"
+         ]
+        }
+       },
+       "right": {
+        "literal": 1
+       }
+      },
+      {
+       "kind": "contains",
+       "step": "getuser",
+       "list": "/bookings",
+       "item": "",
+       "right": {
+        "response": [
+         "book",
+         "/booking/_id"
+        ]
+       }
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "getuser",
+         "/role"
+        ]
+       },
+       "right": {
+        "literal": "admin"
+       }
+      }
+     ]
+    },
+    {
+     "id": "delete-user-leaves-booking",
+     "title": "Xóa người dùng không xóa các booking đã tạo và booking vẫn đọc được",
+     "evidence": {
+      "level": "hypothesis",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "createuser",
+       "operation_id": "createUser",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         }
+        }
+       }
+      },
+      {
+       "id": "book",
+       "operation_id": "createBooking",
+       "role": "setup",
+       "request": {
+        "body": {
+         "userID": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         },
+         "flightID": {
+          "fixture": "flight.id"
+         },
+         "flightClass": "economy",
+         "passengerCount": 2,
+         "passengerIDs": [
+          {
+           "fixture": "passenger.id"
+          },
+          {
+           "fixture": "passenger2.id"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteUser",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "bookget",
+       "in": [
+        200
+       ]
+      }
+     ],
+     "steps_extra": null
+    },
+    {
+     "id": "delete-user-removes-from-list",
+     "title": "Xóa người dùng làm người dùng đó biến mất khỏi danh sách người dùng",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "createuser",
+       "operation_id": "createUser",
+       "role": "setup",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         }
+        }
+       }
+      },
+      {
+       "id": "before",
+       "operation_id": "listUsers",
+       "role": "setup",
+       "request": {}
+      },
+      {
+       "id": "del",
+       "operation_id": "deleteUser",
+       "role": "action",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "del",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "contains",
+       "step": "before",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "createuser",
+         "/user/_id"
+        ]
+       }
+      },
+      {
+       "kind": "not_contains",
+       "step": "after",
+       "list": "",
+       "item": "/_id",
+       "right": {
+        "response": [
+         "createuser",
+         "/user/_id"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "new-user-empty-bookings",
+     "title": "Người dùng mới tạo có danh sách bookings rỗng",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "createuser",
+       "operation_id": "createUser",
+       "role": "action",
+       "request": {
+        "body": {
+         "name": {
+          "generate": "unique"
+         },
+         "username": {
+          "generate": "unique"
+         },
+         "password": {
+          "generate": "password"
+         }
+        }
+       }
+      },
+      {
+       "id": "getuser",
+       "operation_id": "getUser",
+       "role": "observe",
+       "request": {
+        "path": {
+         "id": {
+          "from": [
+           "createuser",
+           "/user/_id"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "createuser",
+       "in": [
+        201
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "len": {
+         "response": [
+          "getuser",
+          "/bookings"
+         ]
+        }
+       },
+       "right": {
+        "literal": 0
+       }
+      }
+     ]
+    }
+   ],
+   "repair": [
+    "{\"id\":\"delete-user-leaves-booking\",\"title\":\"Xóa người dùng không xóa các booking đã tạo và booking vẫn đọc được\",\"evidence\":{\"level\":\"hypothesis\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"createuser\",\"operation_id\":\"createUser\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}}},{\"id\":\"book\",\"operation_id\":\"createBooking\",\"role\":\"setup\",\"request\":{\"body\":{\"userID\":{\"from\":[\"createuser\",\"/user/_id\"]},\"flightID\":{\"fixture\":\"flight.id\"},\"flightClass\":\"economy\",\"passengerCount\":2,\"passengerIDs\":[{\"fixture\":\"passenger.id\"},{\"fixture\":\"passenger2.id\"}]}}},{\"id\":\"del\",\"operation_id\":\"deleteUser\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"createuser\",\"/user/_id\"]}}},{\"id\":\"bookget\",\"operation_id\":\"getBooking\",\"role\":\"observe\",\"request\":{\"path\":{\"id\":{\"from\":[\"book\",\"/booking/_id\"]}}}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"status\",\"step\":\"bookget\",\"in\":[200]}]}",
+    "{\"id\":\"delete-user-removes-from-list\",\"title\":\"Xóa người dùng làm người dùng đó biến mất khỏi danh sách người dùng\",\"evidence\":{\"level\":\"structural\",\"pointer\":\"\",\"quote\":\"\"},\"steps\":[{\"id\":\"createuser\",\"operation_id\":\"createUser\",\"role\":\"setup\",\"request\":{\"body\":{\"name\":{\"generate\":\"unique\"},\"username\":{\"generate\":\"unique\"},\"password\":{\"generate\":\"password\"}}}},{\"id\":\"before\",\"operation_id\":\"listUsers\",\"role\":\"setup\",\"request\":{}},{\"id\":\"del\",\"operation_id\":\"deleteUser\",\"role\":\"action\",\"request\":{\"path\":{\"id\":{\"from\":[\"createuser\",\"/user/_id\"]}}},{\"id\":\"after\",\"operation_id\":\"listUsers\",\"role\":\"observe\",\"request\":{}}],\"checks\":[{\"kind\":\"status\",\"step\":\"del\",\"in\":[200]},{\"kind\":\"contains\",\"step\":\"before\",\"list\":\"\",\"item\":\"/_id\",\"right\":{\"response\":[\"createuser\",\"/user/_id\"]}},{\"kind\":\"not_contains\",\"step\":\"after\",\"list\":\"\",\"item\":\"/_id\",\"right\":{\"response\":[\"createuser\",\"/user/_id\"]}}]}]}"
+   ]
+  },
+  "scheduler": {
+   "first": [
+    {
+     "id": "scheduler-start-then-running",
+     "title": "Sau khi start scheduler, trạng thái trả về là running",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1scheduler~1start/post",
+      "quote": "Trạng thái scheduler ... running hoặc stopped"
+     },
+     "steps": [
+      {
+       "id": "start",
+       "operation_id": "startScheduler",
+       "role": "action",
+       "request": {}
+      },
+      {
+       "id": "status",
+       "operation_id": "getSchedulerStatus",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "start",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "status",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "status",
+         "/status"
+        ]
+       },
+       "right": {
+        "literal": "running"
+       }
+      }
+     ]
+    },
+    {
+     "id": "scheduler-stop-then-stopped",
+     "title": "Sau khi stop scheduler, trạng thái trả về là stopped",
+     "evidence": {
+      "level": "explicit",
+      "pointer": "/paths/~1scheduler~1stop/post",
+      "quote": "Trạng thái scheduler ... running hoặc stopped"
+     },
+     "steps": [
+      {
+       "id": "stop",
+       "operation_id": "stopScheduler",
+       "role": "action",
+       "request": {}
+      },
+      {
+       "id": "status",
+       "operation_id": "getSchedulerStatus",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "stop",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "status",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "status",
+         "/status"
+        ]
+       },
+       "right": {
+        "literal": "stopped"
+       }
+      }
+     ]
+    },
+    {
+     "id": "scheduler-start-when-running",
+     "title": "Bật scheduler khi đã running vẫn trả về 200 và trạng thái giữ nguyên",
+     "evidence": {
+      "level": "hypothesis",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "start1",
+       "operation_id": "startScheduler",
+       "role": "setup",
+       "request": {}
+      },
+      {
+       "id": "start2",
+       "operation_id": "startScheduler",
+       "role": "action",
+       "request": {}
+      },
+      {
+       "id": "status",
+       "operation_id": "getSchedulerStatus",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "start2",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "status",
+         "/status"
+        ]
+       },
+       "right": {
+        "literal": "running"
+       }
+      }
+     ]
+    },
+    {
+     "id": "scheduler-stop-when-stopped",
+     "title": "Dừng scheduler khi đã stopped vẫn trả về 200 và trạng thái giữ nguyên",
+     "evidence": {
+      "level": "hypothesis",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "stop1",
+       "operation_id": "stopScheduler",
+       "role": "setup",
+       "request": {}
+      },
+      {
+       "id": "stop2",
+       "operation_id": "stopScheduler",
+       "role": "action",
+       "request": {}
+      },
+      {
+       "id": "status",
+       "operation_id": "getSchedulerStatus",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "stop2",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "status",
+         "/status"
+        ]
+       },
+       "right": {
+        "literal": "stopped"
+       }
+      }
+     ]
+    },
+    {
+     "id": "scheduler-restart-after-stop",
+     "title": "Scheduler đã dừng có thể được bật lại và chuyển thành running",
+     "evidence": {
+      "level": "structural",
+      "pointer": "",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "stop",
+       "operation_id": "stopScheduler",
+       "role": "setup",
+       "request": {}
+      },
+      {
+       "id": "start",
+       "operation_id": "startScheduler",
+       "role": "action",
+       "request": {}
+      },
+      {
+       "id": "status",
+       "operation_id": "getSchedulerStatus",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "start",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "status",
+         "/status"
+        ]
+       },
+       "right": {
+        "literal": "running"
+       }
+      }
+     ]
+    }
+   ],
+   "repair": [
+    {
+     "id": "scheduler-start-then-running",
+     "title": "Sau khi start scheduler, trạng thái trả về là running",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1scheduler~1status/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "start",
+       "operation_id": "startScheduler",
+       "role": "action",
+       "request": {}
+      },
+      {
+       "id": "status",
+       "operation_id": "getSchedulerStatus",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "start",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "status",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "status",
+         "/status"
+        ]
+       },
+       "right": {
+        "literal": "running"
+       }
+      }
+     ]
+    },
+    {
+     "id": "scheduler-stop-then-stopped",
+     "title": "Sau khi stop scheduler, trạng thái trả về là stopped",
+     "evidence": {
+      "level": "structural",
+      "pointer": "/paths/~1scheduler~1status/get",
+      "quote": ""
+     },
+     "steps": [
+      {
+       "id": "stop",
+       "operation_id": "stopScheduler",
+       "role": "action",
+       "request": {}
+      },
+      {
+       "id": "status",
+       "operation_id": "getSchedulerStatus",
+       "role": "observe",
+       "request": {}
+      }
+     ],
+     "checks": [
+      {
+       "kind": "status",
+       "step": "stop",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "status",
+       "step": "status",
+       "in": [
+        200
+       ]
+      },
+      {
+       "kind": "compare",
+       "op": "eq",
+       "left": {
+        "response": [
+         "status",
+         "/status"
+        ]
+       },
+       "right": {
+        "literal": "stopped"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "log": "proposed-5.jsonl.gz",
+ "sources_sha256": "a27dbd7ae081eddcd47ca8f46b699fa87ef8db133d66663013b599be9f60f94d"
+}

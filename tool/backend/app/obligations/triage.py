@@ -232,12 +232,17 @@ def triage(items, endpoints):
     """`items` is [(obligation, trial result dict)]. Returns (groups in order, not reviewable).
 
     Obligations that did not run to a result are listed apart: there is nothing to judge yet.
+    So are those whose checks accept any response (gate 3): approving one would prove nothing.
     """
     known = {e.operation_id: e for e in endpoints}
     groups, waiting = {}, []
     for obligation, trial in items:
         outcome = trial["outcome"]
         if outcome not in ("consistent", "conflict"):
+            waiting.append(obligation.id)
+            continue
+        noticed = (trial.get("sensitivity") or {}).get("level")
+        if outcome == "consistent" and noticed == "vacuous":
             waiting.append(obligation.id)
             continue
         level = obligation.evidence.level
@@ -247,7 +252,7 @@ def triage(items, endpoints):
             rank, question = LEVELS.index(level) + 1, QUESTIONS[outcome, level]
         else:
             key = consistent_key(obligation, known)
-            rank = 5 if key[-1] == "status-only" else 4
+            rank = 5 if key[-1] == "status-only" or noticed == "status_only" else 4
             question = QUESTIONS["status" if rank == 5 else "content"]
         name = json.dumps([outcome, *key], ensure_ascii=False)
         group = groups.get(name)

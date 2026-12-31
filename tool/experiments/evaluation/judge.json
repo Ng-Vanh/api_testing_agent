@@ -1,0 +1,885 @@
+{
+ "model": "glm-5.3",
+ "usage": {
+  "calls": 174,
+  "tokens": 199111,
+  "cost_usd": null,
+  "errors": 1,
+  "model": "glm-5.3",
+  "prompt_version": "judge-v1"
+ },
+ "verdicts": {
+  "M004": "defect",
+  "M009": "wrong_expectation",
+  "M014": "wrong_expectation",
+  "M018": "wrong_expectation",
+  "M021": "wrong_expectation",
+  "M023": "defect",
+  "M024": "defect",
+  "M031": "wrong_expectation",
+  "M032": "defect",
+  "M034": "defect",
+  "M035": "defect",
+  "M038": "defect",
+  "M046": "wrong_expectation",
+  "M047": "wrong_expectation",
+  "M048": "defect",
+  "M049": "defect",
+  "M050": "defect",
+  "M051": "wrong_expectation",
+  "M055": "defect",
+  "M056": "defect",
+  "M058": "wrong_expectation",
+  "M059": "unclear",
+  "M064": "defect",
+  "M076": "defect",
+  "M078": "unclear",
+  "M085": "wrong_expectation",
+  "M089": "wrong_expectation",
+  "M099": "defect",
+  "M101": "wrong_expectation",
+  "M107": "wrong_expectation",
+  "M109": "defect",
+  "M112": "wrong_expectation",
+  "M113": "wrong_expectation",
+  "M118": "wrong_expectation",
+  "M123": "wrong_expectation",
+  "M125": "defect",
+  "M131": "wrong_expectation",
+  "M132": "wrong_expectation",
+  "M133": "defect",
+  "M138": "wrong_expectation",
+  "M140": "wrong_expectation",
+  "M141": "defect",
+  "M144": "defect",
+  "M149": "wrong_expectation",
+  "M153": "wrong_expectation",
+  "M161": "unclear",
+  "M162": "wrong_expectation",
+  "M166": "unclear",
+  "M169": "defect",
+  "M175": "defect",
+  "M180": "wrong_expectation",
+  "M184": "wrong_expectation",
+  "M193": "wrong_expectation",
+  "M194": "wrong_expectation",
+  "M198": "defect",
+  "M212": "unclear",
+  "M213": "wrong_expectation",
+  "M215": "unclear"
+ },
+ "answers": {
+  "M004": [
+   {
+    "verdict": "defect",
+    "reason": "The API's GET response returns populated airport/aircraft objects for departureAirport, arrivalAirport, and aircraft, while the documented response schema specifies these fields as ID strings, so the API violates its documentation."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The documentation specifies departureAirport, arrivalAirport, and aircraft as ID strings in the flight response, but the API returns fully populated objects instead."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The API's GET response populates departureAirport/arrivalAirport/aircraft as full objects, while the documentation specifies these fields as string IDs, so the test's expectation of plain ID strings matches the documented contract."
+   }
+  ],
+  "M009": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "A newly created user with no bookings reasonably returns an empty array [] rather than null, so the test's expectation of null is unjustified by the documentation."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documented user response defines bookings as an array of strings, so returning an empty array [] is schema-conformant and the test should not expect null."
+   },
+   {
+    "verdict": "defect",
+    "reason": "After creating a booking, the user's bookings list is empty ([]) instead of containing the new booking, so the API failed to add the booking to the user's bookings as the test's expectation implies."
+   }
+  ],
+  "M014": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test updated only one flight's status but expected every flight in the list to be \"Delayed\", which is unreasonable."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test updates a single flight but then expects every flight in the list to have status 'Delayed', which is not what the API documentation promises."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "Updating a single flight's status should not change the status of all other flights in the list, so expecting every element to be 'Delayed' is unreasonable."
+   }
+  ],
+  "M018": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test creates a passenger without a required email, which the API should reject with 400, so expecting a specific created passenger _id in the list is an invalid expectation."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "The disagreement about a list element 'a40000000000000000000001' cannot be tied clearly to either the documented behavior or an obvious test expectation, since the test's create step omits email and the expected element's origin is unexplained."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test expects a passenger created without a required email field (which should be rejected with 400) to nonetheless appear in the passenger list, which contradicts the documented required fields."
+   }
+  ],
+  "M021": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The comparison expects the fixture id \"a10000000000000000000001\" but is matched against the airport's code field \"SGN\", which is a documented string code, not an id, so the test is comparing the wrong fields rather than the API misbehaving."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The actual value \"SGN\" is an airport code, indicating the test compared the aircraft's expected ID against a value extracted from an airport response (extraction path mismatch), while the API responses themselves appear consistent with the documented shapes."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "The comparison target field is not specified, so it cannot be determined whether the test compared the wrong field (getting the airport code \"SGN\" instead of the aircraft id) or the API returned the wrong data."
+   }
+  ],
+  "M023": [
+   {
+    "verdict": "defect",
+    "reason": "A GET listing of existing files should return 200 with data; returning 500 indicates a server error, and the documentation only acknowledges 500 for error cases like malformed IDs, not for a normal list request."
+   },
+   {
+    "verdict": "defect",
+    "reason": "A simple GET listing of existing files should return 200, and returning 500 indicates a server-side failure the documentation only allows for actual errors."
+   },
+   {
+    "verdict": "defect",
+    "reason": "A plain GET /api/files listing with no invalid inputs should return 200 with the list; returning 500 indicates a server error, which the documentation only attributes to error cases, not a successful listing."
+   }
+  ],
+  "M024": [
+   {
+    "verdict": "unclear",
+    "reason": "The 404 on booking creation is unexplained by the documentation; the test reuses the same passenger ID twice, which might legitimately be rejected, but the docs don't say duplicate passengers are invalid or map that to 404."
+   },
+   {
+    "verdict": "defect",
+    "reason": "All referenced resources (flight, user, passengers) exist, so the booking creation should succeed (201) and decrement economy seats by 3; returning 404 and leaving seats unchanged violates the documented behavior."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The flight and referenced resources exist (the follow-up GET returns the flight), yet the booking creation returned 404 instead of 201, violating the documented behavior."
+   }
+  ],
+  "M031": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "PUT /api/flights/{id} updates an existing flight in place, so the flight with id \"a50000000000000000000001\" should still appear (with its new status) in GET /api/flights; expecting it to be absent contradicts documented update semantics."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test's stated purpose is that the updated flight's status appears in the list, so expecting no element with the updated flight's id contradicts its own goal; the API returning the flight in the list is acceptable."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test expects no flight to match the updated flight's identifier, but after a successful PUT the updated flight should still appear in the list, so the expectation contradicts the documented update-then-list behavior."
+   }
+  ],
+  "M032": [
+   {
+    "verdict": "defect",
+    "reason": "The GET booking response returned the flightID field as a populated flight object instead of the string ID documented for the booking response, even though the ID matches the expected updated flight."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The GET booking response should return flightID as a string per the documented schema, but the API returned a fully populated flight object in its place."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The GET booking response returns flightID as a populated flight object instead of the string ID documented in the response schema."
+   }
+  ],
+  "M034": [
+   {
+    "verdict": "defect",
+    "reason": "GET by filename for a nonexistent file should return 404 per the documentation, and the 500 status is reserved for server errors or malformed MongoDB IDs, which do not apply to a filename lookup."
+   },
+   {
+    "verdict": "defect",
+    "reason": "GET by filename for a nonexistent file should return 404 per the documented statuses; the 500 fallback is only documented for malformed MongoDB IDs (the DELETE case), so returning 500 for a merely absent filename breaks the API contract."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The request uses a valid (nonexistent) filename identifier, which per the documentation should return 404, not 500; the 500 case is only for malformed IDs."
+   }
+  ],
+  "M035": [
+   {
+    "verdict": "defect",
+    "reason": "The test queries bookings for a valid, just-created 24-hex userID, which per the documentation should return 200 with a list, but the API returned 500."
+   },
+   {
+    "verdict": "defect",
+    "reason": "GET /api/bookings/user/{userID} with a valid 24-hex userID of an existing user should return 200 with a list, not a 500 server error, and the documented 500 case only covers malformed IDs."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The GET for another valid existing user (user2 fixture) should return 200 with their booking list per the documentation, but the API returned 500."
+   }
+  ],
+  "M038": [
+   {
+    "verdict": "defect",
+    "reason": "The DELETE of a valid, existing flight returned 500 instead of 200, and the flight remained in the list and retrievable by ID, indicating the API failed to perform a documented successful deletion."
+   },
+   {
+    "verdict": "defect",
+    "reason": "DELETE on a valid flight ID returned 500 instead of 200 and the flight remained in the list, breaking the documented delete behavior."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The DELETE on a valid, existing flight ID returned 500 instead of 200, leaving the flight in the list and retrievable, which violates the documented delete behavior for a well-formed ID."
+   }
+  ],
+  "M046": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The created flight departs from Hà Nội, so the search from Đà Nẵng correctly returns no matching results, and expecting the flight id in that search is incorrect."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "The search returned no results, but without knowing the fixture airports' cities it cannot be determined whether the search is broken or the created flight simply does not match the searched cities."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The search-other query (Đà Nẵng → Hà Nội) correctly returns no flights since the created flight departs Hà Nội to TP.HCM, so expecting it in that result is an invalid expectation."
+   }
+  ],
+  "M047": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "A list endpoint returning an empty array is valid; the test's assumption that content must exist is not guaranteed by the documentation."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The API's 200 response with an empty array is valid since the documentation does not guarantee any content exists, so expecting a count greater than 0 is an unwarranted assumption."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "The test expected a non-empty array but got 0 records; without knowing whether content exists in the database, this could be an empty-but-valid response or a data/API defect."
+   }
+  ],
+  "M048": [
+   {
+    "verdict": "defect",
+    "reason": "The PUT request with a valid booking ID and an allowed flightClass value matches the documented updateBooking contract, so returning 500 instead of 200 indicates the API failed to perform a documented valid update."
+   },
+   {
+    "verdict": "defect",
+    "reason": "PUT with a valid booking id and a valid flightClass value should not return 500; the documented 500 case only covers malformed IDs, so the API is misbehaving."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The PUT request body conforms to the documented schema (flightClass is a valid optional field), yet the API returned 500 instead of 200, indicating a server-side failure on a valid request."
+   }
+  ],
+  "M049": [
+   {
+    "verdict": "defect",
+    "reason": "Creating a booking for a user should cause that booking to appear in the user's bookings list, but the after-GET shows it was not added."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "The test expects the user's booking count to equal 3 after creation, but without knowing the user's booking count before the POST (which is not shown), we cannot tell whether the API failed to add the booking or the test simply assumed a wrong starting count."
+   },
+   {
+    "verdict": "defect",
+    "reason": "After creating a booking, the user's bookings list should include the new booking, but the count stayed the same, indicating the API failed to associate the booking with its user."
+   }
+  ],
+  "M050": [
+   {
+    "verdict": "defect",
+    "reason": "The test uses a valid-format but nonexistent ID, which per the documentation should return 404, yet the API returned 500."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation explicitly states that 500 includes some malformed/invalid ID cases in the current implementation, and the API is allowed to return 500 here."
+   },
+   {
+    "verdict": "defect",
+    "reason": "A valid-format but nonexistent MongoDB ID should return 404 per the documentation; the 500 is only documented for malformed IDs."
+   }
+  ],
+  "M051": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The rejected booking was never created, and the list legitimately contains other pre-existing bookings with passengerCount 2, so expecting the list to contain no such elements is an invalid expectation."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The not_contains check on the whole booking list is too broad—existing fixture bookings can legitimately have passengerCount 2, so the list containing such elements does not prove the mismatched POST was accepted."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The API apparently accepted a booking where passengerIDs.length (1) differs from passengerCount (2), violating its documented validation rule, so the created booking appears in the list."
+   }
+  ],
+  "M055": [
+   {
+    "verdict": "unclear",
+    "reason": "The documentation does not specify how passengerCount filters results (e.g., per-class vs. combined seat availability), and the test's seat configuration is truncated, so the expected exclusion for 3 passengers cannot be confirmed as either a documented rule or an unreasonable expectation."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The search endpoint returned a flight whose available seats (2) are fewer than the requested passengerCount (3), violating the documented behavior that search results must have enough seats for the passenger count."
+   },
+   {
+    "verdict": "defect",
+    "reason": "Searching flights by passenger count is expected to only return flights with enough available seats, but the API returned a flight with only 2 seats when 3 passengers were requested."
+   }
+  ],
+  "M056": [
+   {
+    "verdict": "defect",
+    "reason": "All referenced resources (user, flight, passengers) exist and the request satisfies the documented schema (duplicate passenger IDs are not prohibited), so a 404 'not found' response is not justified by the documentation."
+   },
+   {
+    "verdict": "defect",
+    "reason": "All referenced resources (user, flight, passengers) exist and the request satisfies the documented constraints (passengerIDs length equals passengerCount), so a 404 is not justified by the documentation."
+   },
+   {
+    "verdict": "defect",
+    "reason": "All referenced User, Flight, and Passenger resources exist and passengerIDs length matches passengerCount, so per the documentation the API should return 201, and returning 404 (resource not found) for a valid request violates its contract."
+   }
+  ],
+  "M058": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation only specifies the 200 response contains a string message without fixing its content, so the actual message 'Aircraft deleted successfully' is acceptable and the test wrongly expects an exact string."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation's 'Thao tác thành công' is a description of the 200 status, not a mandated exact response message, so the API's 'Aircraft deleted successfully' is acceptable."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation only specifies the response message as an arbitrary string, so 'Aircraft deleted successfully' satisfies the contract; the test wrongly expects the status description text as the exact message."
+   }
+  ],
+  "M059": [
+   {
+    "verdict": "unclear",
+    "reason": "The create response's message field is documented only as a string, so it is unknown whether it actually contains a valid 24-hex ID; if it does not, the 500 (which the docs say covers invalid ID formats) is acceptable, but if it does, the 500 would be a defect."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The create response only guarantees a string 'message' with no documented format as an ID, and the docs explicitly note that 500 can occur for invalid-ID formats, so using /message as the path id and expecting 200 is not justified by the documentation."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "The update returned 500, which the documentation says can happen for malformed IDs, and it cannot be determined whether the create response's message field actually contains a valid 24-hex ID as the test assumes."
+   }
+  ],
+  "M064": [
+   {
+    "verdict": "defect",
+    "reason": "A plain GET /api/files with no parameters returning 500 indicates a server error, which the documentation attributes to server-side faults rather than acceptable behavior."
+   },
+   {
+    "verdict": "defect",
+    "reason": "A plain GET /api/files with no parameters should not trigger a server error; the documented 500 only covers server faults/invalid-ID cases, so returning 500 for a valid list request breaks the API's expected behavior."
+   },
+   {
+    "verdict": "defect",
+    "reason": "A simple GET /api/files list request with no parameters should not fail with 500; the documentation says 200 returns the list, and 500 is only noted for invalid-ID cases, so the server is broken."
+   }
+  ],
+  "M076": [
+   {
+    "verdict": "defect",
+    "reason": "Creating a booking should add it to the user's bookings list, but the user's booking count did not increase after the booking was created."
+   },
+   {
+    "verdict": "defect",
+    "reason": "Updating only name and username should not alter the user's bookings, yet the bookings list shrank from 4 to 3 after the PUT, indicating the update endpoint wrongly modifies booking data."
+   },
+   {
+    "verdict": "defect",
+    "reason": "After creating a booking for the user, the user's bookings list should include the new booking (expected 4), but the API returned only 3, indicating createBooking failed to update the user's bookings."
+   }
+  ],
+  "M078": [
+   {
+    "verdict": "defect",
+    "reason": "The list-after comparison disagrees with the unchanged expectation, implying the API created a booking even though the userID does not exist, violating the documented 404 rejection requirement."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "The expected and actual booking lists shown in the disagreement appear identical (both truncated at the same point), and the POST attempt's response is not shown, so there is no visible evidence of a defect or a bad expectation."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "The expected and actual booking lists shown in the disagreement appear identical (both truncated at the same point), and the POST attempt's status is not shown, so it cannot be determined whether the API wrongly accepted the nonexistent userID or the test's expectation is faulty."
+   }
+  ],
+  "M085": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The GET step uses a randomly generated object_id rather than the ID of the content created in the POST step, so a 404 is the correct response for a nonexistent resource."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The GET step uses a freshly generated object_id not linked to the created content, so a 404 for a nonexistent ID is acceptable behavior."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test's GET uses a freshly generated object_id instead of the ID of the created content, so a 404 is acceptable behavior."
+   }
+  ],
+  "M089": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation only specifies flightDuration as a string without any format, so the test's expectation of a specific \"3h 30m\" formatting is not backed by the API contract."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation specifies flightDuration only as a string without any format, so returning \"3hr 30m\" is acceptable and the test's expectation of \"3h 30m\" is an undocumented format assumption."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation only specifies flightDuration as a string without any format, so returning \"3hr 30m\" is acceptable and the test's expectation of \"3h 30m\" imposes an undocumented format."
+   }
+  ],
+  "M099": [
+   {
+    "verdict": "defect",
+    "reason": "The test checks that moving the booking to flightB reduces its available seats (5 - 2 = 3), but the API left flightB's seats at 5, meaning the update did not reserve seats on the new flight as the documented behavior implies."
+   },
+   {
+    "verdict": "defect",
+    "reason": "Moving a booking to a new flight should decrement the new flight's available seats (and refund the old flight's), but the API left the new flight's seats unchanged (5 instead of 3), violating the obvious seat-inventory rule of the domain."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The test's intent is that moving the booking to flightB decrements flightB's economy seatsAvailable from 5 to 3, but the API left it at 5, so the seat-deduction behavior is missing."
+   }
+  ],
+  "M101": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not require email uniqueness, so returning 201 for a duplicate email does not violate the documented contract."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not specify email uniqueness, so creating a second passenger with the same email and returning 201 is consistent with the documented behavior."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not state that email must be unique, so returning 201 for a duplicate email does not violate the documented contract."
+   }
+  ],
+  "M107": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not specify any uniqueness constraint on email, so returning 201 for a duplicate email does not violate the documented contract."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not specify any uniqueness constraint on email, so the API accepting a duplicate email with 201 is consistent with its documented behavior."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not state that emails must be unique, so the API accepting a duplicate email with 201 does not violate its documented contract."
+   }
+  ],
+  "M109": [
+   {
+    "verdict": "defect",
+    "reason": "After deletion, GET by a valid ID should return 404 and the booking should disappear from the list, but the API returned 500 and the deleted booking still appears in the list."
+   },
+   {
+    "verdict": "defect",
+    "reason": "After deletion, GET /api/bookings/{id} with a valid 24-hex ID should return 404 per the documentation, but the API returned 500, which is only documented for malformed IDs."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The booking still appears in the list after DELETE and subsequent GETs return 500 instead of 404, indicating the delete operation failed or corrupted state, which violates the documented behavior that a deleted booking no longer exists."
+   }
+  ],
+  "M112": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The API correctly added the new booking (the user's bookings list now contains 3 IDs, one more than before), and the test's expectation 'eq 3' appears to compare the bookings array itself to the number 3 rather than to the expected array contents/length."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The after response actually contains 3 bookings (matching the expected count), but the test compares the bookings array itself to the number 3 instead of checking its length."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The API correctly added the new booking (the after-response contains 3 booking IDs including the newly created one), so the failure comes from the test comparing a scalar 3 against the bookings array rather than its length."
+   }
+  ],
+  "M113": [
+   {
+    "verdict": "defect",
+    "reason": "Deleting a user apparently removed or hid the user's booking from the list, which is not documented behavior (deleteUser only documents removing the user), so the created booking's ID is no longer returned."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test hard-codes a specific booking _id, but the API is free to assign any generated id, and the documented behavior (the deleted user's booking still appearing in the list) is what actually happened."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "Nothing in the documentation says deleting a user removes or changes bookings, so the booking remaining in the list with its own _id is acceptable behavior, and the test's expectation of a different specific _id is not supported by the documented contract."
+   }
+  ],
+  "M118": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The API correctly returns the still-existing booking with a valid 24-hex MongoDB _id, while the test's expected value \"t8b864507\" is not a valid booking ID and appears to be a mismatched fixture/expectation."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The expected booking ID \"t8b864507\" is not a valid 24-hex-character MongoDB ObjectId, while the actual returned ID \"6b36195d484f8c4a66460411\" matches the documented pattern, so the test's expectation is wrong."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The API returned a valid 24-hex MongoDB-style booking ID while the test expected an arbitrary string 't8b864507' that is not required by the documentation."
+   }
+  ],
+  "M123": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not specify that email must be unique, so creating two passengers with the same email and returning 201 is consistent with the documented behavior."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not specify that emails must be unique, so creating a second passenger with the same email and returning 201 is acceptable behavior."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not state that email must be unique, so the API returning 201 for a duplicate email does not violate any documented rule, making the test's expectation of 400 unfounded."
+   }
+  ],
+  "M125": [
+   {
+    "verdict": "unclear",
+    "reason": "The documentation permits a 500 response for server errors, and without knowing why the implementation returned 500 (e.g., a genuine server fault vs. an unhandled edge case), it cannot be determined whether the API or the test is at fault."
+   },
+   {
+    "verdict": "defect",
+    "reason": "A plain GET /api/files with no invalid parameters should return the 200 list per the documentation, so an unconditional 500 indicates a server-side failure."
+   },
+   {
+    "verdict": "defect",
+    "reason": "A plain GET /api/files with no parameters should return the file list (200), and returning 500 indicates a server-side failure on an ordinary documented request."
+   }
+  ],
+  "M131": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The create response only contains a message string, not an ID, so the test passes an invalid ID to PUT, and the documentation explicitly allows 500 for malformed IDs."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test uses the create response's /message field as the id, which is not a valid ObjectId, and the documentation explicitly states that invalid ID formats can produce 500 in the current implementation."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation explicitly allows 500 for malformed IDs in the current implementation, and the test assumes the create response's /message is a valid 24-hex content ID, which the documentation never guarantees."
+   }
+  ],
+  "M132": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The API's documented statuses for getAircraftsByType include 404 (resource not found), so returning 404 when no aircraft of the requested type exists is acceptable, and the test should not insist on 200."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation explicitly lists 404 as a valid response for getAircraftsByType, so returning 404 when no aircraft match the filter type (Regional Jet) is acceptable behavior, not a defect."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The API's 404 response for a type with no matching aircraft is a documented status ('Không tìm thấy tài nguyên'), so the test's expectation of 200 is not justified by the documentation."
+   }
+  ],
+  "M133": [
+   {
+    "verdict": "defect",
+    "reason": "A GET for a nonexistent filename should return 404 per the documentation, and returning 500 (reserved for server errors or malformed-ID cases) for a simply missing file breaks the documented contract."
+   },
+   {
+    "verdict": "defect",
+    "reason": "GET is documented to accept a filename and return 404 when the resource is not found, but a nonexistent filename returned 500, and the 500 carve-out only covers malformed MongoDB IDs, not filenames."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The documentation says GET accepts a filename and returns 404 when the resource is not found, so returning 500 for a nonexistent filename (not a malformed ID) violates the documented behavior."
+   }
+  ],
+  "M138": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test deletes a randomly generated object ID instead of the ID of the content it created, so a 404 from DELETE and the item still appearing in the list is acceptable behavior."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test deletes a randomly generated object_id instead of the created content's id, so the 404 is documented behavior and the created item 't05503975' correctly still appears in the list."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test deletes a randomly generated object_id instead of the created content's id, so a 404 and the item remaining in the list is correct behavior."
+   }
+  ],
+  "M140": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The create response only contains a message field, so the test incorrectly uses it as an id; GET with that invalid id returns 500, which the documentation explicitly allows for malformed IDs."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test treats the create response's 'message' field as the created content's ID, but the documented response only contains a string message (no ID), so the GET uses a malformed ID and the documented 500 for invalid ID formats is acceptable."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The create operation's documented response only contains a message string with no ID field, so the test's attempt to extract an ID from /message yields an invalid ID, and the GET returning 500 for a malformed ID is explicitly documented behavior."
+   }
+  ],
+  "M141": [
+   {
+    "verdict": "defect",
+    "reason": "All referenced user, flight, and passenger IDs exist as fixtures and the request satisfies the documented constraints (passengerIDs length equals passengerCount), so a 404 'resource not found' is not justified by the documentation."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The request satisfies all documented constraints (passengerIDs.length equals passengerCount and all referenced entities exist), yet the API returned 404 'resource not found' instead of 201 — at best it should return 400 if it rejects duplicate passenger IDs, which the docs don't forbid."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The request satisfies all documented constraints (passengerIDs length equals passengerCount and all IDs exist as fixtures), so returning 404 for existing resources violates the documented behavior."
+   }
+  ],
+  "M144": [
+   {
+    "verdict": "defect",
+    "reason": "The PUT request sent a type value outside the documented enum, but the API returned 200 and accepted the update instead of rejecting the invalid input."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The API accepted a PUT update with a type value outside the documented enum ('__invalid_enum_0') and returned 200, violating the schema's enum constraint and altering data it should have rejected."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The API accepted a PUT with a 'type' value outside the documented enum and returned 200, violating the documented schema constraint."
+   }
+  ],
+  "M149": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test compares the created flight's flightCode against an airport fixture's _id (a10000000000000000000001), but the actual value is a valid airport document, showing the test wired the wrong fixture/path into the comparison rather than any API misbehavior."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test compares an airport's ID string against a full airport object (extracted via the wrong path), so the mismatch stems from the test's own expectation, not an API contract violation."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test expects the flightCode field to equal an airport's 24-hex _id (\"a10000000000000000000001\"), which contradicts the documented schema where flightCode is a flight code string and the created flight is nested under response.flight, so the test's extraction path/expectation is wrong."
+   }
+  ],
+  "M153": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not specify that emails must be unique, so returning 201 for a second passenger with the same email does not violate the documented contract."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not state that email must be unique, so creating a second passenger with the same email and returning 201 is consistent with the documented behavior."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not state that email must be unique, so creating a second passenger with the same email and returning 201 is acceptable behavior."
+   }
+  ],
+  "M161": [
+   {
+    "verdict": "unclear",
+    "reason": "The test result does not show whether the POST /api/bookings step actually succeeded (e.g., returned 201), so we cannot tell if the API failed to register the booking or the booking was never created; also the ranking endpoint's semantics (e.g., top-N cutoffs) are undocumented."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The popular-flights ranking returns a top list (5 items) and a single new booking is not guaranteed to enter it, so the API's response is acceptable while the test's expectation is unwarranted."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "The documentation does not specify how many flights the popularity ranking returns or how flights are ranked, so a flight with a single new booking may legitimately not appear among the returned top entries."
+   }
+  ],
+  "M162": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The search endpoint expects city names for departureCity/destinationCity, but the test passes airport IDs from fixtures, so the API correctly returning zero matches is acceptable behavior."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The search endpoint expects city names (departureCity/destinationCity as strings), but the test passes airport ObjectId fixtures, so returning no matching flights is acceptable behavior."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "error: LLM proposal rejected: JSONDecodeError"
+   }
+  ],
+  "M166": [
+   {
+    "verdict": "unclear",
+    "reason": "The disagreement shows the expected aircraft _id versus the aircraft's code value, but without knowing which response field the test compared, we cannot tell whether the API returned the wrong field or the test compared the wrong field."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The GET after deletion returned the aircraft successfully (it was not deleted), so the test's purpose is met; the value mismatch arises from the test comparing the aircraft's code field against an expected _id value, which is a faulty expectation rather than an API defect."
+   },
+   {
+    "verdict": "defect",
+    "reason": "GET /api/aircrafts/{id} returned an aircraft whose _id is \"QA-SEED-01\", which neither matches the requested fixture id \"a20000000000000000000001\" nor the documented 24-hex-character _id pattern."
+   }
+  ],
+  "M169": [
+   {
+    "verdict": "defect",
+    "reason": "The update request with a valid password body should return 200, but returned 500, so the password was never changed (old password still works, new one rejected), violating the documented update behavior."
+   },
+   {
+    "verdict": "defect",
+    "reason": "After updating the password, the old password still authenticates (200 instead of 401) and the new password is rejected, showing the update did not actually change the stored password, which violates the documented update behavior."
+   },
+   {
+    "verdict": "defect",
+    "reason": "After the password update, the old password still authenticates while the new one is rejected, meaning the updateUser operation failed to actually change the password."
+   }
+  ],
+  "M175": [
+   {
+    "verdict": "defect",
+    "reason": "GET /api/bookings/{id} returned a flight document (with flightCode, aircraft, etc.) instead of the booking object documented for that endpoint, so the API returned the wrong resource."
+   },
+   {
+    "verdict": "defect",
+    "reason": "GET /api/bookings/{id} returned a flight document (flightCode, aircraft, seat prices) instead of the booking object with userID, passengers, and totalPrice as documented."
+   },
+   {
+    "verdict": "defect",
+    "reason": "GET /api/bookings/{id} returned the flightID field as a fully populated flight object instead of the reference ID string required by the documented response schema."
+   }
+  ],
+  "M180": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation does not state that aircraft codes must be unique, so the API accepting a duplicate code with 201 does not violate any documented behavior."
+   },
+   {
+    "verdict": "defect",
+    "reason": "Aircraft codes are identifiers that should be unique by an obvious rule of the domain, so accepting a duplicate code with 201 instead of rejecting it with 400 is a defect."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation for createAircraft does not state that aircraft codes must be unique, so the API accepting a duplicate code with 201 does not violate its documented contract."
+   }
+  ],
+  "M184": [
+   {
+    "verdict": "defect",
+    "reason": "The documentation says 404 for a not-found resource and 500 only for malformed IDs, but the API returned 500 for a well-formed identifier that simply doesn't exist."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation explicitly states that 500 is returned for some invalid-format IDs in the current implementation, and a generated unique identifier is not a valid MongoDB file ID, so a 500 response is acceptable."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test sent an arbitrary string that is not a valid MongoDB ID, and the documentation explicitly states that 500 covers malformed-ID cases, so a 500 response is acceptable."
+   }
+  ],
+  "M193": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test uses a freshly generated object_id for the PUT/GET path parameter instead of the ID returned by the create step, so a 404 for a nonexistent resource is acceptable API behavior."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The test updates the content it just created (using the same generated object id in update and get), and a successful creation followed by 404 on update indicates the API fails to find an existing resource."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test uses a freshly generated object_id for the PUT path rather than the ID of the content it created, so a 404 for a non-existent resource is correct behavior."
+   }
+  ],
+  "M194": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test extracts the ID from the create response's /message field, which per the documentation is just a message string (not an ID), so the GET with an invalid ID naturally fails with 500."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test extracts the ID from the create response's /message field, but the documented create response only contains a message string, not an ID, so the subsequent GET uses an invalid ID and a 500 is consistent with the documented behavior."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation explicitly states that 500 can occur for malformed IDs in the current implementation, and the test extracts the id from the create response's 'message' field, which the docs define as a plain string message rather than an ID, so expecting 200 is not justified."
+   }
+  ],
+  "M198": [
+   {
+    "verdict": "unclear",
+    "reason": "The test expects a hardcoded passenger ID but the fixture passenger IDs' actual values are unknown, so we cannot tell whether the API stored wrong passengers or the expectation doesn't match the fixture."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The test expects the booking to store the passenger IDs that were sent in the create request, but the returned passengers list contains none of the expected IDs, indicating the API did not persist the submitted passenger list."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The booking was created with the given passenger IDs, but the retrieved booking's passengers list contains none of them, so the API fails to persist the submitted passenger list."
+   }
+  ],
+  "M212": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The test uses the create response's /_id field for the delete/get path id, but createContent's documented response only contains a message field, so the id is invalid and the documented 500 for malformed IDs is acceptable behavior."
+   },
+   {
+    "verdict": "defect",
+    "reason": "The deleted content's ID is a valid 24-hex ID created by the API itself, so GET after deletion should return 200 in the list and 404 for the deleted item, not 500, which the documentation only reserves for malformed-ID cases."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "The create response is documented to return only a message, so the test's extraction of /_id is questionable, yet the unexplained 500 on the plain GET list call cannot be reconciled with the documentation, leaving the cause undetermined."
+   }
+  ],
+  "M213": [
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation explicitly allows 404 when no matching resource is found, so returning 404 for a type with no aircraft (e.g., Wide Body after only creating a Narrow Body aircraft) is acceptable, and the test should not insist on 200."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "The documentation explicitly allows 404 for the type-filter endpoint, so returning 404 when no aircraft of the requested type exists (e.g., 'Wide Body' when only a 'Narrow Body' aircraft was created) is consistent with the documented behavior, and the test should not insist on 200."
+   },
+   {
+    "verdict": "wrong_expectation",
+    "reason": "No Wide Body aircraft was created, so a 404 for that type is acceptable under the documented statuses, and the test's expectation of 200 is not guaranteed by the documentation."
+   }
+  ],
+  "M215": [
+   {
+    "verdict": "unclear",
+    "reason": "The documentation for the popular-flights ranking is too vague to determine what the count represents or whether the booking creation succeeded, so the mismatch between expected 6 and actual 5 cannot be attributed to either side."
+   },
+   {
+    "verdict": "unclear",
+    "reason": "The documentation gives no details on how popular-flights rankings are computed or refreshed, so it cannot be determined whether the count of 5 instead of 6 is a defect or an incorrect test expectation."
+   },
+   {
+    "verdict": "defect",
+    "reason": "A successfully created booking should increase the flight's booking count in the popular-flights ranking, but the after count (5) did not reflect the new booking."
+   }
+  ]
+ }
+}

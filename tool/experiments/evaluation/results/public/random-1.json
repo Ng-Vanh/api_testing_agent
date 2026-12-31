@@ -1,0 +1,4105 @@
+{
+ "arm": "random",
+ "round": 1,
+ "variants": [
+  "booking-price",
+  "cancel-seats",
+  "passenger-shape",
+  "price-ignores-count",
+  "no-seat-hold",
+  "accept-count-mismatch",
+  "accept-bad-times",
+  "delete-airport-noop",
+  "update-aircraft-lost",
+  "update-booking-stale-price",
+  "user-link-missing",
+  "search-wrong-destination",
+  "cancel-unknown-booking-ok",
+  "create-airport-says-200",
+  "unknown-flight-empty-200",
+  "flight-without-classes",
+  "revenue-as-text",
+  "user-bookings-as-count",
+  "duplicate-airport-code",
+  "passenger-any-email",
+  "rename-to-taken-username",
+  "login-any-password",
+  "statistics-count-off",
+  "search-ignores-seats",
+  "class-change-single-price",
+  "delete-user-noop",
+  "flight-status-lost",
+  "move-keeps-old-seats",
+  "cancel-keeps-user-link",
+  "content-change-lost",
+  "login-returns-hash",
+  "user-bookings-of-everyone",
+  "passenger-list-shows-bookings"
+ ],
+ "tests": [
+  {
+   "id": "random-1-0",
+   "key": "c95fe252fa8d72f646d6290a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-1",
+   "key": "fce4a88facca3846e8bba3fc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-2",
+   "key": "38a7a2ba107e7a6f26f7058a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-3",
+   "key": "5faa0ec8e5e06c3b11b7ff00",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-4",
+   "key": "06d2a31892bcded9c62c0675",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "random-1-5",
+   "key": "ea034e7d7aa5db04ee9ac622",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-6",
+   "key": "589456fff81a1ee73e15fd3b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-7",
+   "key": "7deada3bf2c3e424a5de2fd1",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-8",
+   "key": "048c3d4b545e45ec31779250",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-9",
+   "key": "68d700b5bda4e9efbb605808",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-10",
+   "key": "3faaf340d633304df5376b77",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-11",
+   "key": "d2912c9ef360d27f15e37b79",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-12",
+   "key": "234c158b65bacca11f786b97",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-13",
+   "key": "0d81b5ea4e85a1a4792bd12d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-14",
+   "key": "ee6a78c142cd77a022708a81",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-15",
+   "key": "cb2f63271bd6095936059f20",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-16",
+   "key": "fb6ad0a6eb73e3b007c15f12",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-17",
+   "key": "987472bbe893c8ac4305b83e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-18",
+   "key": "0bb794b5b4cf5299e20f7f1d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-19",
+   "key": "dff9025f2814aff78e517f09",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-20",
+   "key": "bd5e0f70c8e87142d05697ac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "user-bookings-as-count"
+   ]
+  },
+  {
+   "id": "random-1-21",
+   "key": "b669994c0138d8bb7c491974",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-22",
+   "key": "2780d890e3e72cdaeb9cffac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-23",
+   "key": "84538e325b6735728fbb619c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-24",
+   "key": "a0c9f8bf51dc70f194c577fa",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-25",
+   "key": "cf4b169dc6da59a2eb370a3d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-26",
+   "key": "3f4772a62c309e58fc42a0ae",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-27",
+   "key": "9d1beef8925196a1c99512ed",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-28",
+   "key": "9df9655fb9724bb8de9498cd",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-29",
+   "key": "f0531de9a3292d43d180af03",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-30",
+   "key": "560b6c4a4232d43c38e90d81",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-31",
+   "key": "d4b7adbc72cecc3975e7bb83",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-32",
+   "key": "ae9e6988eb3282d569c19abe",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "revenue-as-text"
+   ]
+  },
+  {
+   "id": "random-1-33",
+   "key": "3e7348a3f29335ddcdffec38",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-34",
+   "key": "009d9b18eda2fee66884167f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-35",
+   "key": "d236a67ceb60266ce466d775",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-36",
+   "key": "f31d25c13fcc45eb72282c95",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-37",
+   "key": "7a8ab1a3ba456dac48ebb419",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "unknown-flight-empty-200"
+   ]
+  },
+  {
+   "id": "random-1-38",
+   "key": "4823ad15968bd4407fb906d9",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-39",
+   "key": "1be070da472ef0d7098a3d2e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-40",
+   "key": "e9d8d296f5eea85a70205256",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-41",
+   "key": "628ff25c218a942b8c9a7ae3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-42",
+   "key": "20d5419fe9c34624d3fffdac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "passenger-shape"
+   ]
+  },
+  {
+   "id": "random-1-43",
+   "key": "d3b71b132192e173be59a112",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-44",
+   "key": "d21d9372005a93a4a4452c30",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-45",
+   "key": "4af8241b30d8e8a712ff32fc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-46",
+   "key": "0e5b24f92d985b7d07f77bf3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-47",
+   "key": "cb06050e2a78c258326eb2fb",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-48",
+   "key": "f7be56f2e103e5b19792ef6a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-49",
+   "key": "3faaf340d633304df5376b77",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-50",
+   "key": "4a070ed74eae603d6e4f5ba5",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-51",
+   "key": "ac3ec60459a6342d7b7752c3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-52",
+   "key": "c142421c30a8bfc47991f062",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-53",
+   "key": "0d81b5ea4e85a1a4792bd12d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-54",
+   "key": "d74c5f8e71067c631a1e28c7",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-55",
+   "key": "589456fff81a1ee73e15fd3b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-56",
+   "key": "437c372c60d3a53109ee29ee",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-57",
+   "key": "dd43e459b616b6d1881169a7",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-58",
+   "key": "3ffff597229e37b4c2928c54",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-59",
+   "key": "dff9025f2814aff78e517f09",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-60",
+   "key": "79359dbc217ccf797eb4e569",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-61",
+   "key": "126f328947b45f947a89cecc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-62",
+   "key": "987472bbe893c8ac4305b83e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-63",
+   "key": "10b375097855ec739a343524",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-64",
+   "key": "9eeed7ae4488a09f43d19a15",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-65",
+   "key": "67e6209a065a303fb8f61d9f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-66",
+   "key": "f31d25c13fcc45eb72282c95",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-67",
+   "key": "38fc9fe085cadea8762bba65",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-68",
+   "key": "68d700b5bda4e9efbb605808",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-69",
+   "key": "bf9a663fbdc3a67fb3d3cde8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-70",
+   "key": "4af8241b30d8e8a712ff32fc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-71",
+   "key": "d4b7adbc72cecc3975e7bb83",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-72",
+   "key": "dc0032d93594054ce39520d8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-73",
+   "key": "9007d821a6b5b60144f0c0b8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-74",
+   "key": "d21d9372005a93a4a4452c30",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-75",
+   "key": "a0c9f8bf51dc70f194c577fa",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-76",
+   "key": "b58cf9f365b1c7c8bb48a6c8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "random-1-77",
+   "key": "0f2465be2d7f688907f8b247",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-78",
+   "key": "6a3cf00ca2ce9102dad287ed",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-79",
+   "key": "cb2f63271bd6095936059f20",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-80",
+   "key": "9ab154f6aa220921aeb19f2d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-81",
+   "key": "775c3b0c8a942bf7726457af",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-82",
+   "key": "3d84d440b7cb403243ef0585",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-83",
+   "key": "bd84fc8fbeee958e80722bc8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-84",
+   "key": "b6ba58704d0a7987211d1888",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-85",
+   "key": "3e7348a3f29335ddcdffec38",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-86",
+   "key": "b669994c0138d8bb7c491974",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-87",
+   "key": "0bb794b5b4cf5299e20f7f1d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-88",
+   "key": "cd7587b443464b6d80afccd8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-89",
+   "key": "c0c6e75ef31c098abad5cdb0",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-90",
+   "key": "69b4ed6d94a733d6a223df89",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-91",
+   "key": "628ff25c218a942b8c9a7ae3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-92",
+   "key": "178f2b2df21b57adddeb3bef",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-93",
+   "key": "ae9e6988eb3282d569c19abe",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "revenue-as-text"
+   ]
+  },
+  {
+   "id": "random-1-94",
+   "key": "20d5419fe9c34624d3fffdac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "passenger-shape"
+   ]
+  },
+  {
+   "id": "random-1-95",
+   "key": "66ec5872f2d3c316673cea99",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-96",
+   "key": "569b9d14a167ad49893e9b5b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-97",
+   "key": "4af8241b30d8e8a712ff32fc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-98",
+   "key": "b669994c0138d8bb7c491974",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-99",
+   "key": "a9794c0fb34479c20e6cb1b2",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-100",
+   "key": "10b561ebb41ffb9fa436d9ee",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-101",
+   "key": "ae9e6988eb3282d569c19abe",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "revenue-as-text"
+   ]
+  },
+  {
+   "id": "random-1-102",
+   "key": "987472bbe893c8ac4305b83e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-103",
+   "key": "437c372c60d3a53109ee29ee",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-104",
+   "key": "df4f117282660ca06a7bf842",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-105",
+   "key": "589456fff81a1ee73e15fd3b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-106",
+   "key": "0bb794b5b4cf5299e20f7f1d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-107",
+   "key": "24d89eae090f6c51de88288a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-108",
+   "key": "bd5e0f70c8e87142d05697ac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "user-bookings-as-count"
+   ]
+  },
+  {
+   "id": "random-1-109",
+   "key": "3cc96e6bee58b51a6bad6de9",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-110",
+   "key": "38a7a2ba107e7a6f26f7058a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-111",
+   "key": "f53b25ca2293aee0957d9b32",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-112",
+   "key": "5bf5c451e815d2e203af22f5",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-113",
+   "key": "3faaf340d633304df5376b77",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-114",
+   "key": "cb2f63271bd6095936059f20",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-115",
+   "key": "d4b7adbc72cecc3975e7bb83",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-116",
+   "key": "64f793ea45832527015784f9",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-117",
+   "key": "1ee2252cb93edc07ac3091d3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-118",
+   "key": "20d5419fe9c34624d3fffdac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "passenger-shape"
+   ]
+  },
+  {
+   "id": "random-1-119",
+   "key": "a0c9f8bf51dc70f194c577fa",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-120",
+   "key": "33a0fac23650e1d65cb4d7d3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-121",
+   "key": "8a037c7cf82246e049cd6280",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-122",
+   "key": "dff9025f2814aff78e517f09",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-123",
+   "key": "6ebb477a272ce72e6331d45b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-124",
+   "key": "1f6291a6249ad6d0cc681ac5",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-125",
+   "key": "f31d25c13fcc45eb72282c95",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-126",
+   "key": "68d700b5bda4e9efbb605808",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-127",
+   "key": "7716e3d88ddea34d541ccd4e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-128",
+   "key": "3e7348a3f29335ddcdffec38",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-129",
+   "key": "0d81b5ea4e85a1a4792bd12d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-130",
+   "key": "13f88f243a6515935e0a8f63",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "random-1-131",
+   "key": "72d754b826ee187bd3cdd630",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-132",
+   "key": "2780d890e3e72cdaeb9cffac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-133",
+   "key": "8f096e562dff3e25e06b8a4a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "unknown-flight-empty-200"
+   ]
+  },
+  {
+   "id": "random-1-134",
+   "key": "61de06d679ba4a087ff33c57",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-135",
+   "key": "d0c5bc11e54bb37e7f0df975",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-136",
+   "key": "6f2423e53a582703c674d028",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-137",
+   "key": "4fefccabb76e0b465d2abf48",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-138",
+   "key": "dd7d016e1461395d0afb46a8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-139",
+   "key": "565502a66495546af3467e84",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-140",
+   "key": "4051d30f73b9e9ce8776204e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-141",
+   "key": "27c663dafde599c5c0e0791e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-142",
+   "key": "23c67cd49bc8bfa84cf529de",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-143",
+   "key": "49a8088bc0b6faeeb2349310",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-144",
+   "key": "7c50304b4c723c3bfefeb299",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-145",
+   "key": "3e7348a3f29335ddcdffec38",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-146",
+   "key": "f701b9fa7280f24e2a9bc294",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-147",
+   "key": "987472bbe893c8ac4305b83e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-148",
+   "key": "437c372c60d3a53109ee29ee",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-149",
+   "key": "cd7587b443464b6d80afccd8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-150",
+   "key": "54f65e4a0ecef130f505459d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-151",
+   "key": "20d5419fe9c34624d3fffdac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "passenger-shape"
+   ]
+  },
+  {
+   "id": "random-1-152",
+   "key": "eff6b7872e55c39a87c13948",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-153",
+   "key": "f31d25c13fcc45eb72282c95",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-154",
+   "key": "4c74aff966c0f899f9636051",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-155",
+   "key": "cc2166d2780f5a32ed68d25a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-156",
+   "key": "a0c9f8bf51dc70f194c577fa",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-157",
+   "key": "68d700b5bda4e9efbb605808",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-158",
+   "key": "04b6fefd8c8e343740c50b61",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-159",
+   "key": "4bd83dd3dd76c2b9311effec",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-160",
+   "key": "8a037c7cf82246e049cd6280",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-161",
+   "key": "efbf64455d80ec34dcce4240",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-162",
+   "key": "5faa0ec8e5e06c3b11b7ff00",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-163",
+   "key": "0bb794b5b4cf5299e20f7f1d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-164",
+   "key": "3faaf340d633304df5376b77",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-165",
+   "key": "1a8d5acbaf3e7ce8089767f7",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-166",
+   "key": "c1c7c3eb911bbc6eb09d2014",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-167",
+   "key": "61158a9678ab717b03736369",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-168",
+   "key": "0f0b8afc57af7c90d7910e70",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-169",
+   "key": "883406f3b9578a860f2ba86f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-170",
+   "key": "a0ac133d63dee0953f8863dc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-171",
+   "key": "1b80c3834487cef011d6f296",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-172",
+   "key": "928a70ce9dbfab86b5c4711e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "random-1-173",
+   "key": "bcd65c9d099eef109df8be71",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-174",
+   "key": "6ef66f9d6cbff2d700b7c815",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-175",
+   "key": "2780d890e3e72cdaeb9cffac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-176",
+   "key": "f4420c5c524906a4eb64a144",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-177",
+   "key": "87a5de7ac12d606a305c90a6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "unknown-flight-empty-200"
+   ]
+  },
+  {
+   "id": "random-1-178",
+   "key": "766585f59b922c5764b97f22",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-179",
+   "key": "c95fe252fa8d72f646d6290a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-180",
+   "key": "8905772b3d78530b3ae4c2ed",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-181",
+   "key": "0d81b5ea4e85a1a4792bd12d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-182",
+   "key": "589456fff81a1ee73e15fd3b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-183",
+   "key": "cb2f63271bd6095936059f20",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-184",
+   "key": "dff9025f2814aff78e517f09",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-185",
+   "key": "4af8241b30d8e8a712ff32fc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-186",
+   "key": "b669994c0138d8bb7c491974",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-187",
+   "key": "66691bdd54cb4e665938af24",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-188",
+   "key": "d4b7adbc72cecc3975e7bb83",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-189",
+   "key": "ae9e6988eb3282d569c19abe",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "revenue-as-text"
+   ]
+  },
+  {
+   "id": "random-1-190",
+   "key": "d21d9372005a93a4a4452c30",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-191",
+   "key": "0133ef2d66dab26ca10b19f0",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-192",
+   "key": "bdd2e2edc15b8a4eb8f835f4",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-193",
+   "key": "451f408cd53050f12dbb18c3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-194",
+   "key": "5f49f2eb781e538b55db6e8c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-195",
+   "key": "ae9e6988eb3282d569c19abe",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "revenue-as-text"
+   ]
+  },
+  {
+   "id": "random-1-196",
+   "key": "337a382812ff3fdf92189995",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "random-1-197",
+   "key": "1e145c2f519e81cea4a41c22",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-198",
+   "key": "9c5b0b32f976e200ab2b821c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-199",
+   "key": "b669994c0138d8bb7c491974",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-200",
+   "key": "20d5419fe9c34624d3fffdac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "passenger-shape"
+   ]
+  },
+  {
+   "id": "random-1-201",
+   "key": "bdd154c09bdd6e241eaa1449",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-202",
+   "key": "e14a382314f0a18c6aea4019",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-203",
+   "key": "cb2f63271bd6095936059f20",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-204",
+   "key": "a25aecebf481d9ac334c3ca5",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-205",
+   "key": "16bc4ff414dd3114b9301620",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-206",
+   "key": "f31d25c13fcc45eb72282c95",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-207",
+   "key": "3e4df1a0882d6c7e001cdce6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-208",
+   "key": "2c401b5d4d76fcee4354e464",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-209",
+   "key": "d2912c9ef360d27f15e37b79",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-210",
+   "key": "0d81b5ea4e85a1a4792bd12d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-211",
+   "key": "0bb794b5b4cf5299e20f7f1d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-212",
+   "key": "4af8241b30d8e8a712ff32fc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-213",
+   "key": "589456fff81a1ee73e15fd3b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-214",
+   "key": "c95fe252fa8d72f646d6290a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-215",
+   "key": "68d700b5bda4e9efbb605808",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-216",
+   "key": "3e7348a3f29335ddcdffec38",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-217",
+   "key": "987472bbe893c8ac4305b83e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-218",
+   "key": "9f7a4fa7d42afc733491c5a9",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-219",
+   "key": "9f58ec8725007e716cc87537",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-220",
+   "key": "a394c9d73e306986566fc252",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-221",
+   "key": "4bcaa6816780343e7b202f47",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-222",
+   "key": "6b4b663101b151036d866994",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-223",
+   "key": "c168bf163dac99d62f9537bc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-224",
+   "key": "42ee72ad4f982386efb76e0c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-225",
+   "key": "628ff25c218a942b8c9a7ae3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-226",
+   "key": "38a7a2ba107e7a6f26f7058a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-227",
+   "key": "02019145809204fa4deb271e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-228",
+   "key": "06805a779c406fc2df6d8bc1",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-229",
+   "key": "e458a66b1a462f75467ab3b5",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-230",
+   "key": "2ca2b3d5b2c73feac6411b29",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-231",
+   "key": "d21d9372005a93a4a4452c30",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-232",
+   "key": "3faaf340d633304df5376b77",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-233",
+   "key": "2f54e4448fa4b1a46a8a65db",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-234",
+   "key": "a83cb02b139a6519921ea1b7",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-235",
+   "key": "dff9025f2814aff78e517f09",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-236",
+   "key": "46d3c8cef22fae1ef03485ce",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-237",
+   "key": "4665f2e4421c670c24436495",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-238",
+   "key": "dc0032d93594054ce39520d8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-239",
+   "key": "492c2f486a82a3a62934913c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-240",
+   "key": "049e509570ba231281a27788",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-241",
+   "key": "0bb794b5b4cf5299e20f7f1d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-242",
+   "key": "f31d25c13fcc45eb72282c95",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-243",
+   "key": "ae9e6988eb3282d569c19abe",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "revenue-as-text"
+   ]
+  },
+  {
+   "id": "random-1-244",
+   "key": "69a803659fa1eb7640f3805b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-245",
+   "key": "b2d463f1a6da39b50698369d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-246",
+   "key": "24c3c9bfbb306cb30963be7f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-247",
+   "key": "68d700b5bda4e9efbb605808",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-248",
+   "key": "b669994c0138d8bb7c491974",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-249",
+   "key": "145db05dca5ddff132f07cc9",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-250",
+   "key": "a04dbc4802fc802cb7b50400",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-251",
+   "key": "dff9025f2814aff78e517f09",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-252",
+   "key": "eda2c3140bec3f43db96378a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-253",
+   "key": "3e7348a3f29335ddcdffec38",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-254",
+   "key": "cb2f63271bd6095936059f20",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-255",
+   "key": "20d5419fe9c34624d3fffdac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "passenger-shape"
+   ]
+  },
+  {
+   "id": "random-1-256",
+   "key": "987472bbe893c8ac4305b83e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-257",
+   "key": "921fc7c2aa65c281350cffb7",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-258",
+   "key": "ce01bdbee464f58e0d2af98a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-259",
+   "key": "a0c9f8bf51dc70f194c577fa",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-260",
+   "key": "212b9adcc40c3898054bf9b3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-261",
+   "key": "8792552e209cb39215251ab6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-262",
+   "key": "d677a5dfc7b031fc375d94e5",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "random-1-263",
+   "key": "d83ebac1bd289422884a8e95",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-264",
+   "key": "6c8a9f1df19df06478f7259a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-265",
+   "key": "d8a2d9b50a21f3305ffae19a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-266",
+   "key": "c0de436a465ed42750bfb44b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-267",
+   "key": "5615444b509596dcfa599be8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-268",
+   "key": "3faaf340d633304df5376b77",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-269",
+   "key": "d21d9372005a93a4a4452c30",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-270",
+   "key": "83df347057677a3e337ef97f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-271",
+   "key": "7b9d22b51c3bb0e218db02a2",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-272",
+   "key": "dc0032d93594054ce39520d8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-273",
+   "key": "d4b7adbc72cecc3975e7bb83",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-274",
+   "key": "71b4481c0e9591916f9a83fc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-275",
+   "key": "cc323b133595e3e3c645a8e4",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-276",
+   "key": "c5a84a256dd95dc147b3b576",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-277",
+   "key": "4af8241b30d8e8a712ff32fc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-278",
+   "key": "bd5e0f70c8e87142d05697ac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "user-bookings-as-count"
+   ]
+  },
+  {
+   "id": "random-1-279",
+   "key": "56b8209b71dbafb20c4cb61c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-280",
+   "key": "11ac34360fa5e14441c8614d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-281",
+   "key": "d3cd655520c0709e4fbe87ae",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-282",
+   "key": "589456fff81a1ee73e15fd3b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-283",
+   "key": "0d81b5ea4e85a1a4792bd12d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-284",
+   "key": "2a116f3902dad09fea5f172f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-285",
+   "key": "38a7a2ba107e7a6f26f7058a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-286",
+   "key": "5faa0ec8e5e06c3b11b7ff00",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-287",
+   "key": "56a3332431871454f8fb4ca5",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-288",
+   "key": "6c8a9f1df19df06478f7259a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-289",
+   "key": "68d700b5bda4e9efbb605808",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-290",
+   "key": "38a7a2ba107e7a6f26f7058a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-291",
+   "key": "e8a6dd1cf5784daf3a674ff2",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-292",
+   "key": "589456fff81a1ee73e15fd3b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-293",
+   "key": "d2912c9ef360d27f15e37b79",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-294",
+   "key": "5fa03cba2585012718adba63",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-295",
+   "key": "2cb87df6e7846664b57ab366",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "random-1-296",
+   "key": "437c372c60d3a53109ee29ee",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-297",
+   "key": "3a9b66ae2a89d1fd116504dd",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-298",
+   "key": "06460f4a0cd8187cab44a35b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-299",
+   "key": "9dcf9d96f569ed38d07957ad",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-300",
+   "key": "d4b7adbc72cecc3975e7bb83",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-301",
+   "key": "c95fe252fa8d72f646d6290a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-302",
+   "key": "6582f960029b71631bbbc37d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-303",
+   "key": "dadaba88f2697011ff3c0a1a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-304",
+   "key": "dc0032d93594054ce39520d8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-305",
+   "key": "9be04840266b8e724b1dfe96",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-306",
+   "key": "ae9e6988eb3282d569c19abe",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "revenue-as-text"
+   ]
+  },
+  {
+   "id": "random-1-307",
+   "key": "65bf0593c903928ef8edb1f1",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-308",
+   "key": "0d81b5ea4e85a1a4792bd12d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-309",
+   "key": "67a0779c137f6206cbf70464",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-310",
+   "key": "144d60cc98198276c50e46d4",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-311",
+   "key": "cb2f63271bd6095936059f20",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-312",
+   "key": "da759be337f1a0f853dadeab",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-313",
+   "key": "4af8241b30d8e8a712ff32fc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-314",
+   "key": "987472bbe893c8ac4305b83e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-315",
+   "key": "aed616750a1330d93e33e957",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-316",
+   "key": "4c5f9fb43529626789308aed",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-317",
+   "key": "91b5368c7388d2c23b47935c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-318",
+   "key": "87adb6427f3a9ab360527ebd",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-319",
+   "key": "5db59353f8c0937a49704d1e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-320",
+   "key": "47d28426e1dff8607d8a1bc0",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-321",
+   "key": "2780d890e3e72cdaeb9cffac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-322",
+   "key": "3faaf340d633304df5376b77",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-323",
+   "key": "3d88fe07a9837efe6c33fba1",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-324",
+   "key": "7f30f2a9bb68e4885d1198b6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-325",
+   "key": "65934d14f203362e5592688b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-326",
+   "key": "3c1d3fe7512ae3497f285410",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-327",
+   "key": "b669994c0138d8bb7c491974",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-328",
+   "key": "f31d25c13fcc45eb72282c95",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-329",
+   "key": "0bb794b5b4cf5299e20f7f1d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-330",
+   "key": "abfff8824d37a3a64ee7f38f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-331",
+   "key": "3e7348a3f29335ddcdffec38",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-332",
+   "key": "d21d9372005a93a4a4452c30",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-333",
+   "key": "32ad936158e54ecaacdc6389",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-334",
+   "key": "20d5419fe9c34624d3fffdac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "passenger-shape"
+   ]
+  },
+  {
+   "id": "random-1-335",
+   "key": "dff9025f2814aff78e517f09",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-336",
+   "key": "3faaf340d633304df5376b77",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-337",
+   "key": "427367694904726459454d9f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-338",
+   "key": "95d3f0f3ea399d312ebfbee6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-339",
+   "key": "d21d9372005a93a4a4452c30",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-340",
+   "key": "50a8edbaaa0b1fa8e6c2fc4e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-341",
+   "key": "50714ffe9ca18d65ff8baee7",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "random-1-342",
+   "key": "0bb794b5b4cf5299e20f7f1d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-343",
+   "key": "5faa0ec8e5e06c3b11b7ff00",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-344",
+   "key": "68d700b5bda4e9efbb605808",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-345",
+   "key": "3864d69dd79e63eafcc0013d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-346",
+   "key": "a1d2025dfe9d2394e1c71e72",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-347",
+   "key": "20d5419fe9c34624d3fffdac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "passenger-shape"
+   ]
+  },
+  {
+   "id": "random-1-348",
+   "key": "55a1150296783aafb7ff3359",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-349",
+   "key": "cb2f63271bd6095936059f20",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-350",
+   "key": "ef2cad5bf43a01eaea6bc6c2",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-351",
+   "key": "114e0176ebcc2c29ffee0b0f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-352",
+   "key": "14b054c487195124888b3d9a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-353",
+   "key": "deca565316839e3af96b99bf",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-354",
+   "key": "38a7a2ba107e7a6f26f7058a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-355",
+   "key": "0d81b5ea4e85a1a4792bd12d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-356",
+   "key": "ae9e6988eb3282d569c19abe",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "revenue-as-text"
+   ]
+  },
+  {
+   "id": "random-1-357",
+   "key": "6a37325ff6c4333c6f106d0f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-358",
+   "key": "589456fff81a1ee73e15fd3b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-359",
+   "key": "73f4bcdcc47d32ddf94e1486",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-360",
+   "key": "dc0032d93594054ce39520d8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-361",
+   "key": "2780d890e3e72cdaeb9cffac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-362",
+   "key": "877f052ac4ff268fe69421e3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-363",
+   "key": "91ed73d0a6573888809221d7",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-364",
+   "key": "b4caff4972826d01907a00dd",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-365",
+   "key": "341f2a00dfdeb1a8fb5614de",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-366",
+   "key": "415b9a07bda5c8390b61ca87",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-367",
+   "key": "989e689626726c15efd10a08",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-368",
+   "key": "987472bbe893c8ac4305b83e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-369",
+   "key": "4b5956d8a444d83c87326a1e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-370",
+   "key": "8341f9e095e5c5c8a1e2bebf",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-371",
+   "key": "3e7348a3f29335ddcdffec38",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-372",
+   "key": "dff9025f2814aff78e517f09",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-373",
+   "key": "437c372c60d3a53109ee29ee",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-374",
+   "key": "4d0d0761a369a37144940ded",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-375",
+   "key": "d1493b43e5b6a1e0ea3f6f25",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-376",
+   "key": "4b589e8937936464b7bc0344",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-377",
+   "key": "3c05db3f7ee381d3aacf5dfe",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-378",
+   "key": "f31d25c13fcc45eb72282c95",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-379",
+   "key": "a0c9f8bf51dc70f194c577fa",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-380",
+   "key": "4af8241b30d8e8a712ff32fc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-381",
+   "key": "b669994c0138d8bb7c491974",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-382",
+   "key": "cf06ca92f1aa0cd75ad2754a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-383",
+   "key": "6c8a9f1df19df06478f7259a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-384",
+   "key": "6b37f812f78ba9e8602db7e1",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-385",
+   "key": "987472bbe893c8ac4305b83e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-386",
+   "key": "6b6ddc61057fe6bcb92b7b69",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-387",
+   "key": "a0c9f8bf51dc70f194c577fa",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-388",
+   "key": "e255c052cd6ef57c1c9b44db",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-389",
+   "key": "d8fac45c3040afb42d9afa81",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-390",
+   "key": "5e07fb453ba752ae5f032df0",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-391",
+   "key": "f1eb0e6ab31fc3a9d463bf71",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "random-1-392",
+   "key": "38a7a2ba107e7a6f26f7058a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-393",
+   "key": "bd5e0f70c8e87142d05697ac",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "user-bookings-as-count"
+   ]
+  },
+  {
+   "id": "random-1-394",
+   "key": "a080fffd6666e167568e611b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-395",
+   "key": "0bb794b5b4cf5299e20f7f1d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-396",
+   "key": "68d700b5bda4e9efbb605808",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-397",
+   "key": "6c8a9f1df19df06478f7259a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-398",
+   "key": "dc0032d93594054ce39520d8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "random-1-399",
+   "key": "3bc705f1a624e01a62040c52",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  }
+ ]
+}

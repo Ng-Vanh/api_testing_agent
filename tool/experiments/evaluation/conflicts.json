@@ -1,0 +1,4322 @@
+{
+ "M001": {
+  "operation": "createContent",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "2018846ad02d3755ae5a8813",
+   "44773696eb03e3e4ba3bf621",
+   "54f737a15fd81a8f43801ac9",
+   "d296666d975affbaa9c2f23f",
+   "d9a26b10a5d8421f050ce912"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M001",
+   "api": "POST /api/content",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. POST /api/content {\"body\": {\"title\": \"sample\", \"description\": \"sample\", \"image\": [], \"contentType\": \"Introduction\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M002": {
+  "operation": "updateAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "24bad61f3d05a9a4745643b0"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M002",
+   "api": "PUT /api/aircrafts/{id}",
+   "mo_ta": "Updating an aircraft with negative seats is rejected",
+   "cac_buoc": "s1. PUT /api/aircrafts/{id} {\"body\": {\"seats\": -10}, \"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 200"
+  }
+ },
+ "M003": {
+  "operation": "listFiles",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "f73d86f5e390c263d286bc6b"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M003",
+   "api": "GET /api/files",
+   "mo_ta": "listFiles returns a successful list response",
+   "cac_buoc": "s1. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M004": {
+  "operation": "createFlight",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "63ba365c664b5ea73804609d"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M004",
+   "api": "POST /api/flights",
+   "mo_ta": "createFlight: đọc lại phải thấy đúng ID tham chiếu",
+   "cac_buoc": "create. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2030-01-02T10:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2030-01-02T09:00:00Z\", \"flightClass\": {\"business\": {\"price\": 0.0, \"seatsAvailable\": 0}, \"economy\": {…\nread. GET /api/flights/{id} {\"path\": {\"id\": {\"from\": [\"create\", \"/flight/_id\"]}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"a10000000000000000000001\"; thực tế {\"_id\": \"a10000000000000000000001\", \"code\": \"SGN\", \"name\": \"Tan Son Nhat International Airport\", \"city\": \"Ho Chi Minh City\", \"__v\": 0}\ncompare: mong đợi eq \"a10000000000000000000002\"; thực tế {\"_id\": \"a10000000000000000000002\", \"code\": \"HAN\", \"name\": \"Noi Bai International Airport\", \"city\": \"Ha Noi\", \"__v\": 0}\ncompare: mong đợi eq \"a20000000000000000000001\"; thực tế {\"_id\": \"a20000000000000000000001\", \"code\": \"QA-SEED-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"seats\": 180, \"type\": \"Narrow Body\", \"range\": 6100, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\", \"inService\": true, \"lastMaintenance\": \"2026-10-01\", \"nextMaintenance\": \"2027-04-01\", \"__v\": 0}"
+  }
+ },
+ "M005": {
+  "operation": "listUserBookings",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "d4e8fa1f5c66583c37cd4666"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M005",
+   "api": "GET /api/bookings/user/{userID}",
+   "mo_ta": "Ca hợp lệ, kiểu mẫu",
+   "cac_buoc": "1. GET /api/bookings/user/{userID} {\"path\": {\"userID\": \"a30000000000000000000002\"}}",
+   "mong_doi_va_thuc_te": "schema: mong đợi đúng schema trong spec; thực tế [{\"path\": [0], \"keyword\": \"required\"}, {\"path\": [0], \"keyword\": \"required\"}, {\"path\": [1], \"keyword\": \"required\"}, {\"path\": [1], \"keyword\": \"required\"}]"
+  }
+ },
+ "M006": {
+  "operation": "updateFlight",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "cf74b65baa771546140ce945",
+   "e051c57c2c6bd2a7ac9e74ee",
+   "e1ba4e04d17e9772403f57b2"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M006",
+   "api": "PUT /api/flights/{id}",
+   "mo_ta": "Ca không hợp lệ, kiểu unknown_resource",
+   "cac_buoc": "1. PUT /api/flights/{id} {\"body\": {\"aircraft\": \"6038c77166b44971a231cdb9\"}, \"path\": {\"id\": \"a50000000000000000000001\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M007": {
+  "operation": "createPassenger",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "c8458ea46581da8596ecdb8e"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M007",
+   "api": "POST /api/passengers",
+   "mo_ta": "Creating a passenger with an existing email fails or does not duplicate",
+   "cac_buoc": "s1. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": {\"generate\": \"unique\"}}}\ns2. POST /api/passengers {\"body\": {\"email\": {\"request\": [\"s1\", \"/body/email\"]}, \"name\": {\"generate\": \"unique\"}}}\ns3. GET /api/passengers {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 409 hoặc 500; thực tế 201"
+  }
+ },
+ "M008": {
+  "operation": "listFiles",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "7832c593d7245ebd6c821868"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M008",
+   "api": "GET /api/files",
+   "mo_ta": "Files listed can be fetched by their filename",
+   "cac_buoc": "s1. GET /api/files {}\ns2. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"from\": [\"s1\", \"/0/filename\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M009": {
+  "operation": "createBooking",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "e47305bfc6a0703fde21233b"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M009",
+   "api": "POST /api/bookings",
+   "mo_ta": "Tạo booking sẽ thêm booking vào danh sách bookings của user",
+   "cac_buoc": "user. POST /api/users {\"body\": {\"name\": {\"generate\": \"unique\"}, \"password\": {\"generate\": \"password\"}, \"username\": {\"generate\": \"unique\"}}}\nbefore. GET /api/users/{id} {\"path\": {\"id\": {\"from\": [\"user\", \"/user/_id\"]}}}\nbook. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": {\"from\": [\"user\", \"/user/_id\"]}}}\nafter. GET /api/users/{id} {\"path\": {\"id\": {\"from\": [\"user\", \"/user/_id\"]}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq null; thực tế []"
+  }
+ },
+ "M010": {
+  "operation": "deleteContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "a1f2127369db364f072e7dda"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M010",
+   "api": "DELETE /api/content/{id}",
+   "mo_ta": "Delete an existing content and verify it disappears from the list",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"temp\", \"image\": \"img.png\", \"title\": {\"generate\": \"unique\"}}}\ns2. GET /api/content {}\ns3. DELETE /api/content/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M011": {
+  "operation": "listUsers",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "963055894e1fc81935caec51"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M011",
+   "api": "GET /api/users",
+   "mo_ta": "List users returns 200 with array of user objects",
+   "cac_buoc": "s1. GET /api/users {}",
+   "mong_doi_va_thuc_te": "forall: mong đợi mọi phần tử eq \"role\"; thực tế 4/4 phần tử vi phạm, ví dụ \"admin\""
+  }
+ },
+ "M012": {
+  "operation": "getFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "9c76039fa374f8d73b6a9a48"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M012",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "File info from listing is retrievable by filename",
+   "cac_buoc": "s1. GET /api/files {}\ns2. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"from\": [\"s1\", \"/items/0/filename\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M013": {
+  "operation": "createAircraft",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "0c9c3c1bd4d247204e00e798",
+   "1ef2bf3c03ce18489e31c057",
+   "2c120cb0159c62120624a73e",
+   "47ba2b21b58a006d7a16c572",
+   "6567e1b18bcf15cb5d29d535",
+   "944ed975d6161b874ef62a17",
+   "b537295fa456d6c0d345d38a",
+   "d2a3c748bebb82bb59c8c3e1",
+   "e1c504c631fd326bde1d3b90",
+   "ead1d28dd726f675a348fb45",
+   "ed04cb0ff4fd2989b3f57adc"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M013",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. POST /api/aircrafts {\"body\": {\"code\": \"sample\", \"manufacturer\": \"sample\", \"model\": \"sample\", \"seats\": 1, \"type\": \"Narrow Body\", \"range\": [], \"cruiseSpeed\": 0.01, \"engineType\": \"sample\", \"inService\": true, \"lastMaintenance\": \"sample\", \"nextMaintenance\": \"sample\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M014": {
+  "operation": "updateFlight",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "bd23d61fa5ab79ad6a38a541"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M014",
+   "api": "PUT /api/flights/{id}",
+   "mo_ta": "Cập nhật trạng thái chuyến bay được phản ánh trong danh sách chuyến bay",
+   "cac_buoc": "update. PUT /api/flights/{id} {\"body\": {\"flightStatus\": \"Delayed\"}, \"path\": {\"id\": {\"fixture\": \"flight.id\"}}}\nafter. GET /api/flights {}",
+   "mong_doi_va_thuc_te": "forall: mong đợi mọi phần tử eq \"Delayed\"; thực tế 23/24 phần tử vi phạm, ví dụ \"Scheduled\""
+  }
+ },
+ "M015": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "abf45f4022f52bb3cef8d095"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M015",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with a boolean seats value is rejected",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 800, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 5000, \"seats\": true, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M016": {
+  "operation": "updateContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "67b50a0c6765baa3ea4be44c"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M016",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Updating with invalid contentType returns 400",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ns2. GET /api/content {}\ns3. PUT /api/content/{id} {\"body\": {\"contentType\": \"Invalid\"}, \"path\": {\"id\": {\"from\": [\"s2\", \"/0/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 200"
+  }
+ },
+ "M017": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "c3173931333020f11e7ee8ac"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M017",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with non-integer seats is rejected",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 900, \"engineType\": \"turbofan\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2025-01-01\", \"range\": 6000, \"seats\": \"many\", \"type\": \"Wide Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M018": {
+  "operation": "createPassenger",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "01aa951c9c8dff28f72826df",
+   "2d746f29b800126ffa9dc263",
+   "e7f2e3d6b7daba8ddc162771"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M018",
+   "api": "POST /api/passengers",
+   "mo_ta": "Tạo hành khách thiếu email bị từ chối",
+   "cac_buoc": "create. POST /api/passengers {\"body\": {\"name\": {\"generate\": \"unique\"}}}\nlist. GET /api/passengers {}",
+   "mong_doi_va_thuc_te": "contains: mong đợi có phần tử bằng \"a40000000000000000000001\"; thực tế 0/8 phần tử khớp"
+  }
+ },
+ "M019": {
+  "operation": "updateContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "125f6578196c2eeaccd9dce1",
+   "144bd59ed8da11bc694da3ac",
+   "5eee2027b8a73c904dd651ee"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M019",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Update with invalid contentType returns 400",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"d\", \"image\": \"img.png\", \"title\": {\"generate\": \"unique\"}}}\ns2. PUT /api/content/{id} {\"body\": {\"contentType\": \"InvalidType\"}, \"path\": {\"id\": {\"generate\": \"object_id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 404"
+  }
+ },
+ "M020": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "baf0dd8db1e9930631b8f5f7"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M020",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with a string inService value is rejected",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 850, \"engineType\": \"Turbofan\", \"inService\": \"yes\", \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 5000, \"seats\": 150, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M021": {
+  "operation": "deleteFlight",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "1bfb6e056780f3abb2ce12b7"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M021",
+   "api": "DELETE /api/flights/{id}",
+   "mo_ta": "Xóa chuyến bay không xóa hoặc thay đổi máy bay và sân bay liên quan",
+   "cac_buoc": "create. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2026-01-15T11:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2026-01-15T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 200, \"seatsAvailable\": 5}, \"economy\": {…\ndelete. DELETE /api/flights/{id} {\"path\": {\"id\": {\"from\": [\"create\", \"/flight/_id\"]}}}\naircraft. GET /api/aircrafts/{id} {\"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}\ndep. GET /api/airports/{id} {\"path\": {\"id\": {\"fixture\": \"airport.id\"}}}\narr. GET /api/airports/{id} {\"path\": {\"id\": {\"fixture\": \"airport2.id\"}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"a10000000000000000000001\"; thực tế \"SGN\""
+  }
+ },
+ "M022": {
+  "operation": "getFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "e8becdb2f9a750fd6069269c"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M022",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "Get file info by filename returns 200",
+   "cac_buoc": "s1. GET /api/files/{identifier} {\"path\": {\"identifier\": \"airport.id\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M023": {
+  "operation": "listFiles",
+  "level": "structural",
+  "rank": 3,
+  "server_error": true,
+  "members": [
+   "c449953635f8360e77b52ccf"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M023",
+   "api": "GET /api/files",
+   "mo_ta": "Danh sách file trả về dữ liệu khi có file tồn tại",
+   "cac_buoc": "list. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M024": {
+  "operation": "createBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "403e72fecbd5ddecf11f64ff"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M024",
+   "api": "POST /api/bookings",
+   "mo_ta": "Tạo booking giảm số ghế trống của hạng đã đặt trên chuyến bay đúng bằng passengerCount",
+   "cac_buoc": "mkflight. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2026-01-01T10:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2026-01-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 200, \"seatsAvailable\": 4}, \"economy\": {…\ncreate. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"from\": [\"mkflight\", \"/flight/_id\"]}, \"passengerCount\": 3, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}, {\"fixture\": \"passenger2.id\"}, {\"fixture\": \"passenger.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\nafter. GET /api/flights/{id} {\"path\": {\"id\": {\"from\": [\"mkflight\", \"/flight/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 201; thực tế 404\ncompare: mong đợi eq 7; thực tế 10"
+  }
+ },
+ "M025": {
+  "operation": "updateAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "6e5507d119d154cc5a47213c"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M025",
+   "api": "PUT /api/airports/{id}",
+   "mo_ta": "Update with non-string field value returns 400",
+   "cac_buoc": "s1. POST /api/airports {\"body\": {\"city\": \"B\", \"code\": {\"generate\": \"unique\"}, \"name\": \"A\"}}\ns2. PUT /api/airports/{id} {\"body\": {\"code\": 123}, \"path\": {\"id\": {\"from\": [\"s1\", \"/airport/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 200"
+  }
+ },
+ "M026": {
+  "operation": "createContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "0dd59a016a4403a6bbec8a76",
+   "167956fd189d459e0c70f9db",
+   "3977f26dabbe968dafbdd37a",
+   "53f0b25fc632cd601113b876",
+   "630926ad10117a08612875e4",
+   "6b82436c0e5da9ac569b801a",
+   "8641174d38145a9276ca4435",
+   "907686b6650456a985add051",
+   "a5b45b3ff02da91721ba2a5b",
+   "ac30ada55008a05ba37c6236"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M026",
+   "api": "POST /api/content",
+   "mo_ta": "Create content with invalid contentType returns 400",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"Invalid\", \"description\": \"desc\", \"image\": \"img.png\", \"title\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M027": {
+  "operation": "deleteFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "18f61e9acfea1db9752ccc95"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M027",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "Deleting a file listed by listFiles removes it from the list",
+   "cac_buoc": "s1. GET /api/files {}\ns2. DELETE /api/files/{identifier} {\"path\": {\"identifier\": {\"from\": [\"s1\", \"/0/_id\"]}}}\ns3. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M028": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "23037d785d78066a92eddab5",
+   "ba1bef5232c36d589f81a6f4",
+   "efd2611a7e575c1a3e6411a4"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M028",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Create aircraft with negative seats",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 800, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 5000, \"seats\": -50, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M029": {
+  "operation": "listFiles",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "714ac7bc285e2005480cd5c9"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M029",
+   "api": "GET /api/files",
+   "mo_ta": "Two consecutive GET /api/files calls return the same list length",
+   "cac_buoc": "s1. GET /api/files {}\ns2. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nstatus: mong đợi 200; thực tế 500"
+  }
+ },
+ "M030": {
+  "operation": "createPassenger",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "1fe323d3d4fbcd2e662efbc7"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M030",
+   "api": "POST /api/passengers",
+   "mo_ta": "Creating a passenger with a non-string name is rejected",
+   "cac_buoc": "s1. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": 123}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M031": {
+  "operation": "updateFlight",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "58e5fb96ae78184fdaa971a1"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M031",
+   "api": "PUT /api/flights/{id}",
+   "mo_ta": "Cập nhật trạng thái chuyến bay được phản ánh trong danh sách chuyến bay",
+   "cac_buoc": "update. PUT /api/flights/{id} {\"body\": {\"flightStatus\": \"Delayed\"}, \"path\": {\"id\": {\"fixture\": \"flight.id\"}}}\nlist. GET /api/flights {}",
+   "mong_doi_va_thuc_te": "forall: mong đợi mọi phần tử ne \"a50000000000000000000001\"; thực tế 1/24 phần tử vi phạm, ví dụ \"a50000000000000000000001\""
+  }
+ },
+ "M032": {
+  "operation": "updateBooking",
+  "level": "explicit",
+  "rank": 1,
+  "server_error": false,
+  "members": [
+   "464e4dd7aa65bccd758d31ba",
+   "817dc64d7358c5fe457dd698",
+   "84a77e879f8bab64f6d79ea6",
+   "a52ceb3b8455716658fcbf43",
+   "aa01355ef43cd27980b54994",
+   "af21e46c0704fd35d11d2289",
+   "ba6b4c0febfc50a0d4e776dd",
+   "bc6b54a9f39dae77a4d47b61",
+   "d326e46f7c5bd599283fb64f"
+  ],
+  "arms": [
+   "direct",
+   "proposed"
+  ],
+  "row": {
+   "ma": "M032",
+   "api": "PUT /api/bookings/{id}",
+   "mo_ta": "Cập nhật flightID làm booking tham chiếu chuyến bay mới",
+   "cac_buoc": "b. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\nu. PUT /api/bookings/{id} {\"body\": {\"flightID\": {\"fixture\": \"flight2.id\"}}, \"path\": {\"id\": {\"from\": [\"b\", \"/booking/_id\"]}}}\ng. GET /api/bookings/{id} {\"path\": {\"id\": {\"from\": [\"b\", \"/booking/_id\"]}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"a50000000000000000000002\"; thực tế {\"flightClass\": {\"economy\": {\"price\": 1650000, \"seatsAvailable\": 179}, \"business\": {\"price\": 3450000, \"seatsAvailable\": 40}}, \"_id\": \"a50000000000000000000002\", \"flightCode\": \"QA101-4\", \"departureAirport\": \"a10000000000000000000001\", \"arrivalAirport\": \"a10000000000000000000002\", \"departureTime\": \"2027-01-04T01:00:00.000Z\", \"arrivalTime\": \"2027-01-04T03:10:00.000Z\", \"flightDuration\": \"2hr 10m\", \"aircraft\": \"a20000000000000000000002\", \"flightStatus\": \"Scheduled\", \"__v\": 0}"
+  }
+ },
+ "M033": {
+  "operation": "deleteFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "ed62bb668a19af8cfaa2b9e1"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M033",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "File id from listing can be deleted",
+   "cac_buoc": "s1. GET /api/files {}\ns2. DELETE /api/files/{identifier} {\"path\": {\"identifier\": {\"from\": [\"s1\", \"/items/0/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M034": {
+  "operation": "getFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "522025a0cc602c3469e6a881"
+  ],
+  "arms": [
+   "direct",
+   "proposed"
+  ],
+  "row": {
+   "ma": "M034",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "Getting a file with special characters in the filename returns 404 if not present",
+   "cac_buoc": "s1. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M035": {
+  "operation": "createBooking",
+  "level": "structural",
+  "rank": 3,
+  "server_error": true,
+  "members": [
+   "68f4ec52721fc432f1d46ea1"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M035",
+   "api": "POST /api/bookings",
+   "mo_ta": "Danh sách booking của một người dùng chỉ chứa booking của người đó",
+   "cac_buoc": "usr. POST /api/users {\"body\": {\"name\": {\"generate\": \"unique\"}, \"password\": {\"generate\": \"password\"}, \"username\": {\"generate\": \"unique\"}}}\nb. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": {\"response\": [\"usr\", \"/user/_id\"]}}}\nmine. GET /api/bookings/user/{userID} {\"path\": {\"userID\": {\"response\": [\"usr\", \"/user/_id\"]}}}\nother. GET /api/bookings/user/{userID} {\"path\": {\"userID\": {\"fixture\": \"user2.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M036": {
+  "operation": "deleteAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "f91333a2b0e7e97e8b6beab1"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M036",
+   "api": "DELETE /api/airports/{id}",
+   "mo_ta": "Airport count in list decreases after deleting a created airport",
+   "cac_buoc": "s1. POST /api/airports {\"body\": {\"city\": \"Hue\", \"code\": {\"generate\": \"unique\"}, \"name\": \"Count Air\"}}\ns2. GET /api/airports {}\ns3. DELETE /api/airports/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/airport/_id\"]}}}\ns4. GET /api/airports {}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq 8; thực tế [{\"_id\": \"a10000000000000000000001\", \"code\": \"SGN\", \"name\": \"Tan Son Nhat International Airport\", \"city\": \"Ho Chi Minh City\", \"__v\": 0}, {\"_id\": \"a10000000000000000000002\", \"code\": \"HAN\", \"name\": \"Noi Bai International Airport\", \"city\": \"Ha Noi\", \"__v\": 0}, {\"_id\": \"a10000000000000000000003\", \"code\": \"DAD\", \"name\": \"Da Nang International Airport\", \"city\": \"Da Nang\", \"__v\": 0}, {\"_id\": \"a10000000000000000000004\", \"code\": \"CXR\", \"name\": \"Cam Ranh International Airport\", \"city\": \"Nha Trang\", \"__v\":…"
+  }
+ },
+ "M037": {
+  "operation": "getBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "9c8d0800d014e4f465635750"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M037",
+   "api": "GET /api/bookings/{id}",
+   "mo_ta": "GET booking with a non-existent ID returns 404",
+   "cac_buoc": "s1. GET /api/bookings/{id} {\"path\": {\"id\": {\"generate\": \"uuid\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M038": {
+  "operation": "deleteFlight",
+  "level": "structural",
+  "rank": 3,
+  "server_error": true,
+  "members": [
+   "33f1c52d4ba623e35b7f2ab1"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M038",
+   "api": "DELETE /api/flights/{id}",
+   "mo_ta": "Sau khi xóa, chuyến bay không còn trong danh sách và tra theo ID trả 404",
+   "cac_buoc": "s0. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-06-02T13:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-06-02T10:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 5}, \"economy\": {…\ns1. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-06-02T13:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-06-02T10:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 5}, \"economy\": {…\ns2. DELETE /api/flights/{id} {\"path\": {\"id\": {\"response\": [\"s1\", \"/flight/_id\"]}}}\ns3. GET /api/flights/{id} {\"path\": {\"id\": {\"response\": [\"s1\", \"/flight/_id\"]}}}\ns4. GET /api/flights {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nstatus: mong đợi 404; thực tế 500\nnot_contains: mong đợi không có phần tử bằng \"6b3619978258a141bf393787\"; thực tế 1/26 phần tử khớp"
+  }
+ },
+ "M039": {
+  "operation": "updateAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "c778acaeb9655aee45648e8e"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M039",
+   "api": "PUT /api/aircrafts/{id}",
+   "mo_ta": "Updating with an invalid type is rejected and the original type is preserved",
+   "cac_buoc": "s1. GET /api/aircrafts/{id} {\"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}\ns2. PUT /api/aircrafts/{id} {\"body\": {\"type\": \"Super Body\"}, \"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}\ns3. GET /api/aircrafts/{id} {\"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 200\ncompare: mong đợi eq \"Narrow Body\"; thực tế \"Super Body\""
+  }
+ },
+ "M040": {
+  "operation": "deleteFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "44c10e012de512ea033a863c"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M040",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "Deleting with a filename instead of a MongoDB ID does not delete the file",
+   "cac_buoc": "s1. GET /api/files {}\ns2. DELETE /api/files/{identifier} {\"path\": {\"identifier\": {\"from\": [\"s1\", \"/0/filename\"]}}}",
+   "mong_doi_va_thuc_te": "exists: mong đợi có trường; thực tế không có trường"
+  }
+ },
+ "M041": {
+  "operation": "createFlight",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "fb3d47f88604b6b0843d21f3"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M041",
+   "api": "POST /api/flights",
+   "mo_ta": "Ca hợp lệ, kiểu mẫu",
+   "cac_buoc": "1. POST /api/flights {\"body\": {\"flightCode\": \"sample\", \"departureAirport\": \"a10000000000000000000001\", \"arrivalAirport\": \"a10000000000000000000002\", \"departureTime\": \"2030-01-02T12:00:00Z\", \"arrivalTime\": \"2030-01-02T12:00:00Z\", \"flightClass\": {\"economy\": {\"price\": 0.0, \"seatsAvailable\": 0}, \"business\": {\"price\": 0.0, \"…",
+   "mong_doi_va_thuc_te": "status: mong đợi 201; thực tế 400"
+  }
+ },
+ "M042": {
+  "operation": "updateUser",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "59a977fdc57ce3149a4edc47",
+   "68de89e0a03eff40d73dfa47",
+   "a409c2f74d30928970e69f3e",
+   "cf98535e68e1cd1b286be6fe",
+   "d4c2b9f014693f2d75610ef7"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M042",
+   "api": "PUT /api/users/{id}",
+   "mo_ta": "Update user with invalid role returns 400",
+   "cac_buoc": "s1. PUT /api/users/{id} {\"body\": {\"role\": \"superadmin\"}, \"path\": {\"id\": {\"fixture\": \"user.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M043": {
+  "operation": "listFiles",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "cc5a4eaafcb95d80b3dc39f7"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M043",
+   "api": "GET /api/files",
+   "mo_ta": "listFiles returns an object response",
+   "cac_buoc": "s1. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M044": {
+  "operation": "deleteUser",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "d1c4b36ce5533db7571d8cf0"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M044",
+   "api": "DELETE /api/users/{id}",
+   "mo_ta": "Full lifecycle: create, login, delete, then get returns 404",
+   "cac_buoc": "s1. POST /api/users {\"body\": {\"name\": {\"generate\": \"unique\"}, \"password\": {\"generate\": \"password\"}, \"username\": {\"generate\": \"unique\"}}}\ns2. POST /api/users/login {\"body\": {\"password\": {\"request\": [\"s1\", \"/body/password\"]}, \"username\": {\"request\": [\"s1\", \"/body/username\"]}}}\ns3. DELETE /api/users/{id} {\"path\": {\"id\": {\"response\": [\"s1\", \"/user/_id\"]}}}\ns4. GET /api/users/{id} {\"path\": {\"id\": {\"response\": [\"s1\", \"/user/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nstatus: mong đợi 404; thực tế 500"
+  }
+ },
+ "M045": {
+  "operation": "createContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "989c7d7a5cd3564b87223b44"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M045",
+   "api": "POST /api/content",
+   "mo_ta": "Creating content with a non-boolean isActive fails with 400",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"Alerts\", \"description\": \"x\", \"image\": \"i.png\", \"isActive\": \"yes\", \"title\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M046": {
+  "operation": "searchFlights",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "59f5f3e0e42d483955068022",
+   "79f3b1af01505beb3074a9ee",
+   "d85364b2edf32f8a64e6caeb"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M046",
+   "api": "POST /api/flights/search",
+   "mo_ta": "Tìm chuyến bay chỉ trả về chuyến bay đi từ thành phố đi đến thành phố đích",
+   "cac_buoc": "create. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2030-06-01T13:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2030-06-01T10:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 10}, \"economy\": …\nsearch. POST /api/flights/search {\"body\": {\"departureCity\": \"Hà Nội\", \"departureDate\": \"2030-06-01\", \"destinationCity\": \"TP.HCM\", \"passengerCount\": 1}}\nsearch-other. POST /api/flights/search {\"body\": {\"departureCity\": \"Đà Nẵng\", \"departureDate\": \"2030-06-01\", \"destinationCity\": \"Hà Nội\", \"passengerCount\": 1}}",
+   "mong_doi_va_thuc_te": "contains: mong đợi có phần tử bằng \"t5d71fb28\"; thực tế 0/0 phần tử khớp"
+  }
+ },
+ "M047": {
+  "operation": "listContent",
+  "level": "explicit",
+  "rank": 1,
+  "server_error": false,
+  "members": [
+   "330878e8161e3730192c3aef"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M047",
+   "api": "GET /api/content",
+   "mo_ta": "Danh sách nội dung trả về mảng các bản ghi có đầy đủ các trường",
+   "cac_buoc": "list. GET /api/content {}",
+   "mong_doi_va_thuc_te": "compare: mong đợi gt 0; thực tế 0"
+  }
+ },
+ "M048": {
+  "operation": "updateBooking",
+  "level": "explicit",
+  "rank": 1,
+  "server_error": true,
+  "members": [
+   "48a18da4ac98c4dd49a8ac9b"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M048",
+   "api": "PUT /api/bookings/{id}",
+   "mo_ta": "Đổi hạng ghế của booking tính lại totalPrice theo giá hạng mới",
+   "cac_buoc": "b. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\nu. PUT /api/bookings/{id} {\"body\": {\"flightClass\": \"business\"}, \"path\": {\"id\": {\"response\": [\"b\", \"/booking/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M049": {
+  "operation": "createBooking",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "8ae6a622f770fdcbf1b8522a",
+   "cf60a89c373c2b9640f4ecef"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M049",
+   "api": "POST /api/bookings",
+   "mo_ta": "Tạo booking làm booking mới xuất hiện trong danh sách bookings của người dùng",
+   "cac_buoc": "before. GET /api/users/{id} {\"path\": {\"id\": {\"fixture\": \"user.id\"}}}\ncreate. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 2, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}, {\"fixture\": \"passenger2.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\nafter. GET /api/users/{id} {\"path\": {\"id\": {\"fixture\": \"user.id\"}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq 3; thực tế 2"
+  }
+ },
+ "M050": {
+  "operation": "deleteFile",
+  "level": "explicit",
+  "rank": 1,
+  "server_error": true,
+  "members": [
+   "223de82a13384ffd8d6a12e2",
+   "2aaef40cc6ce5e891a8939e1",
+   "472aec99d19493847cc0683c",
+   "5024e1382ee0c56c0fa794b9",
+   "6f8390626e77fdf834489337",
+   "d9b66531349b4913e73589c2",
+   "e9835a529d0c4d1fa0b19107"
+  ],
+  "arms": [
+   "direct",
+   "proposed"
+  ],
+  "row": {
+   "ma": "M050",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "Xóa file với ID không tồn tại trả về 404",
+   "cac_buoc": "del. DELETE /api/files/{identifier} {\"path\": {\"identifier\": {\"generate\": \"object_id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M051": {
+  "operation": "createBooking",
+  "level": "explicit",
+  "rank": 1,
+  "server_error": false,
+  "members": [
+   "f69c444cb24042bd1a7dc6db"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M051",
+   "api": "POST /api/bookings",
+   "mo_ta": "passengerIDs.length khác passengerCount bị từ chối",
+   "cac_buoc": "create. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 2, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\nlist. GET /api/bookings {}",
+   "mong_doi_va_thuc_te": "not_contains: mong đợi không có phần tử bằng 2; thực tế 3/6 phần tử khớp"
+  }
+ },
+ "M052": {
+  "operation": "updateBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "19c7417117e8e71585da908f"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M052",
+   "api": "PUT /api/bookings/{id}",
+   "mo_ta": "PUT booking with a non-existent ID returns 404",
+   "cac_buoc": "s1. PUT /api/bookings/{id} {\"body\": {\"flightClass\": \"economy\"}, \"path\": {\"id\": {\"generate\": \"uuid\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M053": {
+  "operation": "listFiles",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "2ece4f7816ae6d99735c847d"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M053",
+   "api": "GET /api/files",
+   "mo_ta": "List files returns 200",
+   "cac_buoc": "s1. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M054": {
+  "operation": "updateFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "211f37129ce58ac5a06af44e",
+   "62bf633cc38a0c7be7b0ee87",
+   "ae7e342904f4acba32458b50",
+   "b466a87d9f139aaea083e657"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M054",
+   "api": "PUT /api/flights/{id}",
+   "mo_ta": "Update flight with invalid status enum returns 400",
+   "cac_buoc": "s1. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2026-05-01T11:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2026-05-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 10}, \"economy\": …\ns2. PUT /api/flights/{id} {\"body\": {\"flightStatus\": \"Cancelled\"}, \"path\": {\"id\": {\"from\": [\"s1\", \"/flight/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M055": {
+  "operation": "searchFlights",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "4f2d5314c2d35edc6596f551"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M055",
+   "api": "POST /api/flights/search",
+   "mo_ta": "Tìm chuyến bay chỉ trả về chuyến có đủ ghế cho số khách",
+   "cac_buoc": "dep. POST /api/airports {\"body\": {\"city\": \"Huế\", \"code\": {\"generate\": \"unique\"}, \"name\": \"Sân bay C\"}}\narr. POST /api/airports {\"body\": {\"city\": \"Cần Thơ\", \"code\": {\"generate\": \"unique\"}, \"name\": \"Sân bay D\"}}\nac. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 800, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2025-01-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2026-01-01\", \"range\": 4000, \"seats\": 150, \"type\": \"Narrow Body\"}}\ncreate. POST /api/flights {\"body\": {\"aircraft\": {\"from\": [\"ac\", \"/aircraft/_id\"]}, \"arrivalAirport\": {\"from\": [\"arr\", \"/airport/_id\"]}, \"arrivalTime\": \"2025-06-02T12:00:00Z\", \"departureAirport\": {\"from\": [\"dep\", \"/airport/_id\"]}, \"departureTime\": \"2025-06-02T10:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvaila…\nsearchOk. POST /api/flights/search {\"body\": {\"departureCity\": \"Huế\", \"departureDate\": \"2025-06-02\", \"destinationCity\": \"Cần Thơ\", \"passengerCount\": 2}}\nsearchTooMany. POST /api/flights/search {\"body\": {\"departureCity\": \"Huế\", \"departureDate\": \"2025-06-02\", \"destinationCity\": \"Cần Thơ\", \"passengerCount\": 3}}",
+   "mong_doi_va_thuc_te": "not_contains: mong đợi không có phần tử bằng \"6b36194ebdc636d1102c7ec0\"; thực tế 1/1 phần tử khớp"
+  }
+ },
+ "M056": {
+  "operation": "createBooking",
+  "level": "explicit",
+  "rank": 1,
+  "server_error": false,
+  "members": [
+   "066aade3d7572ff9db86be20"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M056",
+   "api": "POST /api/bookings",
+   "mo_ta": "totalPrice bằng giá hạng ghế nhân với passengerCount",
+   "cac_buoc": "mkflight. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-07-01T10:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-07-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 200, \"seatsAvailable\": 5}, \"economy\": {…\ncreate. POST /api/bookings {\"body\": {\"flightClass\": \"business\", \"flightID\": {\"from\": [\"mkflight\", \"/flight/_id\"]}, \"passengerCount\": 3, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}, {\"fixture\": \"passenger2.id\"}, {\"fixture\": \"passenger.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 201; thực tế 404"
+  }
+ },
+ "M057": {
+  "operation": "getFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "f6b856d142ebbe3f65a806df"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M057",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "Deleted file is no longer retrievable",
+   "cac_buoc": "s1. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"fixture\": \"airport.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M058": {
+  "operation": "deleteAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "264569dd3e80094b2d0085f8",
+   "cc9a9fbd84efc85526f694b6"
+  ],
+  "arms": [
+   "direct",
+   "proposed"
+  ],
+  "row": {
+   "ma": "M058",
+   "api": "DELETE /api/aircrafts/{id}",
+   "mo_ta": "Xóa máy bay làm nó biến mất khỏi danh sách",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 900, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-03-03\", \"manufacturer\": \"Boeing\", \"model\": \"787\", \"nextMaintenance\": \"2025-03-03\", \"range\": 14000, \"seats\": 250, \"type\": \"Wide Body\"}}\ns2. DELETE /api/aircrafts/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/aircraft/_id\"]}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"Thao tác thành công\"; thực tế \"Aircraft deleted successfully\""
+  }
+ },
+ "M059": {
+  "operation": "updateContent",
+  "level": "structural",
+  "rank": 3,
+  "server_error": true,
+  "members": [
+   "177f53f4e8688668f42436b7"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M059",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Cập nhật một phần không thay đổi các trường khác",
+   "cac_buoc": "create. POST /api/content {\"body\": {\"contentType\": \"Promotions\", \"description\": \"giữ nguyên\", \"image\": \"a.png\", \"title\": {\"generate\": \"unique\"}}}\nupdate. PUT /api/content/{id} {\"body\": {\"title\": \"Tiêu đề mới\"}, \"path\": {\"id\": {\"from\": [\"create\", \"/message\"]}}}\nget. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"create\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M060": {
+  "operation": "updateAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "492d81cac46e446253f3d939"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M060",
+   "api": "PUT /api/aircrafts/{id}",
+   "mo_ta": "Updating an aircraft with a string seats value is rejected",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\", \"inService\": true, \"lastMaintenance\": \"2024-02-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2025-02-01\", \"range\": 6000, \"seats\": 150, \"type\": \"Narrow Body\"}}\ns2. PUT /api/aircrafts/{id} {\"body\": {\"seats\": \"many\"}, \"path\": {\"id\": {\"from\": [\"s1\", \"/aircraft/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M061": {
+  "operation": "updateAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "b6a58c6a2da1e51926479e20"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M061",
+   "api": "PUT /api/airports/{id}",
+   "mo_ta": "Updating an airport with a non-string name is rejected",
+   "cac_buoc": "s1. PUT /api/airports/{id} {\"body\": {\"name\": 42}, \"path\": {\"id\": {\"fixture\": \"airport.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 200"
+  }
+ },
+ "M062": {
+  "operation": "getAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "16b842208dd0e8116446d980"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M062",
+   "api": "GET /api/aircrafts/{id}",
+   "mo_ta": "Get with malformed ID returns 404",
+   "cac_buoc": "s1. GET /api/aircrafts/{id} {\"path\": {\"id\": \"not-an-object-id\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M063": {
+  "operation": "createBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "676b09ec7e378ce584e8853f",
+   "ef902ebb0ce9b84eee23c19e"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M063",
+   "api": "POST /api/bookings",
+   "mo_ta": "Statistics remain unchanged when a booking with a nonexistent user fails",
+   "cac_buoc": "s1. GET /api/statistics {}\ns2. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": {\"generate\": \"object_id\"}}}\ns3. GET /api/statistics {}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq 6; thực tế 7\ncompare: mong đợi eq 16160000; thực tế 17810000"
+  }
+ },
+ "M064": {
+  "operation": "listFiles",
+  "level": "structural",
+  "rank": 3,
+  "server_error": true,
+  "members": [
+   "1ecc012c9f85d22bbdef7e31"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M064",
+   "api": "GET /api/files",
+   "mo_ta": "Danh sách file trả về mảng các bản ghi file",
+   "cac_buoc": "s1. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M065": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "81fcc6a37dd3cc15e8a690b7"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M065",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Create aircraft with non-integer seats returns 400",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 800, \"engineType\": \"Turbofan\", \"inService\": false, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2024-06-01\", \"range\": 3000, \"seats\": \"many\", \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M066": {
+  "operation": "updateAircraft",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "281b431076f61a82f3b0490a"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M066",
+   "api": "PUT /api/aircrafts/{id}",
+   "mo_ta": "Ca không hợp lệ, kiểu enum",
+   "cac_buoc": "1. PUT /api/aircrafts/{id} {\"body\": {\"type\": \"__invalid_enum_0\"}, \"path\": {\"id\": \"a20000000000000000000001\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 200"
+  }
+ },
+ "M067": {
+  "operation": "getImage",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "f9bd7f2f0af2c9ad59994f23"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M067",
+   "api": "GET /api/files/image/{filename}",
+   "mo_ta": "Get image by known filename returns 200 binary",
+   "cac_buoc": "s1. GET /api/files/image/{filename} {\"path\": {\"filename\": {\"fixture\": \"airport.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 404"
+  }
+ },
+ "M068": {
+  "operation": "createFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "a1bd7154c78005f005a3aa14"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M068",
+   "api": "POST /api/flights",
+   "mo_ta": "A newly created flight is retrievable by its code with matching fields",
+   "cac_buoc": "s1. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2026-05-01T10:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2026-05-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 350, \"seatsAvailable\": 8}, \"economy\": {…\ns2. GET /api/flights/code/{code} {\"path\": {\"code\": {\"request\": [\"s1\", \"/body/flightCode\"]}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"a20000000000000000000001\"; thực tế {\"_id\": \"a20000000000000000000001\", \"code\": \"QA-SEED-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"seats\": 180, \"type\": \"Narrow Body\", \"range\": 6100, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\", \"inService\": true, \"lastMaintenance\": \"2026-10-01\", \"nextMaintenance\": \"2027-04-01\", \"__v\": 0}"
+  }
+ },
+ "M069": {
+  "operation": "deleteFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "50e7cd14acca69bd8b914a15"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M069",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "deleteFile with a well-formed but nonexistent ID returns 404",
+   "cac_buoc": "s1. DELETE /api/files/{identifier} {\"path\": {\"identifier\": \"507f1f77bcf86cd799439011\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404 hoặc 200; thực tế 500"
+  }
+ },
+ "M070": {
+  "operation": "getFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "51f934891566aa127642259e"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M070",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "Get file with unknown filename returns 404",
+   "cac_buoc": "s1. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M071": {
+  "operation": "loginUser",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "465cbbc9219a23450392fd07",
+   "87902ed2f2496c9d8fc5eccd"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M071",
+   "api": "POST /api/users/login",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. POST /api/users/login {\"body\": {\"username\": \"sample\", \"password\": []}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 401"
+  }
+ },
+ "M072": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "39719b96560065356da97474"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M072",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Create aircraft with non-integer seats returns 400",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 850, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 5000, \"seats\": \"many\", \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M073": {
+  "operation": "deleteFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "700b094d781a880c14b3addb"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M073",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "After deleting a file, getting it by name returns 404",
+   "cac_buoc": "s1. DELETE /api/files/{identifier} {\"path\": {\"identifier\": {\"fixture\": \"airport2.id\"}}}\ns2. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"fixture\": \"airport2.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nstatus: mong đợi 404; thực tế 500"
+  }
+ },
+ "M074": {
+  "operation": "createBooking",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "581c1711bc0e59696307cc9b"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M074",
+   "api": "POST /api/bookings",
+   "mo_ta": "Ca không hợp lệ, kiểu unknown_resource",
+   "cac_buoc": "1. POST /api/bookings {\"body\": {\"userID\": \"159a8d44b03546656aec33a2\", \"flightID\": \"a50000000000000000000001\", \"flightClass\": \"economy\", \"passengerCount\": 1, \"passengerIDs\": [\"a40000000000000000000001\"]}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M075": {
+  "operation": "createUser",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "261c2083d4a277ebd34fb8b6",
+   "354a874927e6328009d0ee3b",
+   "4439f1914524c553f214f75c",
+   "b05c92579f4f3673847bde73"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M075",
+   "api": "POST /api/users",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. POST /api/users {\"body\": {\"name\": \"sample\", \"username\": [], \"password\": \"Eval-pass-1\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M076": {
+  "operation": "updateUser",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "e6d1a66b98f0a236c7627c8a"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M076",
+   "api": "PUT /api/users/{id}",
+   "mo_ta": "Cập nhật tên và username của người dùng không thay đổi danh sách bookings của họ",
+   "cac_buoc": "book1. POST /api/bookings {\"body\": {\"flightClass\": \"business\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 2, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}, {\"fixture\": \"passenger2.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\nbefore. GET /api/users/{id} {\"path\": {\"id\": {\"fixture\": \"user.id\"}}}\nupd. PUT /api/users/{id} {\"body\": {\"name\": {\"generate\": \"unique\"}, \"username\": {\"generate\": \"unique\"}}, \"path\": {\"id\": {\"fixture\": \"user.id\"}}}\nafter. GET /api/users/{id} {\"path\": {\"id\": {\"fixture\": \"user.id\"}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq 4; thực tế 3"
+  }
+ },
+ "M077": {
+  "operation": "createAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "204ef653e55984c5edce626a"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M077",
+   "api": "POST /api/airports",
+   "mo_ta": "Tạo sân bay với code là số bị từ chối",
+   "cac_buoc": "s1. POST /api/airports {\"body\": {\"city\": \"Hà Nội\", \"code\": 123, \"name\": \"Sân bay A\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M078": {
+  "operation": "createBooking",
+  "level": "structural",
+  "rank": 3,
+  "server_error": true,
+  "members": [
+   "260bb20ade26b3ffedf2108e"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M078",
+   "api": "POST /api/bookings",
+   "mo_ta": "createBooking: khi userID không tồn tại, request phải bị từ chối và dữ liệu giữ nguyên",
+   "cac_buoc": "list-before. GET /api/bookings {}\nrelated1-before. GET /api/flights/{id} {\"path\": {\"id\": {\"fixture\": \"flight.id\"}}}\nattempt. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": \"159a8d44b03546656aec33a2\"}}\nlist-after. GET /api/bookings {}\nrelated1-after. GET /api/flights/{id} {\"path\": {\"id\": {\"fixture\": \"flight.id\"}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq [{\"_id\": \"a60000000000000000000001\", \"userID\": \"a30000000000000000000002\", \"flightID\": \"a50000000000000000000001\", \"flightClass\": \"economy\", \"passengerCount\": 2, \"passengers\": [\"a40000000000000000000001\", \"a40000000000000000000002\"], \"bookingDate\": \"2026-12-31T00:00:00.000Z\", \"totalPrice\": 3300000, \"__v\": 0}, {\"_id\": \"a60000000000000000000002\", \"userID\": \"a30000000000000000000003\", \"flightID\": \"a50000000000000000000001\", \"flightClass\": \"business\", \"passengerCount\": 1, \"passengers\": [\"a4000000000…; thực tế [{\"_id\": \"a60000000000000000000001\", \"userID\": \"a30000000000000000000002\", \"flightID\": \"a50000000000000000000001\", \"flightClass\": \"economy\", \"passengerCount\": 2, \"passengers\": [\"a40000000000000000000001\", \"a40000000000000000000002\"], \"bookingDate\": \"2026-12-31T00:00:00.000Z\", \"totalPrice\": 3300000, \"__v\": 0}, {\"_id\": \"a60000000000000000000002\", \"userID\": \"a30000000000000000000003\", \"flightID\": \"a50000000000000000000001\", \"flightClass\": \"business\", \"passengerCount\": 1, \"passengers\": [\"a4000000000…"
+  }
+ },
+ "M079": {
+  "operation": "getFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "aa27f89e395e538ded688831"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M079",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "Get file info by identifier returns 200 object",
+   "cac_buoc": "s1. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"fixture\": \"airport.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M080": {
+  "operation": "listFiles",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "91de51dc12714081593ff262"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M080",
+   "api": "GET /api/files",
+   "mo_ta": "Get image by known filename returns 200",
+   "cac_buoc": "s1. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M081": {
+  "operation": "updateAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "1f5b2755a3c64a5c9bb9d370"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M081",
+   "api": "PUT /api/airports/{id}",
+   "mo_ta": "Updating an airport with non-string field values is rejected",
+   "cac_buoc": "s1. PUT /api/airports/{id} {\"body\": {\"name\": 123}, \"path\": {\"id\": {\"fixture\": \"airport.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 200"
+  }
+ },
+ "M082": {
+  "operation": "createAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "8261108aa296eb2d54f97551"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M082",
+   "api": "POST /api/airports",
+   "mo_ta": "POST with numeric field values returns 400",
+   "cac_buoc": "s1. POST /api/airports {\"body\": {\"city\": \"Da Nang\", \"code\": 123, \"name\": 456}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M083": {
+  "operation": "updateContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "37bd62d6f982df32111cfce1"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M083",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Update with empty body returns 200 and content unchanged",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"Alerts\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ns2. PUT /api/content/{id} {\"path\": {\"id\": {\"fixture\": \"flight.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 404"
+  }
+ },
+ "M084": {
+  "operation": "createAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "f4b88132b157f0fc17e2181c"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M084",
+   "api": "POST /api/airports",
+   "mo_ta": "Creating an airport with a non-string code is rejected",
+   "cac_buoc": "s1. POST /api/airports {\"body\": {\"city\": \"Ha Noi\", \"code\": 12345, \"name\": \"Noi Bai\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M085": {
+  "operation": "listContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "0368addac201061a5b15aca5",
+   "4c0c92358c2852991d525835",
+   "aee5a278b98b22d7a13a4373"
+  ],
+  "arms": [
+   "direct",
+   "proposed"
+  ],
+  "row": {
+   "ma": "M085",
+   "api": "GET /api/content",
+   "mo_ta": "Nội dung tạo mới không gửi isActive thì isActive mặc định là true",
+   "cac_buoc": "create. POST /api/content {\"body\": {\"contentType\": \"Promotions\", \"description\": \"mô tả\", \"image\": \"img.png\", \"title\": {\"generate\": \"unique\"}}}\nget. GET /api/content/{id} {\"path\": {\"id\": {\"generate\": \"object_id\"}}}\nlist. GET /api/content {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 404"
+  }
+ },
+ "M086": {
+  "operation": "createAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "615da009aa9d81cdd25ad6a5"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M086",
+   "api": "POST /api/airports",
+   "mo_ta": "Creating an airport with a whitespace-only code is rejected",
+   "cac_buoc": "s1. POST /api/airports {\"body\": {\"city\": {\"generate\": \"unique\"}, \"code\": \"   \", \"name\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M087": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "b8ee3a78df895bcf6f85d09a"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M087",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with non-boolean inService is rejected",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 900, \"engineType\": \"Jet\", \"inService\": \"yes\", \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Airbus\", \"model\": \"A350\", \"nextMaintenance\": \"2025-01-01\", \"range\": 15000, \"seats\": 300, \"type\": \"Wide Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 201"
+  }
+ },
+ "M088": {
+  "operation": "createFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "6bb5bbfe64a5965d75c9982d",
+   "7b16245ff940bd7b0d23bd9c",
+   "e57006d200cf422f49cf22d3"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M088",
+   "api": "POST /api/flights",
+   "mo_ta": "Creating a flight with negative seatsAvailable is rejected",
+   "cac_buoc": "s1. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2026-05-01T10:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2026-05-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 10}, \"economy\": …",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 201"
+  }
+ },
+ "M089": {
+  "operation": "createFlight",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "9d450a819190a5f4be57176a"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M089",
+   "api": "POST /api/flights",
+   "mo_ta": "flightDuration được tính từ departureTime và arrivalTime khi tạo chuyến bay",
+   "cac_buoc": "create. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-06-02T13:30:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-06-02T10:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 10}, \"economy\": …",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"3h 30m\"; thực tế \"3hr 30m\""
+  }
+ },
+ "M090": {
+  "operation": "deleteAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "38a38473ddfddc7f40d1fda2"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M090",
+   "api": "DELETE /api/aircrafts/{id}",
+   "mo_ta": "Delete with well-formed but nonexistent id returns 404",
+   "cac_buoc": "s1. DELETE /api/aircrafts/{id} {\"path\": {\"id\": \"000000000000000000000000000\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M091": {
+  "operation": "updateFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "43bca513dd75e52b9e1b3cc4"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M091",
+   "api": "PUT /api/flights/{id}",
+   "mo_ta": "PUT /api/flights/{id} with negative economy price returns 400",
+   "cac_buoc": "s1. PUT /api/flights/{id} {\"body\": {\"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 5}, \"economy\": {\"price\": -10, \"seatsAvailable\": 5}}}, \"path\": {\"id\": {\"fixture\": \"flight.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 200"
+  }
+ },
+ "M092": {
+  "operation": "createPassenger",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "713024efd22efd92bb714c2f"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M092",
+   "api": "POST /api/passengers",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. POST /api/passengers {\"body\": {\"name\": [], \"email\": \"api-test@example.test\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M093": {
+  "operation": "getPassenger",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "bfa1aa88f4d111f23624f295"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M093",
+   "api": "GET /api/passengers/{id}",
+   "mo_ta": "A passenger created can be fetched by its returned id",
+   "cac_buoc": "s1. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": {\"generate\": \"unique\"}}}\ns2. GET /api/passengers/{id} {\"path\": {\"id\": {\"response\": [\"s1\", \"/passenger/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M094": {
+  "operation": "listFiles",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "386d1b8c7531102ad0cb4501"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M094",
+   "api": "GET /api/files",
+   "mo_ta": "Danh sách file trả về mảng chứa file hợp lệ",
+   "cac_buoc": "s1. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M095": {
+  "operation": "deleteFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "d56d4ac5c9f86828a74e2969"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M095",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "Delete file by valid Mongo ID returns 200 with message",
+   "cac_buoc": "s1. DELETE /api/files/{identifier} {\"path\": {\"identifier\": {\"fixture\": \"airport.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M096": {
+  "operation": "getFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "467419729384dad5d32b7c7e",
+   "988b0bef4ce39f1101b0b01a",
+   "a9be605803d4468773924b8d",
+   "ab979013b03e7dd1bb8cb01a",
+   "d0c0770ae213dd534ce42b22",
+   "e40b82b04ab672936a081acf",
+   "e4e109eb40e354e2fff776a3"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M096",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "Getting a file with a very long filename returns 404",
+   "cac_buoc": "s1. GET /api/files/{identifier} {\"path\": {\"identifier\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M097": {
+  "operation": "createBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "13b9f52a64ffc85bccdb37fb",
+   "956a06d896e34b083018ceda",
+   "9c63a5158cea1d67163c590f",
+   "c11fea64fda22cd44b1c5b7c",
+   "cd50b99cc32540d6f681f43d"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M097",
+   "api": "POST /api/bookings",
+   "mo_ta": "Creating a booking with a non-existent user returns 404",
+   "cac_buoc": "s1. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": \"000000000000000000000000\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M098": {
+  "operation": "loginUser",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "347a94f715848a67abf1d8bf"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M098",
+   "api": "POST /api/users/login",
+   "mo_ta": "Ca hợp lệ, kiểu mẫu",
+   "cac_buoc": "1. POST /api/users/login {\"body\": {\"username\": \"sample\", \"password\": \"Eval-pass-1\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 401"
+  }
+ },
+ "M099": {
+  "operation": "updateBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "647f65294980108fdf806d6a",
+   "85a39c2e750978bd2c2c5bfd"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M099",
+   "api": "PUT /api/bookings/{id}",
+   "mo_ta": "Đổi chuyến bay hoàn ghế chuyến cũ và trừ ghế chuyến mới, tính lại totalPrice",
+   "cac_buoc": "flightA. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-06-01T10:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-06-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 200, \"seatsAvailable\": 5}, \"economy\": {…\nflightB. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft2.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-06-02T10:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-06-02T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 80, \"seatsAvailable\": 5}, \"economy\": {…\ncreate. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"from\": [\"flightA\", \"/flight/_id\"]}, \"passengerCount\": 2, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}, {\"fixture\": \"passenger2.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\nupdate. PUT /api/bookings/{id} {\"body\": {\"flightID\": {\"from\": [\"flightB\", \"/flight/_id\"]}}, \"path\": {\"id\": {\"from\": [\"create\", \"/booking/_id\"]}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq 3; thực tế 5"
+  }
+ },
+ "M100": {
+  "operation": "createFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "12498860a6b06f2ea1064da3",
+   "1879386fcd0876880faad3a3",
+   "4d1a1f7e6be7338322fe44b3",
+   "7e4dc1f7f4f9b19ce7af8d0f",
+   "91338d54dc7137eabefa2edf",
+   "93de5b8bc9fc9ffbe4258fcf",
+   "be17fe6b68f0373abedf883f",
+   "dd56ec391ce1d2659db5bbf9"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M100",
+   "api": "POST /api/flights",
+   "mo_ta": "Creating a flight with negative economy price is rejected",
+   "cac_buoc": "s1. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-06-01T12:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-06-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 10}, \"economy\": …",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 201"
+  }
+ },
+ "M101": {
+  "operation": "createPassenger",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "81b6e14840aad933e4c63770"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M101",
+   "api": "POST /api/passengers",
+   "mo_ta": "Tạo hành khách với email đã tồn tại bị từ chối",
+   "cac_buoc": "create1. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": {\"generate\": \"unique\"}}}\ncreate2. POST /api/passengers {\"body\": {\"email\": {\"request\": [\"create1\", \"/body/email\"]}, \"name\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M102": {
+  "operation": "listFlights",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "589456fff81a1ee73e15fd3b"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M102",
+   "api": "GET /api/flights",
+   "mo_ta": "Ca hợp lệ, kiểu mẫu",
+   "cac_buoc": "1. GET /api/flights {}",
+   "mong_doi_va_thuc_te": "schema: mong đợi đúng schema trong spec; thực tế [{\"path\": [0, \"departureAirport\"], \"keyword\": \"type\"}, {\"path\": [0, \"arrivalAirport\"], \"keyword\": \"type\"}, {\"path\": [0, \"aircraft\"], \"keyword\": \"type\"}, {\"path\": [1, \"departureAirport\"], \"keyword\": \"type\"}, {\"path\": [1, \"arrivalAirport\"], \"keyword\": \"type\"}, {\"path\": [1, \"aircraft\"], \"keyword\": \"typ"
+  }
+ },
+ "M103": {
+  "operation": "updateUser",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "21a469ecc3026dc0aff37383",
+   "51a5706d201e55b9e0258cd9",
+   "542c540c70f4b2bf8129df1c",
+   "59f8e36eea1867c46cbbf442"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M103",
+   "api": "PUT /api/users/{id}",
+   "mo_ta": "Ca không hợp lệ, kiểu enum",
+   "cac_buoc": "1. PUT /api/users/{id} {\"body\": {\"role\": \"__invalid_enum_0\"}, \"path\": {\"id\": \"a30000000000000000000002\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400/404; thực tế 500"
+  }
+ },
+ "M104": {
+  "operation": "createFlight",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "1c4fe74095256a5bd0e214e9",
+   "2df22e49e55d26116a772456",
+   "62927fa2811cc2092e1afc22",
+   "660d222f75c3e0c79291a252",
+   "8bfb6b9d9e0de74aa812b531",
+   "ba2387027b4579f38d370e14",
+   "cbb596633a82035b9af153d3",
+   "eaeaa8fc1b39028d58ca55d0"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M104",
+   "api": "POST /api/flights",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. POST /api/flights {\"body\": {\"flightCode\": \"sample\", \"departureAirport\": \"a10000000000000000000001\", \"arrivalAirport\": \"a10000000000000000000002\", \"departureTime\": \"2030-01-02T12:00:00Z\", \"arrivalTime\": \"2030-01-02T12:00:00Z\", \"flightClass\": {\"economy\": {\"price\": 0.0, \"seatsAvailable\": 0}, \"business\": {\"price\": 0.0, \"…",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M105": {
+  "operation": "getImage",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "c87d6a0b9ea1ff8ec9a4b653"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M105",
+   "api": "GET /api/files/image/{filename}",
+   "mo_ta": "Download image content for a filename returned by the list",
+   "cac_buoc": "s1. GET /api/files {}\ns2. GET /api/files/image/{filename} {\"path\": {\"filename\": {\"from\": [\"s1\", \"/0/filename\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M106": {
+  "operation": "deleteFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "f63181309eb96fc0a6c24c22"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M106",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "DELETE with a filename instead of a MongoDB ID is not found",
+   "cac_buoc": "s1. GET /api/files {}\ns2. DELETE /api/files/{identifier} {\"path\": {\"identifier\": {\"from\": [\"s1\", \"/0/filename\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M107": {
+  "operation": "createPassenger",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "a81165262d544c3346cbb29c"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M107",
+   "api": "POST /api/passengers",
+   "mo_ta": "Email trùng lặp khi tạo hành khách bị từ chối hoặc không tạo bản sao",
+   "cac_buoc": "first. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": {\"generate\": \"unique\"}}}\ndup. POST /api/passengers {\"body\": {\"email\": {\"request\": [\"first\", \"/body/email\"]}, \"name\": {\"generate\": \"unique\"}}}\nlist. GET /api/passengers {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 409 hoặc 500; thực tế 201"
+  }
+ },
+ "M108": {
+  "operation": "updateContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "3ecaeb14849e69f8a5297892"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M108",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Updated fields are returned by getContent",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ns2. PUT /api/content/{id} {\"body\": {\"description\": \"updated desc\", \"isActive\": false}, \"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}\ns3. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M109": {
+  "operation": "deleteBooking",
+  "level": "structural",
+  "rank": 3,
+  "server_error": true,
+  "members": [
+   "54a934d532ebacca84aa2688",
+   "9b93b328785772cbf9de582b"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M109",
+   "api": "DELETE /api/bookings/{id}",
+   "mo_ta": "Hủy booking khiến booking không còn tồn tại và biến khỏi danh sách",
+   "cac_buoc": "b. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\nd. DELETE /api/bookings/{id} {\"path\": {\"id\": {\"response\": [\"b\", \"/booking/_id\"]}}}\ng. GET /api/bookings/{id} {\"path\": {\"id\": {\"response\": [\"b\", \"/booking/_id\"]}}}\nl. GET /api/bookings {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nstatus: mong đợi 404; thực tế 500\nnot_contains: mong đợi không có phần tử bằng \"6b36196b484f8c4a664604f6\"; thực tế 1/7 phần tử khớp"
+  }
+ },
+ "M110": {
+  "operation": "updateContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "79c6b84df29e89ff67d46883",
+   "fc43f28dc34a8f56fbeb4555"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M110",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Update with empty body returns 200 and keeps data",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"Alerts\", \"description\": \"keep\", \"image\": \"img.png\", \"title\": {\"generate\": \"unique\"}}}\ns2. PUT /api/content/{id} {\"path\": {\"id\": {\"generate\": \"object_id\"}}}\ns3. GET /api/content/{id} {\"path\": {\"id\": {\"generate\": \"object_id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 404"
+  }
+ },
+ "M111": {
+  "operation": "searchFlights",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "34a69d9565a9a6b9d9616e17",
+   "83a565639bb44c61e50483ea",
+   "bb84288bb19efc3b7806ffb4",
+   "dda84e692dcbd4f75670448d"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M111",
+   "api": "POST /api/flights/search",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. POST /api/flights/search {\"body\": {\"departureCity\": \"Ho Chi Minh City\", \"destinationCity\": [], \"departureDate\": \"2030-01-02\", \"passengerCount\": 1}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 200"
+  }
+ },
+ "M112": {
+  "operation": "createBooking",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "2cf4102411d734d99902b26c"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M112",
+   "api": "POST /api/bookings",
+   "mo_ta": "Tạo booking thêm booking mới vào danh sách bookings của người dùng",
+   "cac_buoc": "before. GET /api/users/{id} {\"path\": {\"id\": {\"fixture\": \"user.id\"}}}\np1. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": \"P1\"}}\np2. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": \"P2\"}}\nb. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 2, \"passengerIDs\": [{\"from\": [\"p1\", \"/passenger/_id\"]}, {\"from\": [\"p2\", \"/passenger/_id\"]}], \"userID\": {\"fixture\": \"user.id\"}}}\nafter. GET /api/users/{id} {\"path\": {\"id\": {\"fixture\": \"user.id\"}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq 3; thực tế [\"a60000000000000000000001\", \"a60000000000000000000004\", \"6b361960092abb6f30f09057\"]"
+  }
+ },
+ "M113": {
+  "operation": "deleteUser",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "41b5f368a1a0b049e0da0a5e"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M113",
+   "api": "DELETE /api/users/{id}",
+   "mo_ta": "Booking của người dùng đã xóa vẫn nằm trong danh sách booking",
+   "cac_buoc": "createUser. POST /api/users {\"body\": {\"name\": {\"generate\": \"unique\"}, \"password\": {\"generate\": \"password\"}, \"username\": {\"generate\": \"unique\"}}}\ncreateBooking. POST /api/bookings {\"body\": {\"flightClass\": \"business\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 2, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}, {\"fixture\": \"passenger2.id\"}], \"userID\": {\"from\": [\"createUser\", \"/user/_id\"]}}}\ndeleteUser. DELETE /api/users/{id} {\"path\": {\"id\": {\"from\": [\"createUser\", \"/user/_id\"]}}}\nlistBookings. GET /api/bookings {}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"6b36196d8a91c85a904cd9c3\"; thực tế \"a30000000000000000000002\""
+  }
+ },
+ "M114": {
+  "operation": "listContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "ea1c1917c94259d287f855c5"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M114",
+   "api": "GET /api/content",
+   "mo_ta": "Created content appears in list",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"Promotions\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ns2. GET /api/content {}",
+   "mong_doi_va_thuc_te": "exists: mong đợi có trường; thực tế không có trường"
+  }
+ },
+ "M115": {
+  "operation": "getFlightByCode",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "c07ec8055f94d3f76cf9f4b3"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M115",
+   "api": "GET /api/flights/code/{code}",
+   "mo_ta": "Get flight by code returns matching flight",
+   "cac_buoc": "s1. GET /api/flights/code/{code} {\"path\": {\"code\": {\"fixture\": \"flight.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 404\nexists: mong đợi có trường; thực tế không có trường"
+  }
+ },
+ "M116": {
+  "operation": "deleteContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "aed0823d9da3d51556737c82"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M116",
+   "api": "DELETE /api/content/{id}",
+   "mo_ta": "Delete content returns 200 and subsequent get returns 404",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"Introduction\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ns2. DELETE /api/content/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}\ns3. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nstatus: mong đợi 404; thực tế 500"
+  }
+ },
+ "M117": {
+  "operation": "updateAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "ae7a3f608cd7bf0cb107cf0c"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M117",
+   "api": "PUT /api/aircrafts/{id}",
+   "mo_ta": "Updating cruiseSpeed to a negative number is rejected",
+   "cac_buoc": "s1. PUT /api/aircrafts/{id} {\"body\": {\"cruiseSpeed\": -100}, \"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}\ns2. GET /api/aircrafts/{id} {\"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 200\ncompare: mong đợi gt 0; thực tế -100"
+  }
+ },
+ "M118": {
+  "operation": "deleteUser",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "d989840c078a51b3b074d204"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M118",
+   "api": "DELETE /api/users/{id}",
+   "mo_ta": "Xóa người dùng không xóa booking đã tạo bởi người đó",
+   "cac_buoc": "create. POST /api/users {\"body\": {\"name\": \"Người dùng thử\", \"password\": {\"generate\": \"password\"}, \"username\": {\"generate\": \"unique\"}}}\nbook. POST /api/bookings {\"body\": {\"flightClass\": \"business\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 2, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}, {\"fixture\": \"passenger2.id\"}], \"userID\": {\"from\": [\"create\", \"/user/_id\"]}}}\ndel. DELETE /api/users/{id} {\"path\": {\"id\": {\"from\": [\"create\", \"/user/_id\"]}}}\nget. GET /api/bookings/{id} {\"path\": {\"id\": {\"from\": [\"book\", \"/booking/_id\"]}}}\nlist. GET /api/bookings {}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"t8b864507\"; thực tế \"6b36195d484f8c4a66460411\""
+  }
+ },
+ "M119": {
+  "operation": "listAircrafts",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "1b706a6a31085f5e76dae09a"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M119",
+   "api": "GET /api/aircrafts",
+   "mo_ta": "Listed aircrafts include required fields",
+   "cac_buoc": "s1. GET /api/aircrafts {}",
+   "mong_doi_va_thuc_te": "exists: mong đợi có trường; thực tế không có trường\nexists: mong đợi có trường; thực tế không có trường\nexists: mong đợi có trường; thực tế không có trường"
+  }
+ },
+ "M120": {
+  "operation": "createFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "1525f287227bc54d07c12431"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M120",
+   "api": "POST /api/flights",
+   "mo_ta": "Create a flight with valid data returns 201 and the created flight",
+   "cac_buoc": "s1. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-06-01T11:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-06-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 10}, \"economy\": …\ns2. GET /api/flights/code/{code} {\"path\": {\"code\": {\"request\": [\"s1\", \"/body/flightCode\"]}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"a10000000000000000000001\"; thực tế {\"_id\": \"a10000000000000000000001\", \"code\": \"SGN\", \"name\": \"Tan Son Nhat International Airport\", \"city\": \"Ho Chi Minh City\", \"__v\": 0}"
+  }
+ },
+ "M121": {
+  "operation": "getFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "16692e1f78f0d82f44adc951"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M121",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "Get file info by filename returns 200",
+   "cac_buoc": "s1. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"fixture\": \"flight.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200 hoặc 404; thực tế 500"
+  }
+ },
+ "M122": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "34380a6a8e3e96eeecb7ec58"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M122",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Create aircraft with non-boolean inService",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 828, \"engineType\": \"Jet\", \"inService\": \"yes\", \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2025-01-01\", \"range\": 6000, \"seats\": 180, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M123": {
+  "operation": "createPassenger",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "0d12021fcca723c6e767c5b2"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M123",
+   "api": "POST /api/passengers",
+   "mo_ta": "Không thể tạo hai hành khách cùng một email",
+   "cac_buoc": "first. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": {\"generate\": \"unique\"}}}\nsecond. POST /api/passengers {\"body\": {\"email\": {\"request\": [\"first\", \"/body/email\"]}, \"name\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M124": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "abd7143a7048a7a8dd7c943e"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M124",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with a non-numeric range fails with 400",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 830, \"engineType\": \"LEAP\", \"inService\": true, \"lastMaintenance\": \"2024-02-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2025-02-01\", \"range\": \"far\", \"seats\": 150, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M125": {
+  "operation": "listFiles",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "14ec4df1bc977cf513cf2ae9"
+  ],
+  "arms": [
+   "direct",
+   "proposed"
+  ],
+  "row": {
+   "ma": "M125",
+   "api": "GET /api/files",
+   "mo_ta": "List files returns 200 with an object body",
+   "cac_buoc": "s1. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M126": {
+  "operation": "getImage",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "258e887c29169e6544b2dbff"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M126",
+   "api": "GET /api/files/image/{filename}",
+   "mo_ta": "Image listed can be downloaded by filename",
+   "cac_buoc": "s1. GET /api/files {}\ns2. GET /api/files/image/{filename} {\"path\": {\"filename\": {\"from\": [\"s1\", \"/items/0/filename\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M127": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "3db5e2e598fbfb45c364f044"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M127",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with a string inService is rejected",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 903, \"engineType\": \"Jet\", \"inService\": \"yes\", \"lastMaintenance\": \"2024-05-01\", \"manufacturer\": \"Airbus\", \"model\": \"A350\", \"nextMaintenance\": \"2025-05-01\", \"range\": 15000, \"seats\": 320, \"type\": \"Wide Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M128": {
+  "operation": "updateFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "d911a206bd810f5f586ac3a7"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M128",
+   "api": "PUT /api/flights/{id}",
+   "mo_ta": "Cập nhật giá vé âm trả về 400",
+   "cac_buoc": "s1. PUT /api/flights/{id} {\"body\": {\"flightClass\": {\"business\": {\"price\": -5, \"seatsAvailable\": 2}, \"economy\": {\"price\": -10, \"seatsAvailable\": 5}}}, \"path\": {\"id\": {\"fixture\": \"flight.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 200"
+  }
+ },
+ "M129": {
+  "operation": "getFlight",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "f7bbaf35bf15fdaf544da95b"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M129",
+   "api": "GET /api/flights/{id}",
+   "mo_ta": "Ca hợp lệ, kiểu mẫu",
+   "cac_buoc": "1. GET /api/flights/{id} {\"path\": {\"id\": \"a50000000000000000000001\"}}",
+   "mong_doi_va_thuc_te": "schema: mong đợi đúng schema trong spec; thực tế [{\"path\": [\"departureAirport\"], \"keyword\": \"type\"}, {\"path\": [\"arrivalAirport\"], \"keyword\": \"type\"}, {\"path\": [\"aircraft\"], \"keyword\": \"type\"}]"
+  }
+ },
+ "M130": {
+  "operation": "deleteFile",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "7e4294f1d072b755162a8f0d"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M130",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "Ca không hợp lệ, kiểu unknown_resource",
+   "cac_buoc": "1. DELETE /api/files/{identifier} {\"path\": {\"identifier\": \"missing-f24de0efc0a2\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M131": {
+  "operation": "updateContent",
+  "level": "structural",
+  "rank": 3,
+  "server_error": true,
+  "members": [
+   "69bd4e886a8fa35d3031d6d5"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M131",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Cập nhật nội dung thay đổi giá trị các trường đã gửi",
+   "cac_buoc": "create. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"cũ\", \"image\": \"a.png\", \"title\": {\"generate\": \"unique\"}}}\nupdate. PUT /api/content/{id} {\"body\": {\"description\": \"mới\", \"isActive\": false}, \"path\": {\"id\": {\"from\": [\"create\", \"/message\"]}}}\nget. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"create\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M132": {
+  "operation": "getAircraftsByType",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "018f32bacac17cf1d5d67298",
+   "5a4c98cbf7266234565682b2",
+   "ae40dcecc0985b3be01319b1",
+   "b2311a3f4826b7681968392e",
+   "b652c0caa14af09ec566615b",
+   "dafacb9e5ba7afecc576748d",
+   "f2f0ae8fef93d8c1d66f1a57"
+  ],
+  "arms": [
+   "direct",
+   "proposed"
+  ],
+  "row": {
+   "ma": "M132",
+   "api": "GET /api/aircrafts/type/{type}",
+   "mo_ta": "Máy bay loại khác không xuất hiện trong kết quả lọc theo loại",
+   "cac_buoc": "create. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 850, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 9000, \"seats\": 180, \"type\": \"Wide Body\"}}\ns1. GET /api/aircrafts/type/{type} {\"path\": {\"type\": \"Regional Jet\"}}\ns2. GET /api/aircrafts/type/{type} {\"path\": {\"type\": \"Wide Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 404"
+  }
+ },
+ "M133": {
+  "operation": "getFile",
+  "level": "explicit",
+  "rank": 1,
+  "server_error": true,
+  "members": [
+   "7efed10cd2e30ae78451ff89"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M133",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "GET file với filename không tồn tại trả về 404",
+   "cac_buoc": "get. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M134": {
+  "operation": "getImage",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "991cab01c17d27ff6f33073b"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M134",
+   "api": "GET /api/files/image/{filename}",
+   "mo_ta": "getImage with a malformed ID-style filename returns 500",
+   "cac_buoc": "s1. GET /api/files/image/{filename} {\"path\": {\"filename\": \"not-a-valid-objectid\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 500; thực tế 404"
+  }
+ },
+ "M135": {
+  "operation": "getFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "e00e8938605d53f797a1dab1"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M135",
+   "api": "GET /api/flights/{id}",
+   "mo_ta": "Created flight can be fetched by its ID",
+   "cac_buoc": "s1. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2026-05-01T11:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2026-05-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 20}, \"economy\": …\ns2. GET /api/flights/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/flight/_id\"]}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"a20000000000000000000001\"; thực tế {\"_id\": \"a20000000000000000000001\", \"code\": \"QA-SEED-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"seats\": 180, \"type\": \"Narrow Body\", \"range\": 6100, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\", \"inService\": true, \"lastMaintenance\": \"2026-10-01\", \"nextMaintenance\": \"2027-04-01\", \"__v\": 0}"
+  }
+ },
+ "M136": {
+  "operation": "updateAirport",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "20408c70303e5440fd424066",
+   "96c3b01376192fcbc5fdb387",
+   "daeed4ddf4a53ceaf427d8fd"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M136",
+   "api": "PUT /api/airports/{id}",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. PUT /api/airports/{id} {\"body\": {\"name\": []}, \"path\": {\"id\": \"a10000000000000000000001\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400/404; thực tế 500"
+  }
+ },
+ "M137": {
+  "operation": "createAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "bb2a82ecbf5641d52f2d1a61"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M137",
+   "api": "POST /api/airports",
+   "mo_ta": "POST with whitespace-only code returns 400",
+   "cac_buoc": "s1. POST /api/airports {\"body\": {\"city\": \"Hue\", \"code\": \"   \", \"name\": \"Blank Airport\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M138": {
+  "operation": "deleteContent",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "ad22d1917f3dd604a1b4f5b1"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M138",
+   "api": "DELETE /api/content/{id}",
+   "mo_ta": "Nội dung đã xóa không còn xuất hiện trong danh sách nội dung",
+   "cac_buoc": "create. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"mô tả\", \"image\": \"img.png\", \"title\": {\"generate\": \"unique\"}}}\nlistBefore. GET /api/content {}\ndelete. DELETE /api/content/{id} {\"path\": {\"id\": {\"generate\": \"object_id\"}}}\nlistAfter. GET /api/content {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 404\nnot_contains: mong đợi không có phần tử bằng \"t05503975\"; thực tế 1/1 phần tử khớp"
+  }
+ },
+ "M139": {
+  "operation": "deleteBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "1e033d155297e3ff2d8156d0"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M139",
+   "api": "DELETE /api/bookings/{id}",
+   "mo_ta": "DELETE a non-existent booking returns 404",
+   "cac_buoc": "s1. DELETE /api/bookings/{id} {\"path\": {\"id\": {\"generate\": \"uuid\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M140": {
+  "operation": "createContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "7b6a24c1730d6f926337abc6"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M140",
+   "api": "POST /api/content",
+   "mo_ta": "Nội dung tạo mới mặc định có trạng thái isActive",
+   "cac_buoc": "create. POST /api/content {\"body\": {\"contentType\": \"Alerts\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\nget. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"create\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nexists: mong đợi có trường; thực tế không có trường"
+  }
+ },
+ "M141": {
+  "operation": "createBooking",
+  "level": "explicit",
+  "rank": 1,
+  "server_error": false,
+  "members": [
+   "a38b97bd401e453df6b15556"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M141",
+   "api": "POST /api/bookings",
+   "mo_ta": "totalPrice của booking hạng business dùng giá business của chuyến bay",
+   "cac_buoc": "f1. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2030-05-01T14:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2030-05-01T10:00:00Z\", \"flightClass\": {\"business\": {\"price\": 250, \"seatsAvailable\": 5}, \"economy\": {…\nb1. POST /api/bookings {\"body\": {\"flightClass\": \"business\", \"flightID\": {\"from\": [\"f1\", \"/flight/_id\"]}, \"passengerCount\": 3, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}, {\"fixture\": \"passenger2.id\"}, {\"fixture\": \"passenger.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 201; thực tế 404"
+  }
+ },
+ "M142": {
+  "operation": "getAircraftsByType",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "8de10189a3f21aff26789957"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M142",
+   "api": "GET /api/aircrafts/type/{type}",
+   "mo_ta": "Filter by type with URL-encoded space returns only Narrow Body aircraft",
+   "cac_buoc": "s1. GET /api/aircrafts/type/{type} {\"path\": {\"type\": \"Narrow%20Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 404"
+  }
+ },
+ "M143": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "60ccec0a5409357acb639552"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M143",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with a string range is rejected",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 800, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2025-01-01\", \"range\": \"far\", \"seats\": 180, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M144": {
+  "operation": "updateAircraft",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "4277226273d80eda8b39312d"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M144",
+   "api": "PUT /api/aircrafts/{id}",
+   "mo_ta": "updateAircraft: khi type nằm ngoài danh sách cho phép, request phải bị từ chối và dữ liệu giữ nguyên",
+   "cac_buoc": "create. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 0.01, \"engineType\": {\"generate\": \"unique\"}, \"inService\": true, \"lastMaintenance\": {\"generate\": \"unique\"}, \"manufacturer\": {\"generate\": \"unique\"}, \"model\": {\"generate\": \"unique\"}, \"nextMaintenance\": {\"generate\": \"unique\"}, \"range\": 0.01, \"seats…\nlist-before. GET /api/aircrafts {}\nattempt. PUT /api/aircrafts/{id} {\"body\": {\"type\": \"__invalid_enum_0\"}, \"path\": {\"id\": {\"from\": [\"create\", \"/aircraft/_id\"]}}}\nlist-after. GET /api/aircrafts {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 401 hoặc 403 hoặc 404 hoặc 409 hoặc 422 hoặc 500; thực tế 200\ncompare: mong đợi eq [{\"_id\": \"a20000000000000000000001\", \"code\": \"QA-SEED-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"seats\": 180, \"type\": \"Narrow Body\", \"range\": 6100, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\", \"inService\": true, \"lastMaintenance\": \"2026-10-01\", \"nextMaintenance\": \"2027-04-01\", \"__v\": 0}, {\"_id\": \"a20000000000000000000002\", \"code\": \"QA-SEED-02\", \"manufacturer\": \"Airbus\", \"model\": \"A321\", \"seats\": 220, \"type\": \"Narrow Body\", \"range\": 5900, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\", \"inSe…; thực tế [{\"_id\": \"a20000000000000000000001\", \"code\": \"QA-SEED-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"seats\": 180, \"type\": \"Narrow Body\", \"range\": 6100, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\", \"inService\": true, \"lastMaintenance\": \"2026-10-01\", \"nextMaintenance\": \"2027-04-01\", \"__v\": 0}, {\"_id\": \"a20000000000000000000002\", \"code\": \"QA-SEED-02\", \"manufacturer\": \"Airbus\", \"model\": \"A321\", \"seats\": 220, \"type\": \"Narrow Body\", \"range\": 5900, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\", \"inSe…"
+  }
+ },
+ "M145": {
+  "operation": "createBooking",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "d42f43b098251e2bed073f08"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M145",
+   "api": "POST /api/bookings",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. POST /api/bookings {\"body\": {\"userID\": [], \"flightID\": \"a50000000000000000000001\", \"flightClass\": \"economy\", \"passengerCount\": 1, \"passengerIDs\": [\"a40000000000000000000001\"]}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400/404; thực tế 500"
+  }
+ },
+ "M146": {
+  "operation": "createBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "9057c77dd8e5b8c750050b90"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M146",
+   "api": "POST /api/bookings",
+   "mo_ta": "Failed booking creation with invalid flight ID does not change statistics",
+   "cac_buoc": "s1. GET /api/statistics {}\ns2. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": \"invalidflightid12345\", \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\ns3. GET /api/statistics {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 404; thực tế 500"
+  }
+ },
+ "M147": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "14938969cbb094ab20257690",
+   "3b68584362ab819b98a5133a",
+   "6591ff030b3fbe9184eab635",
+   "8d6aca74300c4f170047591f",
+   "91ed0238d79522fa8b0e685f",
+   "9d55dc801f8dc2810a62e8aa",
+   "baf77ec689397a56f41ac9c8",
+   "c348dae5e3fc4f38d8c7070d",
+   "c93e43f9b860ee36d7d0d540",
+   "cc8d050a4368ecfcc2258349"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M147",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Create aircraft with invalid type enum returns 400",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 896, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-02-01\", \"manufacturer\": \"Boeing\", \"model\": \"777\", \"nextMaintenance\": \"2025-02-01\", \"range\": 13650, \"seats\": 396, \"type\": \"Super Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M148": {
+  "operation": "getUser",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "482bf56fa8900a2960feb624"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M148",
+   "api": "GET /api/users/{id}",
+   "mo_ta": "Get user with malformed id returns 404",
+   "cac_buoc": "s1. GET /api/users/{id} {\"path\": {\"id\": \"notanid\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M149": {
+  "operation": "getFlightByCode",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "c875ff169fe9d63945e702ca"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M149",
+   "api": "GET /api/flights/code/{code}",
+   "mo_ta": "Chuyến bay vừa tạo xuất hiện trong danh sách và tra được theo mã",
+   "cac_buoc": "create. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-06-01T12:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-06-01T10:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 5}, \"economy\": {…\nlist. GET /api/flights {}\nbyCode. GET /api/flights/code/{code} {\"path\": {\"code\": {\"request\": [\"create\", \"/body/flightCode\"]}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"a10000000000000000000001\"; thực tế {\"_id\": \"a10000000000000000000001\", \"code\": \"SGN\", \"name\": \"Tan Son Nhat International Airport\", \"city\": \"Ho Chi Minh City\", \"__v\": 0}"
+  }
+ },
+ "M150": {
+  "operation": "createPassenger",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "09d214408da460937021c56d"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M150",
+   "api": "POST /api/passengers",
+   "mo_ta": "Creating a passenger with a non-string name is rejected",
+   "cac_buoc": "s1. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": 12345}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 201"
+  }
+ },
+ "M151": {
+  "operation": "createAirport",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "e59950b4d25e380a77319631"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M151",
+   "api": "POST /api/airports",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. POST /api/airports {\"body\": {\"code\": [], \"name\": \"Tan Son Nhat International Airport\", \"city\": \"Ho Chi Minh City\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M152": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "8007e3f782870e6681ba387a"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M152",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Create aircraft with non-integer seats returns 400",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 850, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 5000, \"seats\": 180.5, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M153": {
+  "operation": "createPassenger",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "4b6fbb46195a1be2ebdeb5c4"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M153",
+   "api": "POST /api/passengers",
+   "mo_ta": "Không thể tạo hai hành khách trùng email",
+   "cac_buoc": "first. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": {\"generate\": \"unique\"}}}\nsecond. POST /api/passengers {\"body\": {\"email\": {\"request\": [\"first\", \"/body/email\"]}, \"name\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 409 hoặc 500; thực tế 201"
+  }
+ },
+ "M154": {
+  "operation": "listAirports",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "59592b4b348ea7fcac4e1e3e"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M154",
+   "api": "GET /api/airports",
+   "mo_ta": "After updating an airport's code, the old code no longer appears in the list",
+   "cac_buoc": "s1. PUT /api/airports/{id} {\"body\": {\"code\": {\"generate\": \"unique\"}}, \"path\": {\"id\": {\"fixture\": \"airport2.id\"}}}\ns2. GET /api/airports {}",
+   "mong_doi_va_thuc_te": "not_contains: mong đợi không có phần tử bằng \"a10000000000000000000002\"; thực tế 1/8 phần tử khớp"
+  }
+ },
+ "M155": {
+  "operation": "updateFlight",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "02f76880c60c8b306cff0e15",
+   "2d2619ab7fc72bbf43977b44",
+   "2d7b41be72dc1ab99e74e64f",
+   "38d26b1da0e863797579c376",
+   "98a0adeb53b5776a52a2329f",
+   "9faac105902d2fe14a04054f",
+   "bf5336669a544fb6d0d61d9a",
+   "cb14400597ac8989f5a90bfc"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M155",
+   "api": "PUT /api/flights/{id}",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. PUT /api/flights/{id} {\"body\": {\"departureTime\": []}, \"path\": {\"id\": \"a50000000000000000000001\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400/404; thực tế 500"
+  }
+ },
+ "M156": {
+  "operation": "updateContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "78e89c69783ed191766fb0d0",
+   "a75aaa8bb26b7cb72b702d5a"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M156",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Update content returns 200 and persists",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ns2. PUT /api/content/{id} {\"body\": {\"isActive\": false, \"title\": {\"generate\": \"unique\"}}, \"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}\ns3. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nstatus: mong đợi 200; thực tế 500"
+  }
+ },
+ "M157": {
+  "operation": "updateAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "3dd4fc8e667010beff6b0e5d"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M157",
+   "api": "PUT /api/aircrafts/{id}",
+   "mo_ta": "Updating an aircraft with negative range is rejected and value unchanged",
+   "cac_buoc": "s1. PUT /api/aircrafts/{id} {\"body\": {\"range\": -50}, \"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}\ns2. GET /api/aircrafts/{id} {\"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 200\ncompare: mong đợi gt 0; thực tế -50"
+  }
+ },
+ "M158": {
+  "operation": "deleteFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "a92b2f8ded613b7d2568fb98"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M158",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "Deleting with a filename instead of a Mongo ID fails",
+   "cac_buoc": "s1. GET /api/files {}\ns2. DELETE /api/files/{identifier} {\"path\": {\"identifier\": {\"from\": [\"s1\", \"/items/0/filename\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M159": {
+  "operation": "getFile",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "cfd03daba0728489cfc89024"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M159",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "Ca không hợp lệ, kiểu unknown_resource",
+   "cac_buoc": "1. GET /api/files/{identifier} {\"path\": {\"identifier\": \"missing-7ab302c476ae\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M160": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "5affc34cfb4346aff105136f"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M160",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with a string cruiseSpeed is rejected",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": \"eight-hundred\", \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 5000, \"seats\": 180, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M161": {
+  "operation": "listPopularFlights",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "c50be6cf7e8f92dfcd5c419b"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M161",
+   "api": "GET /api/bookings/rank/popular-flights",
+   "mo_ta": "Chuyến bay vừa được đặt xuất hiện trong bảng xếp hạng popular flights",
+   "cac_buoc": "b. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\nr. GET /api/bookings/rank/popular-flights {}",
+   "mong_doi_va_thuc_te": "contains: mong đợi có phần tử bằng \"a50000000000000000000001\"; thực tế 0/5 phần tử khớp"
+  }
+ },
+ "M162": {
+  "operation": "searchFlights",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "28063436787325432db5d128",
+   "75446d2558db17d8266e685b"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M162",
+   "api": "POST /api/flights/search",
+   "mo_ta": "Tìm chuyến bay theo thành phố đi và thành phố đến trả đúng chuyến bay nối hai thành phố đó",
+   "cac_buoc": "create. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-06-02T14:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-06-02T10:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 10}, \"economy\": …\nsearch. POST /api/flights/search {\"body\": {\"departureCity\": {\"fixture\": \"airport.id\"}, \"departureDate\": \"2025-06-02\", \"destinationCity\": {\"fixture\": \"airport2.id\"}, \"passengerCount\": 1}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi gt 0; thực tế 0"
+  }
+ },
+ "M163": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "7bccd55ce134ebc14222de9b"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M163",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with seats as a string is rejected with 400",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\", \"inService\": true, \"lastMaintenance\": \"2024-03-03\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2025-03-03\", \"range\": 6000, \"seats\": \"180\", \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M164": {
+  "operation": "getBooking",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "d402912cf0b7cc15408db4d6"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M164",
+   "api": "GET /api/bookings/{id}",
+   "mo_ta": "Ca hợp lệ, kiểu mẫu",
+   "cac_buoc": "1. GET /api/bookings/{id} {\"path\": {\"id\": \"a60000000000000000000001\"}}",
+   "mong_doi_va_thuc_te": "schema: mong đợi đúng schema trong spec; thực tế [{\"path\": [\"flightID\"], \"keyword\": \"type\"}, {\"path\": [\"passengers\", 0], \"keyword\": \"type\"}, {\"path\": [\"passengers\", 1], \"keyword\": \"type\"}]"
+  }
+ },
+ "M165": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "a6ed72f10c85ead200f584a7"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M165",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Create aircraft with non-integer seats returns 400",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 800, \"engineType\": \"Turbofan\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2025-01-01\", \"range\": 3000, \"seats\": \"many\", \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M166": {
+  "operation": "deleteFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "8c603a94672e9568391d2fd1"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M166",
+   "api": "DELETE /api/flights/{id}",
+   "mo_ta": "Xóa chuyến bay không xóa máy bay được tham chiếu",
+   "cac_buoc": "create. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2026-01-01T10:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2026-01-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 200, \"seatsAvailable\": 10}, \"economy\": …\ndel. DELETE /api/flights/{id} {\"path\": {\"id\": {\"from\": [\"create\", \"/flight/_id\"]}}}\nafter. GET /api/aircrafts/{id} {\"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"a20000000000000000000001\"; thực tế \"QA-SEED-01\""
+  }
+ },
+ "M167": {
+  "operation": "listFiles",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "90750e5d5dd5e7b16883fc46"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M167",
+   "api": "GET /api/files",
+   "mo_ta": "Image endpoint serves listed image file",
+   "cac_buoc": "s1. GET /api/files {}\ns2. GET /api/files/image/{filename} {\"path\": {\"filename\": {\"from\": [\"s1\", \"/items/0/filename\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M168": {
+  "operation": "createBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "383ed61065fb1dcf4b56788d"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M168",
+   "api": "POST /api/bookings",
+   "mo_ta": "Created booking appears in user bookings with Past filter",
+   "cac_buoc": "s1. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight2.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger2.id\"}], \"userID\": {\"fixture\": \"user2.id\"}}}\ns2. GET /api/bookings/user/{userID} {\"path\": {\"userID\": {\"fixture\": \"user2.id\"}}, \"query\": {\"type\": \"Past\"}}",
+   "mong_doi_va_thuc_te": "contains: mong đợi có phần tử bằng \"6b3619fa5ef37b575f78f1f1\"; thực tế 0/0 phần tử khớp"
+  }
+ },
+ "M169": {
+  "operation": "updateUser",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "58897748b0787904ac73a697"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M169",
+   "api": "PUT /api/users/{id}",
+   "mo_ta": "Sau khi đổi password, đăng nhập với password mới thành công và password cũ bị từ chối",
+   "cac_buoc": "create. POST /api/users {\"body\": {\"name\": {\"generate\": \"unique\"}, \"password\": {\"generate\": \"password\"}, \"username\": {\"generate\": \"unique\"}}}\nupdate. PUT /api/users/{id} {\"body\": {\"password\": {\"generate\": \"password\"}}, \"path\": {\"id\": {\"response\": [\"create\", \"/user/_id\"]}}}\nloginOld. POST /api/users/login {\"body\": {\"password\": {\"request\": [\"create\", \"/body/password\"]}, \"username\": {\"request\": [\"create\", \"/body/username\"]}}}\nloginNew. POST /api/users/login {\"body\": {\"password\": {\"request\": [\"update\", \"/body/password\"]}, \"username\": {\"request\": [\"create\", \"/body/username\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nstatus: mong đợi 401; thực tế 200\nstatus: mong đợi 200; thực tế 401"
+  }
+ },
+ "M170": {
+  "operation": "createFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "2c79282d33cd4cbae813e3c4",
+   "363997a648e4d9377953ef91",
+   "5eaec2103e96f5e880d1904a"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M170",
+   "api": "POST /api/flights",
+   "mo_ta": "Create flight with invalid flightStatus enum is rejected",
+   "cac_buoc": "s1. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-06-01T10:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-06-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 10}, \"economy\": …",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M171": {
+  "operation": "getFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "31e7f2c26cd86295a1dbae14"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M171",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "GET file with a random unknown filename returns 404",
+   "cac_buoc": "s1. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M172": {
+  "operation": "createFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "681542b697e244fc84f64fdf"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M172",
+   "api": "POST /api/flights",
+   "mo_ta": "Create flight without business class returns 400",
+   "cac_buoc": "s1. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-06-01T10:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-06-01T08:00:00Z\", \"flightClass\": {\"economy\": {\"price\": 100, \"seatsAvailable\": 50}}, \"flightCode…",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M173": {
+  "operation": "updateAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "d91a89a52a691922040a7780"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M173",
+   "api": "PUT /api/airports/{id}",
+   "mo_ta": "PUT with a non-string field value returns 400",
+   "cac_buoc": "s1. PUT /api/airports/{id} {\"body\": {\"code\": 123}, \"path\": {\"id\": {\"fixture\": \"airport.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 200"
+  }
+ },
+ "M174": {
+  "operation": "updateContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "0e9db1ae514d84fdc12bd81d"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M174",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Update with empty body returns 200 and does not change the content",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ns2. PUT /api/content/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}\ns3. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nstatus: mong đợi 200; thực tế 500"
+  }
+ },
+ "M175": {
+  "operation": "createBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "331e7f8e1e11ac0a53dfe477",
+   "fc749e616097693020ebeb57"
+  ],
+  "arms": [
+   "direct",
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M175",
+   "api": "POST /api/bookings",
+   "mo_ta": "createBooking: đọc lại phải thấy đúng ID tham chiếu",
+   "cac_buoc": "create. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\nread. GET /api/bookings/{id} {\"path\": {\"id\": {\"from\": [\"create\", \"/booking/_id\"]}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"a50000000000000000000001\"; thực tế {\"flightClass\": {\"economy\": {\"price\": 1650000, \"seatsAvailable\": 177}, \"business\": {\"price\": 3450000, \"seatsAvailable\": 39}}, \"_id\": \"a50000000000000000000001\", \"flightCode\": \"QA101-2\", \"departureAirport\": \"a10000000000000000000001\", \"arrivalAirport\": \"a10000000000000000000002\", \"departureTime\": \"2027-01-02T01:00:00.000Z\", \"arrivalTime\": \"2027-01-02T03:10:00.000Z\", \"flightDuration\": \"2hr 10m\", \"aircraft\": \"a20000000000000000000002\", \"flightStatus\": \"Scheduled\", \"__v\": 0}"
+  }
+ },
+ "M176": {
+  "operation": "createBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "0150ac7f82b4232b51433f6e"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M176",
+   "api": "POST /api/bookings",
+   "mo_ta": "Create a booking with valid data returns 201 and persisted booking",
+   "cac_buoc": "s1. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 1, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\ns2. GET /api/bookings/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/booking/_id\"]}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"a50000000000000000000001\"; thực tế {\"flightClass\": {\"economy\": {\"price\": 1650000, \"seatsAvailable\": 177}, \"business\": {\"price\": 3450000, \"seatsAvailable\": 39}}, \"_id\": \"a50000000000000000000001\", \"flightCode\": \"QA101-2\", \"departureAirport\": \"a10000000000000000000001\", \"arrivalAirport\": \"a10000000000000000000002\", \"departureTime\": \"2027-01-02T01:00:00.000Z\", \"arrivalTime\": \"2027-01-02T03:10:00.000Z\", \"flightDuration\": \"2hr 10m\", \"aircraft\": \"a20000000000000000000002\", \"flightStatus\": \"Scheduled\", \"__v\": 0}"
+  }
+ },
+ "M177": {
+  "operation": "deleteFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "4d3fead9db34ef57c98334bc"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M177",
+   "api": "DELETE /api/flights/{id}",
+   "mo_ta": "Deleted flight no longer found by code",
+   "cac_buoc": "s1. POST /api/flights {\"body\": {\"aircraft\": {\"fixture\": \"aircraft.id\"}, \"arrivalAirport\": {\"fixture\": \"airport2.id\"}, \"arrivalTime\": \"2025-09-01T10:00:00Z\", \"departureAirport\": {\"fixture\": \"airport.id\"}, \"departureTime\": \"2025-09-01T08:00:00Z\", \"flightClass\": {\"business\": {\"price\": 280, \"seatsAvailable\": 8}, \"economy\": {…\ns2. DELETE /api/flights/{id} {\"path\": {\"id\": {\"response\": [\"s1\", \"/flight/_id\"]}}}\ns3. GET /api/flights/code/{code} {\"path\": {\"code\": {\"request\": [\"s1\", \"/body/flightCode\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nstatus: mong đợi 404; thực tế 200"
+  }
+ },
+ "M178": {
+  "operation": "getStatistics",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "3355b7526dcb9a8478b33436",
+   "8490ab35ec08225e098160b1"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M178",
+   "api": "GET /api/statistics",
+   "mo_ta": "Total revenue equals the sum of all booking total prices",
+   "cac_buoc": "s1. GET /api/bookings {}\ns2. GET /api/statistics {}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq 6; thực tế 16160000"
+  }
+ },
+ "M179": {
+  "operation": "createAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "e1845d9f0e6fdabf87ee6b98"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M179",
+   "api": "POST /api/airports",
+   "mo_ta": "Creating an airport with non-string fields returns 400",
+   "cac_buoc": "s1. POST /api/airports {\"body\": {\"city\": {\"generate\": \"unique\"}, \"code\": 123, \"name\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M180": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "ac99a8c964434ab2a731d537"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M180",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Mã máy bay phải là duy nhất, tạo trùng mã bị từ chối",
+   "cac_buoc": "create. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 850, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 5000, \"seats\": 180, \"type\": \"Narrow Body\"}}\ndup. POST /api/aircrafts {\"body\": {\"code\": {\"request\": [\"create\", \"/body/code\"]}, \"cruiseSpeed\": 830, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2025-01-01\", \"range\": 6000, \"seats\": 150, \"type\": \"Narrow Body\"}}\nlist. GET /api/aircrafts {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M181": {
+  "operation": "listContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "738fda31bc83dc0ac9a39011"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M181",
+   "api": "GET /api/content",
+   "mo_ta": "Created content is retrievable by ID",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"Alerts\", \"description\": \"desc\", \"image\": \"img.png\", \"isActive\": true, \"title\": {\"generate\": \"unique\"}}}\ns2. GET /api/content {}\ns3. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nexists: mong đợi có trường; thực tế không có trường"
+  }
+ },
+ "M182": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "2935085ba5cbc7849a4324b2",
+   "68de12e6747d6851897a4c53",
+   "ad4242b4b7f629db582b4d3c",
+   "cb7788301841c24b691355d1",
+   "f61fa815c49db419fb88ce07",
+   "fc95d032f1f0bcecf65a4405"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M182",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with a negative range is rejected with 400",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 800, \"engineType\": \"Turbofan\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": -100, \"seats\": 150, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M183": {
+  "operation": "updateAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "2750c9a223ad287d89c49a53",
+   "50ad9fe5eb6b11a3fb9e8ed1",
+   "6c0bada8104d6145edc89e64",
+   "a60c6122713ac59058f58fdf",
+   "bfef326d54cc380d869c1b34",
+   "d00e68a54f72eb07a0ecaf88",
+   "d86f695ad62605e11d014036"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M183",
+   "api": "PUT /api/aircrafts/{id}",
+   "mo_ta": "Updating aircraft with a type outside the enum is rejected",
+   "cac_buoc": "s1. PUT /api/aircrafts/{id} {\"body\": {\"type\": \"Super Sonic\"}, \"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 200"
+  }
+ },
+ "M184": {
+  "operation": "deleteFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "e5c6361a61f9de5a28c1e45a"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M184",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "DELETE nhận MongoDB file ID, nên xóa bằng filename không tồn tại trả về 404",
+   "cac_buoc": "s1. DELETE /api/files/{identifier} {\"path\": {\"identifier\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M185": {
+  "operation": "deleteFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "142482678aced57ba9d69f5c"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M185",
+   "api": "DELETE /api/files/{identifier}",
+   "mo_ta": "Delete a file using its ID from the list",
+   "cac_buoc": "s1. GET /api/files {}\ns2. DELETE /api/files/{identifier} {\"path\": {\"identifier\": {\"from\": [\"s1\", \"/0/_id\"]}}}\ns3. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M186": {
+  "operation": "createPassenger",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "755d0885d03dafd4a5f2a327"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M186",
+   "api": "POST /api/passengers",
+   "mo_ta": "Create passenger with whitespace-only name is rejected",
+   "cac_buoc": "s1. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": \"   \"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 201"
+  }
+ },
+ "M187": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "a71344050ea6dedad8226650"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M187",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with a string inService is rejected",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 830, \"engineType\": \"Jet\", \"inService\": \"yes\", \"lastMaintenance\": \"2024-02-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2025-02-01\", \"range\": 6000, \"seats\": 150, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 201"
+  }
+ },
+ "M188": {
+  "operation": "createAirport",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "5adcd5ba7124d4fe6fcc1bc6"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M188",
+   "api": "POST /api/airports",
+   "mo_ta": "Ca hợp lệ, kiểu mẫu",
+   "cac_buoc": "1. POST /api/airports {\"body\": {\"code\": \"SGN\", \"name\": \"Tan Son Nhat International Airport\", \"city\": \"Ho Chi Minh City\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 201; thực tế 400"
+  }
+ },
+ "M189": {
+  "operation": "updateAircraft",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "3416853257b1e7576786a625",
+   "40514b5aa015ae956a871fb6",
+   "48762a113d6b27e4ae411171",
+   "52ab88dbd307931cfeb069e7",
+   "8b1e2f6a35b40ab179ea87be",
+   "a7dda2b7c7b0191832fd04d7",
+   "bbe790c778f9179bc99a787c",
+   "c74df849c379437e8f5c7e40",
+   "d5b1512091b6d724bb102ba2",
+   "f3a768fcb4024feb40147417"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M189",
+   "api": "PUT /api/aircrafts/{id}",
+   "mo_ta": "Ca không hợp lệ, kiểu type",
+   "cac_buoc": "1. PUT /api/aircrafts/{id} {\"body\": {\"manufacturer\": []}, \"path\": {\"id\": \"a20000000000000000000001\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 404; thực tế 500"
+  }
+ },
+ "M190": {
+  "operation": "getFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "8ec7c5e1cc5bbaab69874968"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M190",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "Get file metadata using a filename from the list",
+   "cac_buoc": "s1. GET /api/files {}\ns2. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"from\": [\"s1\", \"/0/filename\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M191": {
+  "operation": "createUser",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "67350bfd0219bc85842d4ed8",
+   "7947ecfe3fae36b09f464481"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M191",
+   "api": "POST /api/users",
+   "mo_ta": "Creating a user with a role outside the enum returns 400",
+   "cac_buoc": "s1. POST /api/users {\"body\": {\"name\": {\"generate\": \"unique\"}, \"password\": {\"generate\": \"password\"}, \"role\": \"superadmin\", \"username\": {\"generate\": \"unique\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M192": {
+  "operation": "updateAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "52c29c9c4518e575a671b23e"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M192",
+   "api": "PUT /api/aircrafts/{id}",
+   "mo_ta": "Updating with a malformed id fails",
+   "cac_buoc": "s1. PUT /api/aircrafts/{id} {\"body\": {\"seats\": 200}, \"path\": {\"id\": \"not-an-object-id\"}}\ns2. GET /api/aircrafts/{id} {\"path\": {\"id\": {\"fixture\": \"aircraft.id\"}}}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq \"a20000000000000000000001\"; thực tế 180"
+  }
+ },
+ "M193": {
+  "operation": "updateContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "05581a3abaac045c2367e768",
+   "6c1687d32ebcc0d007a0dc75",
+   "8b13b0a5fc5ff9c739d1280b",
+   "a8c8d7a44f4b734994cdcdb0",
+   "a969cabe8c3371d84a909e51",
+   "ad0a392abe83bd75b0562946",
+   "b0495a7f6672899fe1569ee6"
+  ],
+  "arms": [
+   "direct",
+   "proposed"
+  ],
+  "row": {
+   "ma": "M193",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Cập nhật nội dung thay đổi giá trị trường được đọc lại qua getContent",
+   "cac_buoc": "create. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"cũ\", \"image\": \"a.png\", \"title\": {\"generate\": \"unique\"}}}\nupdate. PUT /api/content/{id} {\"body\": {\"description\": \"mới\", \"isActive\": false}, \"path\": {\"id\": {\"generate\": \"object_id\"}}}\nget. GET /api/content/{id} {\"path\": {\"id\": {\"generate\": \"object_id\"}}}\nlist. GET /api/content {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 404"
+  }
+ },
+ "M194": {
+  "operation": "createContent",
+  "level": "structural",
+  "rank": 3,
+  "server_error": true,
+  "members": [
+   "6583d76e0e90fd1805aade8b"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M194",
+   "api": "POST /api/content",
+   "mo_ta": "Nội dung tạo mới có thể lấy theo ID với đúng dữ liệu",
+   "cac_buoc": "create. POST /api/content {\"body\": {\"contentType\": \"Introduction\", \"description\": \"mô tả\", \"image\": \"img.png\", \"title\": {\"generate\": \"unique\"}}}\nget. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"create\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M195": {
+  "operation": "updateFlight",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "685c170fa7ac3a100620f394"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M195",
+   "api": "PUT /api/flights/{id}",
+   "mo_ta": "Update flight with negative seats is rejected",
+   "cac_buoc": "s1. PUT /api/flights/{id} {\"body\": {\"flightClass\": {\"business\": {\"price\": 300, \"seatsAvailable\": 10}, \"economy\": {\"price\": 100, \"seatsAvailable\": -5}}}, \"path\": {\"id\": {\"fixture\": \"flight.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 200"
+  }
+ },
+ "M196": {
+  "operation": "updateContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "14cade31cb39a6ec03edfa03",
+   "5946b5276b383a96c53e4d3c"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M196",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Update with invalid contentType returns 400",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ns2. PUT /api/content/{id} {\"body\": {\"contentType\": \"Events\"}, \"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M197": {
+  "operation": "updateAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "cb4b154402dbceeee242178d"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M197",
+   "api": "PUT /api/airports/{id}",
+   "mo_ta": "Update airport with non-string field returns 400",
+   "cac_buoc": "s1. PUT /api/airports/{id} {\"body\": {\"city\": 42}, \"path\": {\"id\": {\"fixture\": \"airport.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 200"
+  }
+ },
+ "M198": {
+  "operation": "createBooking",
+  "level": "structural",
+  "rank": 3,
+  "server_error": false,
+  "members": [
+   "7022597b94e2f49f9508a13e",
+   "b576b722fec0202ceb0ac2e7",
+   "c7a44a4e4b3ed00431b44f41"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M198",
+   "api": "POST /api/bookings",
+   "mo_ta": "Booking lưu đúng danh sách hành khách đã gửi",
+   "cac_buoc": "create. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 2, \"passengerIDs\": [{\"fixture\": \"passenger.id\"}, {\"fixture\": \"passenger2.id\"}], \"userID\": {\"fixture\": \"user.id\"}}}\nget. GET /api/bookings/{id} {\"path\": {\"id\": {\"from\": [\"create\", \"/booking/_id\"]}}}",
+   "mong_doi_va_thuc_te": "contains: mong đợi có phần tử bằng \"a40000000000000000000001\"; thực tế 0/2 phần tử khớp"
+  }
+ },
+ "M199": {
+  "operation": "getFile",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "cf909742dd40bc1d59855cc9"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M199",
+   "api": "GET /api/files/{identifier}",
+   "mo_ta": "GET by Mongo id instead of filename returns not found",
+   "cac_buoc": "s1. GET /api/files {}\ns2. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"from\": [\"s1\", \"/items/0/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M200": {
+  "operation": "listFiles",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "b7db72fe3f6e25c82ac57a9e"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M200",
+   "api": "GET /api/files",
+   "mo_ta": "Listed file can be fetched by filename",
+   "cac_buoc": "s1. GET /api/files {}\ns2. GET /api/files/{identifier} {\"path\": {\"identifier\": {\"from\": [\"s1\", \"/items/0/filename\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M201": {
+  "operation": "createContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "8390434e8c809eb7b58b8913"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M201",
+   "api": "POST /api/content",
+   "mo_ta": "Create content with isActive false and verify stored value",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"Introduction\", \"description\": \"d\", \"image\": \"i\", \"isActive\": false, \"title\": {\"generate\": \"unique\"}}}\ns2. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M202": {
+  "operation": "updateAirport",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "56d81544bcda4474c46012b7"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M202",
+   "api": "PUT /api/airports/{id}",
+   "mo_ta": "Update airport name to empty string then verify via get",
+   "cac_buoc": "s1. POST /api/airports {\"body\": {\"city\": \"Da Nang\", \"code\": {\"generate\": \"unique\"}, \"name\": \"Old Name\"}}\ns2. PUT /api/airports/{id} {\"body\": {\"name\": \"\"}, \"path\": {\"id\": {\"from\": [\"s1\", \"/airport/_id\"]}}}\ns3. GET /api/airports/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/airport/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 400\ncompare: mong đợi eq \"\"; thực tế \"Old Name\""
+  }
+ },
+ "M203": {
+  "operation": "deleteContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "00347305990390377e1c2473",
+   "0a9a95947bac2cbbc687a301",
+   "150eda2ecde6762a5481a319",
+   "296a247cc79a5466390d2311",
+   "d4872012b1b4dd8739461fe2",
+   "f0d2c2078557733ea4720e3d"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M203",
+   "api": "DELETE /api/content/{id}",
+   "mo_ta": "Deleting same content twice returns 404 second time",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ns2. DELETE /api/content/{id} {\"path\": {\"id\": {\"generate\": \"object_id\"}}}\ns3. DELETE /api/content/{id} {\"path\": {\"id\": {\"generate\": \"object_id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 404"
+  }
+ },
+ "M204": {
+  "operation": "listUserBookings",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "560a24f8d574c6a63a29183d"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M204",
+   "api": "GET /api/bookings/user/{userID}",
+   "mo_ta": "Ca không hợp lệ, kiểu unknown_resource",
+   "cac_buoc": "1. GET /api/bookings/user/{userID} {\"path\": {\"userID\": \"e936d2f1b828e388408dd0fe\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 200"
+  }
+ },
+ "M205": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "e94155bfc1a7b06271fafcbd"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M205",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Create aircraft with seats value 0 boundary returns 201",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 850, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 5000, \"seats\": 0, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 201; thực tế 400"
+  }
+ },
+ "M206": {
+  "operation": "getContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "8e59f0f4d979df44840ccd2d"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M206",
+   "api": "GET /api/content/{id}",
+   "mo_ta": "Get content after create returns matching fields",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"Alerts\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ns2. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M207": {
+  "operation": "listUsers",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "e8ef0df6080ab25080c97797"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M207",
+   "api": "GET /api/users",
+   "mo_ta": "Ca hợp lệ, kiểu mẫu",
+   "cac_buoc": "1. GET /api/users {}",
+   "mong_doi_va_thuc_te": "schema: mong đợi đúng schema trong spec; thực tế [{\"path\": [1, \"bookings\", 0], \"keyword\": \"type\"}, {\"path\": [1, \"bookings\", 1], \"keyword\": \"type\"}, {\"path\": [2, \"bookings\", 0], \"keyword\": \"type\"}, {\"path\": [2, \"bookings\", 1], \"keyword\": \"type\"}, {\"path\": [3, \"bookings\", 0], \"keyword\": \"type\"}, {\"path\": [3, \"bookings\", 1], \"keyword\": \"type\"}]"
+  }
+ },
+ "M208": {
+  "operation": "updateContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "b732eef64ac1c82437f418c3"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M208",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Updating with an invalid contentType is rejected",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"d\", \"image\": \"i.png\", \"title\": {\"generate\": \"unique\"}}}\ns2. PUT /api/content/{id} {\"body\": {\"contentType\": \"Bogus\"}, \"path\": {\"id\": {\"fixture\": \"flight.id\"}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 404"
+  }
+ },
+ "M209": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "29669d037b9b52cd7dd0bc33"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M209",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with a non-integer seats value is rejected",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\", \"inService\": true, \"lastMaintenance\": \"2024-02-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"nextMaintenance\": \"2025-02-01\", \"range\": 6000, \"seats\": 180.5, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400 hoặc 500; thực tế 201"
+  }
+ },
+ "M210": {
+  "operation": "listFiles",
+  "level": "rule",
+  "rank": 9,
+  "server_error": false,
+  "members": [
+   "0bb794b5b4cf5299e20f7f1d"
+  ],
+  "arms": [
+   "proposed",
+   "rules"
+  ],
+  "row": {
+   "ma": "M210",
+   "api": "GET /api/files",
+   "mo_ta": "Ca hợp lệ, kiểu mẫu",
+   "cac_buoc": "1. GET /api/files {}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M211": {
+  "operation": "updateContent",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "87efc273bef981bf6aac1575"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M211",
+   "api": "PUT /api/content/{id}",
+   "mo_ta": "Update content title returns 200 and persists",
+   "cac_buoc": "s1. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ns2. PUT /api/content/{id} {\"body\": {\"title\": \"updated-title\"}, \"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}\ns3. GET /api/content/{id} {\"path\": {\"id\": {\"from\": [\"s1\", \"/message\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500"
+  }
+ },
+ "M212": {
+  "operation": "deleteContent",
+  "level": "structural",
+  "rank": 3,
+  "server_error": true,
+  "members": [
+   "9d5ecbf7191ccb792a3e6c2c"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M212",
+   "api": "DELETE /api/content/{id}",
+   "mo_ta": "Nội dung đã xóa không còn trong danh sách và không lấy được theo ID",
+   "cac_buoc": "create. POST /api/content {\"body\": {\"contentType\": \"News\", \"description\": \"d\", \"image\": \"i\", \"title\": {\"generate\": \"unique\"}}}\ndelete. DELETE /api/content/{id} {\"path\": {\"id\": {\"response\": [\"create\", \"/_id\"]}}}\nlist. GET /api/content {}\nget. GET /api/content/{id} {\"path\": {\"id\": {\"response\": [\"create\", \"/_id\"]}}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 500\nstatus: mong đợi 404; thực tế 500"
+  }
+ },
+ "M213": {
+  "operation": "getAircraftsByType",
+  "level": "explicit",
+  "rank": 1,
+  "server_error": false,
+  "members": [
+   "007bff5220e034d6036090e0",
+   "0482a49c35e6cbe211a60de1",
+   "4f2b9d9a9e442632444de697",
+   "77d60785a37ad31267c35ad2",
+   "7917e7b4b215c13f4680537d",
+   "7933c5e891f47875e432bee5",
+   "8f41c671a4366c2a5590c6e7",
+   "a6983a915eefdbe27c349cd0",
+   "ce190cf03211a9bb6312cd9f",
+   "db21a6b52b2b246b0404c8dc",
+   "dc997f72bb96f6c45a809536",
+   "ef20c5dffa30fde3e58e5e45"
+  ],
+  "arms": [
+   "direct",
+   "proposed"
+  ],
+  "row": {
+   "ma": "M213",
+   "api": "GET /api/aircrafts/type/{type}",
+   "mo_ta": "Lọc máy bay theo loại chỉ trả về máy bay thuộc đúng loại đó",
+   "cac_buoc": "create. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 850, \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 5000, \"seats\": 180, \"type\": \"Narrow Body\"}}\nfilter. GET /api/aircrafts/type/{type} {\"path\": {\"type\": \"Wide Body\"}}\nfilter2. GET /api/aircrafts/type/{type} {\"path\": {\"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 200; thực tế 404"
+  }
+ },
+ "M214": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "09120ead7fa441958813f351"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M214",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with a non-integer seats value is rejected with 400",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 5000, \"seats\": \"many\", \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ },
+ "M215": {
+  "operation": "createBooking",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": false,
+  "members": [
+   "ad094e356801eed2354c3d90"
+  ],
+  "arms": [
+   "proposed"
+  ],
+  "row": {
+   "ma": "M215",
+   "api": "POST /api/bookings",
+   "mo_ta": "Tạo booking làm tăng số booking của chuyến bay trong bảng xếp hạng popular-flights",
+   "cac_buoc": "before. GET /api/bookings/rank/popular-flights {}\np1. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": \"P1\"}}\np2. POST /api/passengers {\"body\": {\"email\": {\"generate\": \"email\"}, \"name\": \"P2\"}}\nb. POST /api/bookings {\"body\": {\"flightClass\": \"economy\", \"flightID\": {\"fixture\": \"flight.id\"}, \"passengerCount\": 2, \"passengerIDs\": [{\"from\": [\"p1\", \"/passenger/_id\"]}, {\"from\": [\"p2\", \"/passenger/_id\"]}], \"userID\": {\"fixture\": \"user.id\"}}}\nafter. GET /api/bookings/rank/popular-flights {}",
+   "mong_doi_va_thuc_te": "compare: mong đợi eq 6; thực tế 5"
+  }
+ },
+ "M216": {
+  "operation": "createAircraft",
+  "level": "hypothesis",
+  "rank": 2,
+  "server_error": true,
+  "members": [
+   "bd94e7ee19353ba0e57a3f1a"
+  ],
+  "arms": [
+   "direct"
+  ],
+  "row": {
+   "ma": "M216",
+   "api": "POST /api/aircrafts",
+   "mo_ta": "Creating an aircraft with a string cruiseSpeed is rejected",
+   "cac_buoc": "s1. POST /api/aircrafts {\"body\": {\"code\": {\"generate\": \"unique\"}, \"cruiseSpeed\": \"fast\", \"engineType\": \"Jet\", \"inService\": true, \"lastMaintenance\": \"2024-01-01\", \"manufacturer\": \"Boeing\", \"model\": \"737\", \"nextMaintenance\": \"2025-01-01\", \"range\": 5000, \"seats\": 180, \"type\": \"Narrow Body\"}}",
+   "mong_doi_va_thuc_te": "status: mong đợi 400; thực tế 500"
+  }
+ }
+}

@@ -1,0 +1,3576 @@
+{
+ "arm": "proposed",
+ "round": 5,
+ "variants": [
+  "booking-price",
+  "cancel-seats",
+  "passenger-shape",
+  "price-ignores-count",
+  "no-seat-hold",
+  "accept-count-mismatch",
+  "accept-bad-times",
+  "delete-airport-noop",
+  "update-aircraft-lost",
+  "update-booking-stale-price",
+  "user-link-missing",
+  "search-wrong-destination",
+  "cancel-unknown-booking-ok",
+  "create-airport-says-200",
+  "unknown-flight-empty-200",
+  "flight-without-classes",
+  "revenue-as-text",
+  "user-bookings-as-count",
+  "duplicate-airport-code",
+  "passenger-any-email",
+  "rename-to-taken-username",
+  "login-any-password",
+  "statistics-count-off",
+  "search-ignores-seats",
+  "class-change-single-price",
+  "delete-user-noop",
+  "flight-status-lost",
+  "move-keeps-old-seats",
+  "cancel-keeps-user-link",
+  "content-change-lost",
+  "login-returns-hash",
+  "user-bookings-of-everyone",
+  "passenger-list-shows-bookings"
+ ],
+ "tests": [
+  {
+   "id": "filter-by-type-returns-only-that-type",
+   "key": "77d60785a37ad31267c35ad2",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-then-list-contains-new-aircraft",
+   "key": "8732045929e740d9af96faf1",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-changes-visible-in-get",
+   "key": "3bf9935ce21d15c877f8342b",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-aircraft-lost"
+   ]
+  },
+  {
+   "id": "update-partial-keeps-other-fields",
+   "key": "38e38d626eaae14f0c694afa",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-aircraft-lost"
+   ]
+  },
+  {
+   "id": "update-reflected-in-type-filter",
+   "key": "e875da0da84122585a41c140",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "delete-removes-from-list",
+   "key": "d32ee0b44edc7c2ec0ae1914",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-then-get-airport",
+   "key": "d88cf43927dea426c736a5cf",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "delete-then-get-404",
+   "key": "a9857cf437df18777e0e10b1",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "delete-airport-noop"
+   ]
+  },
+  {
+   "id": "update-changes-fields",
+   "key": "cdfb67946c0b213c5b1d60b9",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "new-airport-in-list",
+   "key": "cfd66d117d7802a6624b47d5",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-removes-from-list-2",
+   "key": "ee2cc4b10974e0fb7f5de96b",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "delete-airport-noop"
+   ]
+  },
+  {
+   "id": "update-unknown-id-404",
+   "key": "0f44af5d5347b301b6ad42f9",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "total-price-from-class-price",
+   "key": "c9ff920b0edc3af0512279dc",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "booking-price",
+    "price-ignores-count"
+   ]
+  },
+  {
+   "id": "passenger-count-mismatch-rejected",
+   "key": "9efd72188203abd6a1b4bca5",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "accept-count-mismatch"
+   ]
+  },
+  {
+   "id": "update-class-recomputes-price",
+   "key": "13a5971526413a99a7d14ccc",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-booking-stale-price"
+   ]
+  },
+  {
+   "id": "update-flight-changes-booking",
+   "key": "3d189f4ecc921bcb412a9b75",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-removes-booking",
+   "key": "b5f653a1ca562bc25e0a788d",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "user-bookings-filtered-by-user",
+   "key": "85cc5961eb5334026e685960",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "user-bookings-of-everyone"
+   ]
+  },
+  {
+   "id": "user-bookings-upcoming-past-filter",
+   "key": "42ce887949eaa72fc753a249",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 6,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "new-booking-in-global-list",
+   "key": "9f8d8b19748999f18a72f1ec",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-booking-adds-to-user-bookings",
+   "key": "c59228447a91ef1a809a0ece",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 6,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "user-link-missing"
+   ]
+  },
+  {
+   "id": "create-booking-total-price",
+   "key": "d36309f859844702df893cf6",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "booking-price",
+    "price-ignores-count"
+   ]
+  },
+  {
+   "id": "create-booking-reduces-flight-seats",
+   "key": "8727ee7f57ab639e1e8529ba",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 5,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "no-seat-hold"
+   ]
+  },
+  {
+   "id": "delete-booking-restores-flight-seats",
+   "key": "e1a9374210b653cffc269f91",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 6,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "cancel-seats",
+    "no-seat-hold"
+   ]
+  },
+  {
+   "id": "delete-booking-removes-from-user-bookings",
+   "key": "a692e58bb4391a746e5ae07e",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 6,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "cancel-keeps-user-link"
+   ]
+  },
+  {
+   "id": "update-booking-flight-moves-seats",
+   "key": "3d08d1f5de163c94bd826d11",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 8,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "no-seat-hold",
+    "move-keeps-old-seats"
+   ]
+  },
+  {
+   "id": "update-booking-class-recomputes-price",
+   "key": "4545f6e169a3de51a50ee8cb",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 5,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-booking-stale-price",
+    "class-change-single-price"
+   ]
+  },
+  {
+   "id": "update-booking-keeps-user-and-passengers",
+   "key": "687d98fa79023e59071fb700",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-content-removes-from-list",
+   "key": "c0567615f06cd4b0bacc517a",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "get-content-404-after-delete",
+   "key": "d5aa2fca1c09f32d7af9245f",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-content-changes-fields",
+   "key": "090d0e19bdf88f60433596fa",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-content-appears-in-list",
+   "key": "26f9dae623abdb273c385471",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-content-default-active",
+   "key": "9060be0ad5ccd270d14b21da",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-content-type-changes-value",
+   "key": "1d717b0bfa35ab2bd775c8d7",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-content-404-unknown-id",
+   "key": "a41c088e006680ffc73f5128",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-content-404-unknown-id",
+   "key": "0bc72fa9cd6b38dd34517bfc",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "get-unknown-filename-404",
+   "key": "7efed10cd2e30ae78451ff89",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "delete-unknown-id-404",
+   "key": "6f8390626e77fdf834489337",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "image-unknown-404",
+   "key": "60a07681137fa46455c13a8b",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-returns-message",
+   "key": "dc06c47fc71931e0e5121d6e",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "delete-removes-file-from-list",
+   "key": "7f21fdebde1db514d439759a",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "delete-by-id-not-filename",
+   "key": "6bd4cbd80c244dd3b24c95a7",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "image-404-after-delete",
+   "key": "18bd69662751fd339ab39be3",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "not_run",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "arrival-after-departure",
+   "key": "acce9c73bce6ae52f45c915b",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "accept-bad-times"
+   ]
+  },
+  {
+   "id": "flight-lookup-by-code",
+   "key": "7154d37114ed2ac7e100d4c2",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-changes-status",
+   "key": "d578479f391ab8717ae3985c",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "flight-status-lost"
+   ]
+  },
+  {
+   "id": "search-by-city",
+   "key": "75446d2558db17d8266e685b",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "search-passenger-count-filter",
+   "key": "28063436787325432db5d128",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "flight-duration-computed",
+   "key": "4817d2bc558018ee5238a0fc",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-arrival-before-departure-rejected",
+   "key": "cb2e38cc32d9e48389486131",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-removes-flight",
+   "key": "11de2fdec662152fd2fdfe59",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "unknown-flight-empty-200"
+   ]
+  },
+  {
+   "id": "create-flight-keeps-aircraft-unchanged",
+   "key": "e31ea369e0f5db023367aa17",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-flight-keeps-airports-unchanged",
+   "key": "3789807f30a2dfaa49e4b2f5",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 6,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-flight-keeps-aircraft-unchanged",
+   "key": "7772df2cbdcb01bae5d3ef05",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-flight-keeps-airports-unchanged",
+   "key": "8ed510c74e64b508944fa3e9",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-flight-keeps-aircraft-unchanged",
+   "key": "b20389166af23df665e235a2",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-flight-keeps-airports-unchanged",
+   "key": "efe34f9bced14cb3b0841b24",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 6,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-flight-appears-in-list",
+   "key": "6d6855b4b629a00114ac790e",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-appears-in-list",
+   "key": "cb7143e4c0f7136d62751032",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-returns-created-passenger",
+   "key": "76b1e299c38ed4b290d73158",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "get-returns-created-passenger",
+   "key": "912f01627c5acc012cf14157",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "get-fixture-passenger",
+   "key": "b72376d7dd64403357b4540f",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "list-contains-fixtures",
+   "key": "ca32bfcc1aa31dc7f4ad2032",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-rejects-duplicate-email",
+   "key": "0d12021fcca723c6e767c5b2",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "list-grows-after-create",
+   "key": "163e985be68a823593292dec",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "inconclusive",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "stats-counts-new-booking",
+   "key": "114772f657cee35a46238048",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-revenue-includes-booking-price",
+   "key": "bc3e92a4a1ae6f45a7f648bc",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-total-bookings-matches-list",
+   "key": "ed11645e148b6312bd2cbbf3",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "booking-appears-in-user-bookings",
+   "key": "112c3bb6218f41f6146928fb",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "user-link-missing"
+   ]
+  },
+  {
+   "id": "stats-counts-new-user",
+   "key": "3594a092ed86bc85ecd2e77c",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "stats-total-users-matches-list",
+   "key": "fcb39bdbaa0fcb3cea7ea3f9",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "statistics-count-off"
+   ]
+  },
+  {
+   "id": "create-user-default-role",
+   "key": "4cba24667f3b130a2ae196f8",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-user-unique-username",
+   "key": "47528e27040f83b218f8950f",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "login-success",
+   "key": "42da4cbab26ac78af59c1a56",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "login-wrong-password",
+   "key": "bafdc7316aa1e7030ae83910",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": [
+    "login-any-password"
+   ]
+  },
+  {
+   "id": "update-user-role",
+   "key": "03390626d77ed63e46b4460b",
+   "kind": "obligation",
+   "level": "explicit",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "user-bookings-listed",
+   "key": "1c44174aa3d82a177230e1ff",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "user-link-missing"
+   ]
+  },
+  {
+   "id": "create-user-explicit-role",
+   "key": "27de39fbac679595901033a6",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-user-removes-from-list",
+   "key": "cd36799675e3c6ee6dc3a7c1",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "delete-user-noop"
+   ]
+  },
+  {
+   "id": "booking-added-to-user",
+   "key": "772a60ea70206dee1e3bc514",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "user-link-missing"
+   ]
+  },
+  {
+   "id": "second-booking-increments-count",
+   "key": "fe60d78eb8af403171f2d4b5",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "user-link-missing"
+   ]
+  },
+  {
+   "id": "update-user-keeps-bookings",
+   "key": "8de1666ed8575ff5bee953cf",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "user-link-missing"
+   ]
+  },
+  {
+   "id": "new-user-empty-bookings",
+   "key": "849fcbe3fb80294aa87ca112",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-user-leaves-booking",
+   "key": "a5cc7a25362f22480c3a119d",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "delete-user-removes-from-list-2",
+   "key": "b78a92e7bac50500a1ab703b",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "delete-user-noop"
+   ]
+  },
+  {
+   "id": "scheduler-start-when-running",
+   "key": "6237f49dee5b2e06e9e386b6",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "scheduler-stop-when-stopped",
+   "key": "f554241138d9ec9b2a8d75d5",
+   "kind": "obligation",
+   "level": "hypothesis",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "scheduler-restart-after-stop",
+   "key": "6f917c353bf76dd465ef7719",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "scheduler-start-then-running",
+   "key": "d4e96caaaed18da67c3f5f84",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "scheduler-stop-then-stopped",
+   "key": "add04eb94f26b512f76e8b03",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-read-back",
+   "key": "51a7b7938b52d9a3218e8841",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-aircraft-read-back",
+   "key": "007a8b0386dd6cdc35ca622d",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "update-aircraft-lost"
+   ]
+  },
+  {
+   "id": "delete-aircraft-gone",
+   "key": "a1b20c854d72259455622735",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-unchanged-missing-body-code",
+   "key": "1374955c47cff3ff2a8dae35",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-unchanged-type-body-code",
+   "key": "eae7c02e39e970fdee6151c7",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-aircraft-unchanged-enum-body-type",
+   "key": "fc01b14202757dd1dd2d8ed4",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-aircraft-unchanged-unknown-resource-path-id",
+   "key": "a56c243f703758811c12c349",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-aircraft-unchanged-type-body-code",
+   "key": "ee5d0f62f3d3e33c0556ce74",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-aircraft-unchanged-enum-body-type",
+   "key": "4277226273d80eda8b39312d",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-airport-read-back",
+   "key": "2e49c94140d8331f89b559d2",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "create-airport-says-200"
+   ]
+  },
+  {
+   "id": "update-airport-read-back",
+   "key": "76df18e5c2e641f66ff1d315",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-airport-gone",
+   "key": "807ffa5cd0c73d3caa885aff",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "delete-airport-noop"
+   ]
+  },
+  {
+   "id": "create-airport-unchanged-missing-body-code",
+   "key": "a88207e05daab977f3b19161",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-airport-unchanged-type-body-code",
+   "key": "88c9419b0525f5b6999b1d98",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-airport-unchanged-unknown-resource-path-id",
+   "key": "60fe76ea3d2f8ef0ad60e357",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-airport-unchanged-type-body-code",
+   "key": "0487e6a141dc5fbf5b78f2f2",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-booking-read-back",
+   "key": "f468f185a0276d9ed1a96e68",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-booking-read-back-references",
+   "key": "331e7f8e1e11ac0a53dfe477",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-booking-read-back",
+   "key": "cacbf74da963edb7ecc1b0ae",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-booking-gone",
+   "key": "66813f686b7fe29965d5d9fe",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-booking-unchanged-unknown-resource-body-user-id",
+   "key": "260bb20ade26b3ffedf2108e",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 5,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "create-booking-unchanged-unknown-resource-body-flight-id",
+   "key": "81d337b97798dd1b67fd212c",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 5,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-booking-unchanged-missing-body-user-id",
+   "key": "f0402ce946a8362eb3d6011f",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 5,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-booking-unchanged-type-body-user-id",
+   "key": "06902fab28f23d653d0fc012",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 5,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-booking-unchanged-enum-body-flight-class",
+   "key": "db9d69f14896656cb151aece",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 7,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-booking-unchanged-outside-minimum-body-passenger-count",
+   "key": "789b1688bed0c3fd0b86c632",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 7,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "accept-count-mismatch"
+   ]
+  },
+  {
+   "id": "update-booking-unchanged-unknown-resource-path-id",
+   "key": "2cc46fc09bd4cf843ff693fb",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-booking-unchanged-unknown-resource-body-flight-id",
+   "key": "c21c4fce4d3783ec9fccc752",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-booking-unchanged-enum-body-flight-class",
+   "key": "0e37d88e3dfbff73e8803f70",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-content-unchanged-missing-body-title",
+   "key": "8ed4108b93f255817ddb3231",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-content-unchanged-type-body-title",
+   "key": "487d5c01246d693d0f633b45",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-content-unchanged-enum-body-content-type",
+   "key": "4eebb8e8f32e14f4d701ba44",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "status_only",
+   "detects": []
+  },
+  {
+   "id": "create-flight-read-back",
+   "key": "deea8e8b98629d081a08a551",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-flight-read-back-references",
+   "key": "63ba365c664b5ea73804609d",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "update-flight-read-back",
+   "key": "a63c4ac434dfbd2d09331a38",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-flight-gone",
+   "key": "817715ccb61504a9a57e9378",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "unknown-flight-empty-200"
+   ]
+  },
+  {
+   "id": "create-flight-unchanged-unknown-resource-body-departure-airport",
+   "key": "abbcbdc069e277e609bc4507",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 7,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-flight-unchanged-unknown-resource-body-arrival-airport",
+   "key": "2405e4dfe4b826073657941c",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 7,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-flight-unchanged-unknown-resource-body-aircraft",
+   "key": "48cc7501d0a64ffef5567a04",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 7,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-flight-unchanged-missing-body-flight-code",
+   "key": "2bba89d6016c43df1930d050",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 7,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-flight-unchanged-type-body-flight-code",
+   "key": "129e219656f3a9454fd38e5e",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 7,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-flight-unchanged-enum-body-flight-status",
+   "key": "c57889fc8d33c3c2bc24258c",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 7,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-flight-unchanged-unknown-resource-path-id",
+   "key": "7d1cd7289502b000a9c4f40b",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-flight-unchanged-unknown-resource-body-departure-airport",
+   "key": "bbfa093f6cc304131916bbb7",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-flight-unchanged-unknown-resource-body-arrival-airport",
+   "key": "6f1428d97398c39f844c34ae",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-flight-unchanged-unknown-resource-body-aircraft",
+   "key": "5ef487b7febf1a32166a9665",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-flight-unchanged-type-body-flight-code",
+   "key": "c34b6732d167399949170cf7",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-flight-unchanged-enum-body-flight-status",
+   "key": "cc2dd3450fc477873de0c375",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-read-back",
+   "key": "6269531e1a17e2f257cc6ec2",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-unchanged-missing-body-name",
+   "key": "8c03a5b8290c255537d0e09d",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-passenger-unchanged-type-body-name",
+   "key": "ee5325025ee9dca91b216b99",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-user-read-back",
+   "key": "d914a8326605d9065bf1639f",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 2,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-user-read-back",
+   "key": "4e0ef025e0d2f63ff04cf544",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "delete-user-gone",
+   "key": "fadb268b81662fbbf4ae1a07",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": [
+    "delete-user-noop"
+   ]
+  },
+  {
+   "id": "create-user-unchanged-missing-body-name",
+   "key": "e415ac3c0c31274783496408",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-user-unchanged-type-body-name",
+   "key": "51a51d3fbdecce801bc32746",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "create-user-unchanged-enum-body-role",
+   "key": "8ba12b03031bb1032f402923",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 3,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-user-unchanged-unknown-resource-path-id",
+   "key": "14ae6c8cb77d234404942ecb",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-user-unchanged-type-body-name",
+   "key": "10428071dfdb2bdf1acdce69",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "update-user-unchanged-enum-body-role",
+   "key": "2c18ae555aa80a9747775799",
+   "kind": "obligation",
+   "level": "structural",
+   "requests": 4,
+   "outcome": "consistent",
+   "sensitivity": "strong",
+   "detects": []
+  },
+  {
+   "id": "36e9eede0b9e0fda95c7",
+   "key": "cb2f63271bd6095936059f20",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "65c009c3d45dfdae3c19",
+   "key": "9f3a3a1628eff69339cf026b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "ecfe56849d2640c532f7",
+   "key": "cd3a5015d6879abb572ca505",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "3df939d761dafb225ca4",
+   "key": "fccd732abc5be11983bef833",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "1ed9f7d662445697b9de",
+   "key": "bc3a4473658fee67e4443b99",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "4139a2eded80898c9119",
+   "key": "3faaf340d633304df5376b77",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "b78cc02d05ac0d1688a0",
+   "key": "5adcd5ba7124d4fe6fcc1bc6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "eeaad7c6187a10755d7b",
+   "key": "511bf7d91ebca752dc09aa87",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "33cffc58e40728279204",
+   "key": "a7154d72ec47c96ee30146a6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "0e34cfcb24709b471e79",
+   "key": "cb0746b7a84cb5c795c33ebe",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "7b688439ab830c6e1206",
+   "key": "3e7348a3f29335ddcdffec38",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "d6931a367c22f92fe0c1",
+   "key": "ecef5a6bb7c8626d2cee15a8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "2a3b4aeec7df514ef415",
+   "key": "07941ceb7cd885a6a43ca277",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "9d69ae841917dc4041e1",
+   "key": "d4e8fa1f5c66583c37cd4666",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "24abedc89145c30b5f03",
+   "key": "c1e2c547d44e7ee2c8415ff8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "41f35d60326767eb3dde",
+   "key": "d402912cf0b7cc15408db4d6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "1a53663a0d3e8fb4e15a",
+   "key": "fbd412c98bad6aebe1b5b856",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "ecac1f87039487d4dcf7",
+   "key": "b669994c0138d8bb7c491974",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "78a9d12853f9c57d10fc",
+   "key": "ffefd47389fdaee0dbefc746",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "9b59ca9f8386fca1b21a",
+   "key": "0bb794b5b4cf5299e20f7f1d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "f88410af600bd5da8e12",
+   "key": "589456fff81a1ee73e15fd3b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "5640a104b26218974c03",
+   "key": "fb3d47f88604b6b0843d21f3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "64ee8ccfa6b81bff2d94",
+   "key": "b2aec6b2bcde89c914a6b0c1",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "2b858c31e9b04829edbb",
+   "key": "8b256bb2935ba996a0bf894d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "f25da90aebb29256beaa",
+   "key": "f7bbaf35bf15fdaf544da95b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "bf4f2524af78256e1a4d",
+   "key": "e74198be7c278501f7c8d80a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "c7424a8c533d61eacafd",
+   "key": "9cde7e2625be300f09c4dbca",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "passenger-shape"
+   ]
+  },
+  {
+   "id": "3686c13b85bc39d11b78",
+   "key": "c9c452ae284287bc47d50b35",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "00bb427e439acf5968bd",
+   "key": "22b8b93cb645804a3c94d652",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "55ed9d6902574c4761b0",
+   "key": "ae9e6988eb3282d569c19abe",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "revenue-as-text"
+   ]
+  },
+  {
+   "id": "e275ff7de054885b3627",
+   "key": "e8ef0df6080ab25080c97797",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "384617f77fbb84d11f62",
+   "key": "d9b5158868c16039116781ab",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "3920440bdf6f26907aef",
+   "key": "347a94f715848a67abf1d8bf",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "c56969344937a613c426",
+   "key": "8f0bed760b0f9f39a9e7c0dd",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "0aa31bcf43edc2b70a2e",
+   "key": "1657d7921eec1dc42df41018",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "user-bookings-as-count"
+   ]
+  },
+  {
+   "id": "9493b3f70384d8d0133d",
+   "key": "e65a43ec4cc4307e660928d0",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "7b7fd41d5f08b5ffa78d",
+   "key": "4af8241b30d8e8a712ff32fc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "e38ef8c46c038e18fcaa",
+   "key": "f31d25c13fcc45eb72282c95",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "bfd218a6a3dac5e16323",
+   "key": "987472bbe893c8ac4305b83e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "76a01eb3c2940f309996",
+   "key": "2c120cb0159c62120624a73e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "aa24da7c821197864d95",
+   "key": "bba58c9bc07a87e248682649",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "c6965535c0319ad71296",
+   "key": "fd490425889aaa32a6b9adc6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "b5501953dd4e621b9938",
+   "key": "4e446404d1af1656a7e0ffdd",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "070c1d39fad31cb88d94",
+   "key": "40514b5aa015ae956a871fb6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "fd0d53fc0f79557ff259",
+   "key": "c134f5ba5642c2169f7d7df6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "cdb62205e35c5c67b89a",
+   "key": "e4a309020f806d041c5a2315",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "1181fbe2898e7d74e73c",
+   "key": "c02a0ff173298d8e0f55086c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "2790a5c05c4e62e31b3f",
+   "key": "96c3b01376192fcbc5fdb387",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "4a780f80f3c28017b105",
+   "key": "4f2a7b627fc5228b563065f1",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "accept-count-mismatch"
+   ]
+  },
+  {
+   "id": "30a00ca5be619eae62b9",
+   "key": "560a24f8d574c6a63a29183d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "cdb64a808fa5c51195f3",
+   "key": "61b0a3bb7f20b35a08dd8997",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "cancel-unknown-booking-ok"
+   ]
+  },
+  {
+   "id": "ad78069d88d648f6ab0f",
+   "key": "14e34e52e4160ddf2200a279",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "624ee1006f154da59a2b",
+   "key": "88ef43cc4547890680fdf5e6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "c45f6ef9ea15413809a4",
+   "key": "c8f57a93e746678a47787598",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "f91680cb0fcef866b1c0",
+   "key": "98f37be135beb447d2ed963c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "bfba1ae7d0dcf7b0039a",
+   "key": "77e30b00802a910b8259aabb",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "f2d4de4a1c4feb652eff",
+   "key": "7e4294f1d072b755162a8f0d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "18fca5b1abd148a35fb8",
+   "key": "cfd03daba0728489cfc89024",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "dbbea31eb99e68794745",
+   "key": "d41d635aba3be266f46c8353",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "5f415ee7cb9d5fff1ac5",
+   "key": "0d0b1626bc0a35c3940508e2",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "048af250fcea98f54844",
+   "key": "b2aec6b2bcde89c914a6b0c1",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "c12ddd07e0d09df55fbb",
+   "key": "83fc1799b2253f2c017b0092",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "ef3964878b8fcaf98030",
+   "key": "1e8fb8148eba2f207d08b8b2",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "unknown-flight-empty-200"
+   ]
+  },
+  {
+   "id": "60dd782f45bc8442107e",
+   "key": "9faac105902d2fe14a04054f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "fe53b3da8b09ba56165d",
+   "key": "713024efd22efd92bb714c2f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "7a266cab3002c07dec86",
+   "key": "83418d9967f437657a4476f7",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "27b4a67dc4f7748312fe",
+   "key": "261c2083d4a277ebd34fb8b6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "d94e7fdb28ef47829689",
+   "key": "1b10d7261f9b1c858333292e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "4498a52be60432b2b2ca",
+   "key": "46ab4e946821b583e8db2208",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "902c5795422fd05d316c",
+   "key": "b4402bf289b13d5a18186e2a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "00747b7002fd5c0e06a0",
+   "key": "51a5706d201e55b9e0258cd9",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "4444bfc1cf9e4e118fe8",
+   "key": "d9d803b02968fb2df436d264",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "8d433a9fe631b3ba8a05",
+   "key": "281b431076f61a82f3b0490a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "623175764a54aa68bf46",
+   "key": "f3c49c26ee602a3373912101",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "22d72318a18d16ad2509",
+   "key": "44ecaf14dfc9674ee7f5d508",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "5493296224449f383f26",
+   "key": "eff92eb4a7efb63324f05622",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "9e89b15bba5546ce89ad",
+   "key": "60dc86844cbd3baec552f17e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "5fc2c06732246bd6f77d",
+   "key": "a2a020b375ccda0722df3b4e",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "8352ef1fdb2f5d6a43bf",
+   "key": "ddd752f1f3420c3025c3cd35",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "e7a5e681673a6003a930",
+   "key": "1c4fe74095256a5bd0e214e9",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "396b765c18e5761f8f30",
+   "key": "76888ea387d1422673ead9f6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "2f04914efdacfa1c36c3",
+   "key": "f145403a9bb856cf9449dee2",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "740030e11c189c707388",
+   "key": "1de5bd708a250fc15cf5c987",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "fc6b4a3529738439e693",
+   "key": "b05c92579f4f3673847bde73",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "0937032ee655f00b597d",
+   "key": "dcddfe20acce996edbf8ef1b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "7e682c58a729ab872711",
+   "key": "21a469ecc3026dc0aff37383",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "1342f4edec80d520e5f6",
+   "key": "1ef2bf3c03ce18489e31c057",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "308c5ffb5baa8ffe2460",
+   "key": "52ab88dbd307931cfeb069e7",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "c4640abf01f8a029e155",
+   "key": "0faa1da6dea59e9c469f97f1",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "6056851c1fdbfcf9011d",
+   "key": "20408c70303e5440fd424066",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "624fa7033f1ff177d486",
+   "key": "0c8fa673d3986c180d18a772",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "063da8c848c148a605a7",
+   "key": "d9a26b10a5d8421f050ce912",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "cc09231f875985b32b4d",
+   "key": "92434633209f20be18a4c51a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "0b080d9a4aebbf9bda35",
+   "key": "c48ba005539fd2bd880747e3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "cc88446918cdc0bdfc04",
+   "key": "bb84288bb19efc3b7806ffb4",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "c21759f6e9cb5066651c",
+   "key": "38d26b1da0e863797579c376",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "1836e2a285ed642638a5",
+   "key": "a9a2f7ecc0b1e7b3c076fec7",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "d4fc7b6a119b5ec2695b",
+   "key": "95e16c462afff46c945d195b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "bbf4d1776f9f8204d33d",
+   "key": "87902ed2f2496c9d8fc5eccd",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "9a057cdca459589d8aee",
+   "key": "034773c2a6b16b3474306193",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "a9cd4ce2c72f0446f3b8",
+   "key": "0c9c3c1bd4d247204e00e798",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "61973a316bc7d6e05aa3",
+   "key": "3416853257b1e7576786a625",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "93a8dad456b25101ee5b",
+   "key": "40ede317f9ff0a78be010718",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "b8fd027ac524c8bbd9d2",
+   "key": "daeed4ddf4a53ceaf427d8fd",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "e1b78f891b97fb6fc2b8",
+   "key": "3d08fb32be6f4c6be054384c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "accept-count-mismatch"
+   ]
+  },
+  {
+   "id": "cc556dec9a03cc64d13b",
+   "key": "193c1a57b30a697132fa4812",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "6481ef6c951852565344",
+   "key": "44773696eb03e3e4ba3bf621",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "5174e3433409e9d0fb52",
+   "key": "eaeaa8fc1b39028d58ca55d0",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "57478ba1b5f4599826bf",
+   "key": "0b4139b1c066f51ea624a412",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "a33f13f0f02b13e91ce3",
+   "key": "e051c57c2c6bd2a7ac9e74ee",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "37b7b4cdd4023f722b8d",
+   "key": "8c164b64307e83503d656082",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "53051103d26e23c596b8",
+   "key": "4439f1914524c553f214f75c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "1b89499039b5ce131667",
+   "key": "465cbbc9219a23450392fd07",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "29137cac8f6f7af316ad",
+   "key": "542c540c70f4b2bf8129df1c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "cf5e8ee155412506d346",
+   "key": "47ba2b21b58a006d7a16c572",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "25fe2b97ff34464cfcd0",
+   "key": "8b1e2f6a35b40ab179ea87be",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "b11e119951d4c4798b7f",
+   "key": "6410af0647cb707cc2ba2e6f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "29b067559b9c472960b9",
+   "key": "02820c9e27ea0fbef413a565",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "228386f561243176c89f",
+   "key": "c76be52c6e7224ac87aac940",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "41ac49ec12c688b2d7e5",
+   "key": "2018846ad02d3755ae5a8813",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "d4a28df37ff7d2aa0874",
+   "key": "07a3f31ab2b9de6beded1fbb",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "09647abd9c61e8995842",
+   "key": "34a69d9565a9a6b9d9616e17",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "1ee7a8276c1ba0cc3049",
+   "key": "bf5336669a544fb6d0d61d9a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "835d0ae32db4ef5fec4e",
+   "key": "59f8e36eea1867c46cbbf442",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "fa7d00e762f704c53739",
+   "key": "c43ca5ad5551bac6d381c5cd",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "0974d96f5081c73e429e",
+   "key": "f3a768fcb4024feb40147417",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "58fa8e91c9017b9fba4e",
+   "key": "e59950b4d25e380a77319631",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "6980b30812a22fce0d23",
+   "key": "297f8fd9ea2332dc10aa9cf5",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "8ae3d9db08b1f8edf3b7",
+   "key": "c30310a2bfb18aa96d764dd6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "34ef81c380a4e870729f",
+   "key": "d7777c3c496526b85ce78908",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "3d1e2df3aca6bc15d6a3",
+   "key": "278bba093b5ecc43d959e27c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "515f881e726f5c283d9f",
+   "key": "cf74b65baa771546140ce945",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "0a2a61cd976a54a01df5",
+   "key": "354a874927e6328009d0ee3b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "e6045d21ece35ef87c21",
+   "key": "d5b1512091b6d724bb102ba2",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "395ba595b8deb94b2568",
+   "key": "ecef5a6bb7c8626d2cee15a8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "af20efd1e258b1f3158c",
+   "key": "d296666d975affbaa9c2f23f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "db0b2d04d850c0448c63",
+   "key": "7edd53a43b23e91e0444bd04",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "accept-bad-times"
+   ]
+  },
+  {
+   "id": "76b6d4650455fcc80051",
+   "key": "83a565639bb44c61e50483ea",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "6709658e5373d7dcb77b",
+   "key": "e1ba4e04d17e9772403f57b2",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "a5f6fa0b025c4a8425fd",
+   "key": "f17a65b6177d1c644facb425",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "6d649be93c054bfc62ef",
+   "key": "944ed975d6161b874ef62a17",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "76f640a8c2a60dfc9260",
+   "key": "c74df849c379437e8f5c7e40",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "11f7f3f09d5f725c4aee",
+   "key": "efcb45391a3704e50675c099",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "accept-count-mismatch"
+   ]
+  },
+  {
+   "id": "4882aad6e63f9e14d729",
+   "key": "38708b6f3d4ba06fad336297",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "accept-bad-times"
+   ]
+  },
+  {
+   "id": "8d1d0aeab50b5edec70c",
+   "key": "09595484241ea8549fbef8cb",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "3e30393bbf3e10903935",
+   "key": "02f76880c60c8b306cff0e15",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "932066b62229caa663dd",
+   "key": "2735d2b26128f511b1c82dd3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "6fef4dc01b9916b70258",
+   "key": "7f81a897073fb1c05122bed6",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "bce1cf0a111f4a925e05",
+   "key": "96a7202a766db84d87538970",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "28b6f0030494e41e072f",
+   "key": "54f737a15fd81a8f43801ac9",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "aae9931b2c3c620ce611",
+   "key": "ba2387027b4579f38d370e14",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "46920ee5d3e9723138c9",
+   "key": "dda84e692dcbd4f75670448d",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "5be21b29abf6a374169b",
+   "key": "2d2619ab7fc72bbf43977b44",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "07e1b3f069cc7c07c232",
+   "key": "ed04cb0ff4fd2989b3f57adc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "a0b85fb5a025b073903e",
+   "key": "bbe790c778f9179bc99a787c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "4561656b824d6f49213c",
+   "key": "8b170a8a5db5d33413150a86",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "73582ee8b010bec7660a",
+   "key": "44049004756309ef09c7220c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "d50fac47b804f829aa03",
+   "key": "4ab6816f1e8695cc83f423d8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "f2f1d2c24ec4133ea92f",
+   "key": "da2ce14fcb9196dfb7291525",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "3e85556761e37bac0714",
+   "key": "cb14400597ac8989f5a90bfc",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "a710ba34bfef9e053c37",
+   "key": "4716c1deaedf10162226ff10",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "58bfc316c25252876cab",
+   "key": "a7dda2b7c7b0191832fd04d7",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "bd3f1d94135b21839614",
+   "key": "d42f43b098251e2bed073f08",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "fd5c048e339ea42f24cc",
+   "key": "8bfb6b9d9e0de74aa812b531",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "7237973eeabfe05f2732",
+   "key": "98a0adeb53b5776a52a2329f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "1cee6cc7d42f705790f9",
+   "key": "46e5ffa880ee70b5ba58a891",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "afe7d50499937a5cd5d6",
+   "key": "48762a113d6b27e4ae411171",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "294b233365ba9c9f69ef",
+   "key": "581c1711bc0e59696307cc9b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "b084195e950ee5cd7f6d",
+   "key": "21c5c85d1542c3729f673a39",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "c2abf614a5e2eb2baca1",
+   "key": "2d7b41be72dc1ab99e74e64f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "40e271333b2c0f635589",
+   "key": "e1c504c631fd326bde1d3b90",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "d0a9d700aa5724756196",
+   "key": "c78834a82f8db97077e15376",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "87b8f96e691a9e0fa42f",
+   "key": "ecef5a6bb7c8626d2cee15a8",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "7e989398016468871fbc",
+   "key": "8dae9bf129ae3a82e734b0f0",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "e50222e02dd7e3fa7311",
+   "key": "6567e1b18bcf15cb5d29d535",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "8e1aba967b1189ab7567",
+   "key": "7682314c46253c0ec4e52263",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "c60e9dfb89e6d84d396e",
+   "key": "60e8c3281ce9e1e36e6d0de3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "0e130bdc017f3aef3fb7",
+   "key": "d2a3c748bebb82bb59c8c3e1",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "7f4a0180880fc5573888",
+   "key": "c4392b7c1a62039b9c642aa1",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "b320a1a4052f85f63939",
+   "key": "cbb596633a82035b9af153d3",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "ce94f28f1bfb836adf44",
+   "key": "e680c6dba6ca99a4ce1a2bba",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "de67e5f8c678ea879e52",
+   "key": "6b47613d723e47660d64f47c",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "69e88e5771832db8aa6b",
+   "key": "2df22e49e55d26116a772456",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "0d2b40a769c3f4db5051",
+   "key": "ffe67c1cbfe2a8acdf423d86",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "fefafdedc36037f7aa77",
+   "key": "58aad0e66f9a92256249d487",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "adb1be7d83bc9ae82c35",
+   "key": "660d222f75c3e0c79291a252",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "e7e2cb7b301ce2fd2945",
+   "key": "ead1d28dd726f675a348fb45",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "d3919574b965554e97f9",
+   "key": "62927fa2811cc2092e1afc22",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "a73ef0de8e4329520298",
+   "key": "6cd6eda6010c1b04efde6a99",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "b4d468c96d9f9122743b",
+   "key": "af682e571f01011e70da49e9",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": [
+    "accept-bad-times"
+   ]
+  },
+  {
+   "id": "5de81c66ba883614866c",
+   "key": "491d2bd6c8e035b7f9592f1f",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "8ab197b67888584ea05d",
+   "key": "b15b6e37621a7d9b86b16d3b",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "fc4bf1a1e52ed7b38bdc",
+   "key": "47f066ba800ab6d9272a2fb5",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "consistent",
+   "sensitivity": null,
+   "detects": []
+  },
+  {
+   "id": "d7d1a638d52aca7925ad",
+   "key": "b537295fa456d6c0d345d38a",
+   "kind": "case",
+   "level": null,
+   "requests": 1,
+   "outcome": "conflict",
+   "sensitivity": null,
+   "detects": []
+  }
+ ]
+}

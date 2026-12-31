@@ -1,6 +1,6 @@
 # Mốc so sánh trước khi triển khai phương pháp nghĩa vụ
 
-Đo ngày 2026-12-31 tại commit `ccdc754b0e81b6bed9375a14c8cf98cbe0d0b9e5`. Đây là baseline **B2** trong [plan](../plan-obligation-method.md).
+Đo ngày 2026-12-31 tại commit `3e3e6be`. Đây là baseline **B2** trong [plan](../plan-obligation-method.md).
 
 | Đầu vào | Định danh |
 |---|---|

@@ -1,0 +1,5523 @@
+[
+ {
+  "case_id": "36e9eede0b9e0fda95c7",
+  "operation_id": "listAircrafts",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "65c009c3d45dfdae3c19",
+  "operation_id": "createAircraft",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   201
+  ],
+  "schemas": {
+   "201": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "bb27488edd535815a03a",
+  "operation_id": "getAircraftsByType",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "type": "{{type}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "ecfe56849d2640c532f7",
+  "operation_id": "deleteAircraft",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object",
+     "required": [
+      "message"
+     ],
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "3df939d761dafb225ca4",
+  "operation_id": "getAircraft",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "1ed9f7d662445697b9de",
+  "operation_id": "updateAircraft",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {},
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "4139a2eded80898c9119",
+  "operation_id": "listAirports",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "b78cc02d05ac0d1688a0",
+  "operation_id": "createAirport",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {
+    "code": "SGN",
+    "name": "Tan Son Nhat International Airport",
+    "city": "Ho Chi Minh City"
+   }
+  },
+  "statuses": [
+   201
+  ],
+  "schemas": {
+   "201": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "eeaad7c6187a10755d7b",
+  "operation_id": "deleteAirport",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object",
+     "required": [
+      "message"
+     ],
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "33cffc58e40728279204",
+  "operation_id": "getAirport",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "0e34cfcb24709b471e79",
+  "operation_id": "updateAirport",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {
+    "code": "sample"
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object",
+     "required": [
+      "message"
+     ],
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "7b688439ab830c6e1206",
+  "operation_id": "listBookings",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "d6931a367c22f92fe0c1",
+  "operation_id": "createBooking",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": "{{flightID}}",
+    "flightClass": "economy",
+    "passengerCount": 1,
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   201
+  ],
+  "schemas": {
+   "201": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "2a3b4aeec7df514ef415",
+  "operation_id": "listPopularFlights",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "9d69ae841917dc4041e1",
+  "operation_id": "listUserBookings",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "userID": "{{userID}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "24abedc89145c30b5f03",
+  "operation_id": "deleteBooking",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object",
+     "required": [
+      "message"
+     ],
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "41f35d60326767eb3dde",
+  "operation_id": "getBooking",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "1a53663a0d3e8fb4e15a",
+  "operation_id": "updateBooking",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {},
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "ecac1f87039487d4dcf7",
+  "operation_id": "listContent",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "78a9d12853f9c57d10fc",
+  "operation_id": "createContent",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {
+    "title": "sample",
+    "description": "sample",
+    "image": "sample",
+    "contentType": "Introduction"
+   }
+  },
+  "statuses": [
+   201
+  ],
+  "schemas": {
+   "201": [
+    "application/json",
+    {
+     "type": "object",
+     "required": [
+      "message"
+     ],
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "88aae021eb5ecabde76a",
+  "operation_id": "deleteContent",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object",
+     "required": [
+      "message"
+     ],
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "963f572006107b4d59dd",
+  "operation_id": "getContent",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "e9bfe0a9ef32780106ae",
+  "operation_id": "updateContent",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {},
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object",
+     "required": [
+      "message"
+     ],
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "9b59ca9f8386fca1b21a",
+  "operation_id": "listFiles",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "79fc6317e164dcd928f8",
+  "operation_id": "getImage",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "filename": "{{filename}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {}
+ },
+ {
+  "case_id": "b74e81bcb2f56bfa5404",
+  "operation_id": "deleteFile",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "identifier": "{{identifier}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object",
+     "required": [
+      "message"
+     ],
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "7c3d1bbb027152c1035b",
+  "operation_id": "getFile",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "identifier": "{{identifier}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object"
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "f88410af600bd5da8e12",
+  "operation_id": "listFlights",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "5640a104b26218974c03",
+  "operation_id": "createFlight",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   201
+  ],
+  "schemas": {
+   "201": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "1e8c9c5b69fc598fe7fb",
+  "operation_id": "getFlightByCode",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "code": "{{code}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "64ee8ccfa6b81bff2d94",
+  "operation_id": "searchFlights",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {
+    "departureCity": "Ho Chi Minh City",
+    "destinationCity": "Ha Noi",
+    "departureDate": "2030-01-02",
+    "passengerCount": 1
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "2b858c31e9b04829edbb",
+  "operation_id": "deleteFlight",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object",
+     "required": [
+      "message"
+     ],
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "f25da90aebb29256beaa",
+  "operation_id": "getFlight",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "bf4f2524af78256e1a4d",
+  "operation_id": "updateFlight",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {},
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "c7424a8c533d61eacafd",
+  "operation_id": "listPassengers",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "3686c13b85bc39d11b78",
+  "operation_id": "createPassenger",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {
+    "name": "sample",
+    "email": "api-test@example.test"
+   }
+  },
+  "statuses": [
+   201
+  ],
+  "schemas": {
+   "201": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "00bb427e439acf5968bd",
+  "operation_id": "getPassenger",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "55ed9d6902574c4761b0",
+  "operation_id": "getStatistics",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object",
+     "required": [
+      "totalBookings",
+      "totalRevenue",
+      "totalUsers"
+     ],
+     "properties": {
+      "totalBookings": {
+       "type": "integer"
+      },
+      "totalRevenue": {
+       "type": "number"
+      },
+      "totalUsers": {
+       "type": "integer"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "e275ff7de054885b3627",
+  "operation_id": "listUsers",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "384617f77fbb84d11f62",
+  "operation_id": "createUser",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {
+    "name": "sample",
+    "username": "sample",
+    "password": "{{password}}"
+   }
+  },
+  "statuses": [
+   201
+  ],
+  "schemas": {
+   "201": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "3920440bdf6f26907aef",
+  "operation_id": "loginUser",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {
+    "username": "sample",
+    "password": "{{password}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "c56969344937a613c426",
+  "operation_id": "deleteUser",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object",
+     "required": [
+      "message"
+     ],
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "0aa31bcf43edc2b70a2e",
+  "operation_id": "getUser",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "9493b3f70384d8d0133d",
+  "operation_id": "updateUser",
+  "intent": "valid",
+  "mutation": null,
+  "request": {
+   "body": {},
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "7b7fd41d5f08b5ffa78d",
+  "operation_id": "startScheduler",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {}
+ },
+ {
+  "case_id": "e38ef8c46c038e18fcaa",
+  "operation_id": "getSchedulerStatus",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "running",
+        "stopped"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "bfd218a6a3dac5e16323",
+  "operation_id": "stopScheduler",
+  "intent": "valid",
+  "mutation": null,
+  "request": {},
+  "statuses": [
+   200
+  ],
+  "schemas": {}
+ },
+ {
+  "case_id": "76a01eb3c2940f309996",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": [],
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "aa24da7c821197864d95",
+  "operation_id": "getAircraftsByType",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "path": {
+    "type": "__invalid_enum_0"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "070c1d39fad31cb88d94",
+  "operation_id": "updateAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "manufacturer": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "fd0d53fc0f79557ff259",
+  "operation_id": "createAirport",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": "SGN",
+    "name": "Tan Son Nhat International Airport",
+    "city": []
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "2790a5c05c4e62e31b3f",
+  "operation_id": "updateAirport",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "name": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "4a780f80f3c28017b105",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "outside_minimum",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": "{{flightID}}",
+    "flightClass": "economy",
+    "passengerCount": 0,
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "9e89b15bba5546ce89ad",
+  "operation_id": "listUserBookings",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "path": {
+    "userID": "{{userID}}"
+   },
+   "query": {
+    "type": "__invalid_enum_0"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "624ee1006f154da59a2b",
+  "operation_id": "createContent",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "title": "sample",
+    "description": "sample",
+    "image": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "dbbea31eb99e68794745",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "048af250fcea98f54844",
+  "operation_id": "searchFlights",
+  "intent": "boundary",
+  "mutation": "minimum",
+  "request": {
+   "body": {
+    "departureCity": "Ho Chi Minh City",
+    "destinationCity": "Ha Noi",
+    "departureDate": "2030-01-02",
+    "passengerCount": 1
+   }
+  },
+  "statuses": [
+   200
+  ],
+  "schemas": {
+   "200": [
+    "application/json",
+    {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "60dd782f45bc8442107e",
+  "operation_id": "updateFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "departureTime": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "fe53b3da8b09ba56165d",
+  "operation_id": "createPassenger",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "name": [],
+    "email": "api-test@example.test"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "27b4a67dc4f7748312fe",
+  "operation_id": "createUser",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "name": "sample",
+    "username": [],
+    "password": "{{password}}"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "d94e7fdb28ef47829689",
+  "operation_id": "loginUser",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "username": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "00747b7002fd5c0e06a0",
+  "operation_id": "updateUser",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "body": {
+    "role": "__invalid_enum_0"
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "4444bfc1cf9e4e118fe8",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "8d433a9fe631b3ba8a05",
+  "operation_id": "updateAircraft",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "body": {
+    "type": "__invalid_enum_0"
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "623175764a54aa68bf46",
+  "operation_id": "createAirport",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "name": "Tan Son Nhat International Airport",
+    "city": "Ho Chi Minh City"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "6056851c1fdbfcf9011d",
+  "operation_id": "updateAirport",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "624fa7033f1ff177d486",
+  "operation_id": "updateBooking",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "flightID": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "8352ef1fdb2f5d6a43bf",
+  "operation_id": "createContent",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "title": "sample",
+    "image": "sample",
+    "contentType": "Introduction"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "6a07b8204eb7f426d6a1",
+  "operation_id": "updateContent",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "description": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "e7a5e681673a6003a930",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": [],
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "396b765c18e5761f8f30",
+  "operation_id": "searchFlights",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "departureCity": "Ho Chi Minh City",
+    "departureDate": "2030-01-02",
+    "passengerCount": 1
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "c21759f6e9cb5066651c",
+  "operation_id": "updateFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "flightClass": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "740030e11c189c707388",
+  "operation_id": "createPassenger",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "email": "api-test@example.test"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "fc6b4a3529738439e693",
+  "operation_id": "createUser",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "body": {
+    "name": "sample",
+    "username": "sample",
+    "password": "{{password}}",
+    "role": "__invalid_enum_0"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "0937032ee655f00b597d",
+  "operation_id": "loginUser",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "password": "{{password}}"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "7e682c58a729ab872711",
+  "operation_id": "updateUser",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "password": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "1342f4edec80d520e5f6",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": []
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "308c5ffb5baa8ffe2460",
+  "operation_id": "updateAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "engineType": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "c4640abf01f8a029e155",
+  "operation_id": "createAirport",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "SGN",
+    "name": "Tan Son Nhat International Airport"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "b8fd027ac524c8bbd9d2",
+  "operation_id": "updateAirport",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "city": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "e1b78f891b97fb6fc2b8",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": "{{flightID}}",
+    "flightClass": "economy",
+    "passengerCount": [],
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "228386f561243176c89f",
+  "operation_id": "updateBooking",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "body": {
+    "flightClass": "__invalid_enum_0"
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "063da8c848c148a605a7",
+  "operation_id": "createContent",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "title": "sample",
+    "description": "sample",
+    "image": [],
+    "contentType": "Introduction"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "7228aff6ca5fb1f1ad4a",
+  "operation_id": "updateContent",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "body": {
+    "contentType": "__invalid_enum_0"
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "0b080d9a4aebbf9bda35",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "cc88446918cdc0bdfc04",
+  "operation_id": "searchFlights",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "departureCity": "Ho Chi Minh City",
+    "destinationCity": [],
+    "departureDate": "2030-01-02",
+    "passengerCount": 1
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "1ee7a8276c1ba0cc3049",
+  "operation_id": "updateFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "aircraft": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "1836e2a285ed642638a5",
+  "operation_id": "createPassenger",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "name": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "d4fc7b6a119b5ec2695b",
+  "operation_id": "createUser",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "username": "sample",
+    "password": "{{password}}"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "bbf4d1776f9f8204d33d",
+  "operation_id": "loginUser",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "username": "sample",
+    "password": []
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "29137cac8f6f7af316ad",
+  "operation_id": "updateUser",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "username": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "a9cd4ce2c72f0446f3b8",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": [],
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "61973a316bc7d6e05aa3",
+  "operation_id": "updateAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "nextMaintenance": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "93a8dad456b25101ee5b",
+  "operation_id": "createAirport",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": "SGN",
+    "name": [],
+    "city": "Ho Chi Minh City"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "29b067559b9c472960b9",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": "{{flightID}}",
+    "passengerCount": 1,
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "6481ef6c951852565344",
+  "operation_id": "createContent",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "title": "sample",
+    "description": "sample",
+    "image": "sample",
+    "contentType": "Introduction",
+    "isActive": []
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "9defea2b6c32a19891e6",
+  "operation_id": "updateContent",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "title": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "5174e3433409e9d0fb52",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": [],
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "57478ba1b5f4599826bf",
+  "operation_id": "searchFlights",
+  "intent": "invalid",
+  "mutation": "outside_minimum",
+  "request": {
+   "body": {
+    "departureCity": "Ho Chi Minh City",
+    "destinationCity": "Ha Noi",
+    "departureDate": "2030-01-02",
+    "passengerCount": 0
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "3e30393bbf3e10903935",
+  "operation_id": "updateFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "arrivalAirport": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "37b7b4cdd4023f722b8d",
+  "operation_id": "createPassenger",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "name": "sample",
+    "email": []
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "53051103d26e23c596b8",
+  "operation_id": "createUser",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "name": "sample",
+    "username": "sample",
+    "password": []
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "1b89499039b5ce131667",
+  "operation_id": "loginUser",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "username": [],
+    "password": "{{password}}"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "835d0ae32db4ef5fec4e",
+  "operation_id": "updateUser",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "name": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "cf5e8ee155412506d346",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": [],
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "25fe2b97ff34464cfcd0",
+  "operation_id": "updateAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "seats": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "b11e119951d4c4798b7f",
+  "operation_id": "createAirport",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "SGN",
+    "city": "Ho Chi Minh City"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "6980b30812a22fce0d23",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightClass": "economy",
+    "passengerCount": 1,
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "41ac49ec12c688b2d7e5",
+  "operation_id": "createContent",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "title": "sample",
+    "description": [],
+    "image": "sample",
+    "contentType": "Introduction"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "bc7249f90e1097e8290f",
+  "operation_id": "updateContent",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "image": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "d4a28df37ff7d2aa0874",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "09647abd9c61e8995842",
+  "operation_id": "searchFlights",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "departureCity": [],
+    "destinationCity": "Ha Noi",
+    "departureDate": "2030-01-02",
+    "passengerCount": 1
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "5be21b29abf6a374169b",
+  "operation_id": "updateFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "departureAirport": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "fa7d00e762f704c53739",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "0974d96f5081c73e429e",
+  "operation_id": "updateAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "inService": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "58fa8e91c9017b9fba4e",
+  "operation_id": "createAirport",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": [],
+    "name": "Tan Son Nhat International Airport",
+    "city": "Ho Chi Minh City"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "395ba595b8deb94b2568",
+  "operation_id": "createBooking",
+  "intent": "boundary",
+  "mutation": "minItems",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": "{{flightID}}",
+    "flightClass": "economy",
+    "passengerCount": 1,
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   201
+  ],
+  "schemas": {
+   "201": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "8ae3d9db08b1f8edf3b7",
+  "operation_id": "createContent",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "description": "sample",
+    "image": "sample",
+    "contentType": "Introduction"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "f7e59e067f7ec8ea2ec4",
+  "operation_id": "updateContent",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "isActive": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "34ef81c380a4e870729f",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "3d1e2df3aca6bc15d6a3",
+  "operation_id": "searchFlights",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "destinationCity": "Ha Noi",
+    "departureDate": "2030-01-02",
+    "passengerCount": 1
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "3e85556761e37bac0714",
+  "operation_id": "updateFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "arrivalTime": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "0a2a61cd976a54a01df5",
+  "operation_id": "createUser",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "name": [],
+    "username": "sample",
+    "password": "{{password}}"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "e6045d21ece35ef87c21",
+  "operation_id": "updateAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "11f7f3f09d5f725c4aee",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": "{{flightID}}",
+    "flightClass": "economy",
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "af20efd1e258b1f3158c",
+  "operation_id": "createContent",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "title": [],
+    "description": "sample",
+    "image": "sample",
+    "contentType": "Introduction"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "db0b2d04d850c0448c63",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "flightCode": [],
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "76b6d4650455fcc80051",
+  "operation_id": "searchFlights",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "departureCity": "Ho Chi Minh City",
+    "destinationCity": "Ha Noi",
+    "departureDate": [],
+    "passengerCount": 1
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "7237973eeabfe05f2732",
+  "operation_id": "updateFlight",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "body": {
+    "flightStatus": "__invalid_enum_0"
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "a5f6fa0b025c4a8425fd",
+  "operation_id": "createUser",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "name": "sample",
+    "username": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "6d649be93c054bfc62ef",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "__invalid_enum_0",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "76f640a8c2a60dfc9260",
+  "operation_id": "updateAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "model": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "bce1cf0a111f4a925e05",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": "{{flightID}}",
+    "flightClass": "__invalid_enum_0",
+    "passengerCount": 1,
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "4882aad6e63f9e14d729",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "__invalid_enum_0"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "8d1d0aeab50b5edec70c",
+  "operation_id": "searchFlights",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "departureCity": "Ho Chi Minh City",
+    "destinationCity": "Ha Noi",
+    "departureDate": "2030-01-02"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "c2abf614a5e2eb2baca1",
+  "operation_id": "updateFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "flightCode": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "932066b62229caa663dd",
+  "operation_id": "createUser",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "name": "sample",
+    "password": "{{password}}"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "6fef4dc01b9916b70258",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "4561656b824d6f49213c",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": "{{flightID}}",
+    "flightClass": "economy",
+    "passengerCount": 1
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "28b6f0030494e41e072f",
+  "operation_id": "createContent",
+  "intent": "invalid",
+  "mutation": "enum",
+  "request": {
+   "body": {
+    "title": "sample",
+    "description": "sample",
+    "image": "sample",
+    "contentType": "__invalid_enum_0"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "d50fac47b804f829aa03",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "46920ee5d3e9723138c9",
+  "operation_id": "searchFlights",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "departureCity": "Ho Chi Minh City",
+    "destinationCity": "Ha Noi",
+    "departureDate": "2030-01-02",
+    "passengerCount": []
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "07e1b3f069cc7c07c232",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": [],
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "a0b85fb5a025b073903e",
+  "operation_id": "updateAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "range": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "bd3f1d94135b21839614",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "userID": [],
+    "flightID": "{{flightID}}",
+    "flightClass": "economy",
+    "passengerCount": 1,
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "73582ee8b010bec7660a",
+  "operation_id": "createContent",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "title": "sample",
+    "description": "sample",
+    "contentType": "Introduction"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "fd5c048e339ea42f24cc",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": [],
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "f2f1d2c24ec4133ea92f",
+  "operation_id": "searchFlights",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "departureCity": "Ho Chi Minh City",
+    "destinationCity": "Ha Noi",
+    "passengerCount": 1
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "a710ba34bfef9e053c37",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "58bfc316c25252876cab",
+  "operation_id": "updateAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "lastMaintenance": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "87b8f96e691a9e0fa42f",
+  "operation_id": "createBooking",
+  "intent": "boundary",
+  "mutation": "minimum",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": "{{flightID}}",
+    "flightClass": "economy",
+    "passengerCount": 1,
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   201
+  ],
+  "schemas": {
+   "201": [
+    "application/json",
+    null
+   ]
+  }
+ },
+ {
+  "case_id": "b084195e950ee5cd7f6d",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "1cee6cc7d42f705790f9",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "afe7d50499937a5cd5d6",
+  "operation_id": "updateAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "cruiseSpeed": []
+   },
+   "path": {
+    "id": "{{id}}"
+   }
+  },
+  "statuses": [
+   404
+  ],
+  "schemas": {
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "8e1aba967b1189ab7567",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "outside_minItems",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": "{{flightID}}",
+    "flightClass": "economy",
+    "passengerCount": 1,
+    "passengerIDs": []
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "7e989398016468871fbc",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "40e271333b2c0f635589",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": [],
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "7f4a0180880fc5573888",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "flightID": "{{flightID}}",
+    "flightClass": "economy",
+    "passengerCount": 1,
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "c60e9dfb89e6d84d396e",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "e50222e02dd7e3fa7311",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": [],
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "de67e5f8c678ea879e52",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": "{{flightID}}",
+    "flightClass": "economy",
+    "passengerCount": 1,
+    "passengerIDs": "invalid-array"
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "b320a1a4052f85f63939",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": [],
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "0e130bdc017f3aef3fb7",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": [],
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "fefafdedc36037f7aa77",
+  "operation_id": "createBooking",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "userID": "{{userID}}",
+    "flightID": [],
+    "flightClass": "economy",
+    "passengerCount": 1,
+    "passengerIDs": [
+     "a10000000000000000000001"
+    ]
+   }
+  },
+  "statuses": [
+   400,
+   404
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "404": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "69e88e5771832db8aa6b",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": [],
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": {
+     "economy": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     },
+     "business": {
+      "price": 0.0,
+      "seatsAvailable": 0
+     }
+    },
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "ce94f28f1bfb836adf44",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "b4d468c96d9f9122743b",
+  "operation_id": "createFlight",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "flightCode": "sample",
+    "departureAirport": "a10000000000000000000001",
+    "arrivalAirport": "a10000000000000000000001",
+    "departureTime": "2030-01-02T12:00:00Z",
+    "arrivalTime": "2030-01-02T12:00:00Z",
+    "flightClass": [],
+    "aircraft": "a10000000000000000000001",
+    "flightStatus": "Scheduled"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "0d2b40a769c3f4db5051",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "e7e2cb7b301ce2fd2945",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": [],
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "a73ef0de8e4329520298",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "5de81c66ba883614866c",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "8ab197b67888584ea05d",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "sample",
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "fc4bf1a1e52ed7b38bdc",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "missing",
+  "request": {
+   "body": {
+    "code": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "d7d1a638d52aca7925ad",
+  "operation_id": "createAircraft",
+  "intent": "invalid",
+  "mutation": "type",
+  "request": {
+   "body": {
+    "code": [],
+    "manufacturer": "sample",
+    "model": "sample",
+    "seats": 1,
+    "type": "Narrow Body",
+    "range": 0.01,
+    "cruiseSpeed": 0.01,
+    "engineType": "sample",
+    "inService": true,
+    "lastMaintenance": "sample",
+    "nextMaintenance": "sample"
+   }
+  },
+  "statuses": [
+   400
+  ],
+  "schemas": {
+   "400": [
+    "application/json",
+    {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  }
+ }
+]

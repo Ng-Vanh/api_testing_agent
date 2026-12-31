@@ -1,0 +1,233 @@
+{
+ "booking-price": {
+  "category": "computation",
+  "operation": "createBooking",
+  "violates": "Tổng tiền bằng giá hạng ghế nhân số khách",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "cancel-seats": {
+  "category": "state",
+  "operation": "deleteBooking",
+  "violates": "Hủy vé hoàn đủ số ghế",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "passenger-shape": {
+  "category": "structure",
+  "operation": "listPassengers",
+  "violates": "Danh sách hành khách là một mảng",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "price-ignores-count": {
+  "category": "computation",
+  "operation": "createBooking",
+  "violates": "Tổng tiền bằng giá hạng ghế nhân số khách",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "no-seat-hold": {
+  "category": "state",
+  "operation": "createBooking",
+  "violates": "Đặt vé trừ số ghế còn lại",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "accept-count-mismatch": {
+  "category": "validation",
+  "operation": "createBooking",
+  "violates": "Số khách phải bằng số ID hành khách",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "accept-bad-times": {
+  "category": "validation",
+  "operation": "createFlight",
+  "violates": "Giờ đến phải sau giờ đi",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "delete-airport-noop": {
+  "category": "state",
+  "operation": "deleteAirport",
+  "violates": "Sân bay đã xóa thì không đọc được nữa",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "update-aircraft-lost": {
+  "category": "state",
+  "operation": "updateAircraft",
+  "violates": "Giá trị đã sửa phải được lưu",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "update-booking-stale-price": {
+  "category": "computation",
+  "operation": "updateBooking",
+  "violates": "Đổi hạng ghế thì tính lại tiền",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "user-link-missing": {
+  "category": "state",
+  "operation": "createBooking",
+  "violates": "Booking mới xuất hiện trong danh sách booking của user",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "search-wrong-destination": {
+  "category": "computation",
+  "operation": "searchFlights",
+  "violates": "Kết quả tìm kiếm đúng thành phố đến",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "cancel-unknown-booking-ok": {
+  "category": "status",
+  "operation": "deleteBooking",
+  "violates": "Hủy booking không tồn tại trả 404",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "create-airport-says-200": {
+  "category": "status",
+  "operation": "createAirport",
+  "violates": "Tạo sân bay thành công trả 201",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "unknown-flight-empty-200": {
+  "category": "status",
+  "operation": "getFlight",
+  "violates": "Đọc chuyến bay không tồn tại trả 404",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "flight-without-classes": {
+  "category": "structure",
+  "operation": "getFlight",
+  "violates": "Chuyến bay có thông tin hạng ghế",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "revenue-as-text": {
+  "category": "structure",
+  "operation": "getStatistics",
+  "violates": "Tổng doanh thu là một số",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "user-bookings-as-count": {
+  "category": "structure",
+  "operation": "getUser",
+  "violates": "Danh sách booking của user là một mảng",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "duplicate-airport-code": {
+  "category": "validation",
+  "operation": "createAirport",
+  "violates": "Mã sân bay là duy nhất",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "passenger-any-email": {
+  "category": "validation",
+  "operation": "createPassenger",
+  "violates": "Email hành khách phải hợp lệ",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "rename-to-taken-username": {
+  "category": "validation",
+  "operation": "updateUser",
+  "violates": "Tên đăng nhập là duy nhất",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "login-any-password": {
+  "category": "validation",
+  "operation": "loginUser",
+  "violates": "Sai mật khẩu thì không đăng nhập được",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "statistics-count-off": {
+  "category": "computation",
+  "operation": "getStatistics",
+  "violates": "Tổng số user bằng số user trong danh sách",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "search-ignores-seats": {
+  "category": "computation",
+  "operation": "searchFlights",
+  "violates": "Chỉ trả chuyến còn đủ ghế",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "class-change-single-price": {
+  "category": "computation",
+  "operation": "updateBooking",
+  "violates": "Đổi hạng ghế thì tính tiền cho mọi khách",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "delete-user-noop": {
+  "category": "state",
+  "operation": "deleteUser",
+  "violates": "User đã xóa thì không đọc được nữa",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "flight-status-lost": {
+  "category": "state",
+  "operation": "updateFlight",
+  "violates": "Trạng thái chuyến bay đã sửa phải được lưu",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "move-keeps-old-seats": {
+  "category": "state",
+  "operation": "updateBooking",
+  "violates": "Đổi chuyến thì chuyến cũ được hoàn ghế",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "cancel-keeps-user-link": {
+  "category": "state",
+  "operation": "deleteBooking",
+  "violates": "Booking đã hủy không còn trong danh sách của user",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "content-change-lost": {
+  "category": "state",
+  "operation": "updateContent",
+  "violates": "Nội dung đã sửa phải được lưu",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "login-returns-hash": {
+  "category": "exposure",
+  "operation": "loginUser",
+  "violates": "Đăng nhập không trả mật khẩu",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "user-bookings-of-everyone": {
+  "category": "exposure",
+  "operation": "listUserBookings",
+  "violates": "Chỉ trả booking của đúng user",
+  "control": "consistent",
+  "faulty": "conflict"
+ },
+ "passenger-list-shows-bookings": {
+  "category": "exposure",
+  "operation": "listPassengers",
+  "violates": "Danh sách hành khách không kèm booking",
+  "control": "consistent",
+  "faulty": "conflict"
+ }
+}

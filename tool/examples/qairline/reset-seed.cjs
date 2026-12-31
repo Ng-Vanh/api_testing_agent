@@ -1,4 +1,5 @@
 // Called only after Python verifies the Docker container label and port mapping.
+// With --serve it stays connected and resets once per input line, for experiments with many resets.
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { createRequire } = require('node:module');
@@ -24,14 +25,14 @@ async function main() {
   const seed = buildSeedData(raw, clock);
   const models = {};
   for (const [name, model] of Object.entries(definitions)) models[name] = require(path.join(repo, `QAirline/backend/models/${model}Model`));
-  await mongoose.connect(uri, { serverSelectionTimeoutMS: 15000 });
-  try {
+  const hash = await bcrypt.hash(password, 10);
+  const reset = async () => {
     const marker = await mongoose.connection.db.collection('__apitesting_environment').findOne({});
     if (marker && marker.id !== process.env.APITEST_ENVIRONMENT_ID) throw new Error('Environment marker mismatch');
     await mongoose.connection.db.dropDatabase();
     await mongoose.connection.db.collection('__apitesting_environment').insertOne({ id: process.env.APITEST_ENVIRONMENT_ID });
-    const hash = await bcrypt.hash(password, 10);
     for (const [name, model] of Object.entries(models)) {
+      await model.createIndexes(); // Dropping the database also dropped the unique indexes.
       await model.insertMany(seed[name].map(record => name === 'users' ? { ...record, password: hash } : record));
     }
     const snapshot = {};
@@ -46,6 +47,11 @@ async function main() {
         passenger_ids: [seed.passengers[0]._id] }
     };
     console.log(JSON.stringify(summary));
+  };
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: 15000 });
+  try {
+    if (!process.argv.includes('--serve')) return await reset();
+    for await (const _ of require('node:readline').createInterface({ input: process.stdin })) await reset();
   } finally { await mongoose.disconnect(); }
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });

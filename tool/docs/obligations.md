@@ -10,6 +10,7 @@ Một nghĩa vụ là một hành vi cần đúng, gồm chuỗi request, các p
 | `trial.py` | Cổng 2: chạy chuỗi request trên môi trường test |
 | `templates.py` | Luật sinh nghĩa vụ nhiều bước từ OpenAPI, không gọi LLM |
 | `propose.py` | LLM đề xuất quy tắc nghiệp vụ, mỗi nhóm tài nguyên một lời gọi |
+| `mutate.py` | Cổng 3: sửa sai response đã ghi để xem phép kiểm có nhận ra không |
 | `triage.py` | Gom nhóm và xếp thứ tự câu hỏi cho người duyệt |
 | `store.py`, `service.py`, `api.py` | Lưu trữ, luồng công việc và endpoint |
 
@@ -115,3 +116,17 @@ Kết quả chạy thử không dùng `PASS`/`FAIL`. HTTP 5xx luôn được ghi
 - Có hàm reset thì đặt lại dữ liệu và chạy hai lần. Không có thì chạy một lần và **từ chối xóa** dữ liệu mà nghĩa vụ không tự tạo. PUT và PATCH lên fixture vẫn được gửi.
 - Không gửi lại request ghi khi không rõ nó đã tới server chưa.
 - Phép kiểm đọc response gốc trong bộ nhớ để phát hiện lộ mật khẩu. Kết quả trả ra đã che.
+
+## Cổng 3: đo độ nhạy
+
+Khi một nghĩa vụ phù hợp với API, `trial.py` lấy các response vừa ghi, đổi từng giá trị thành sai rồi chấm lại. Không gửi thêm request nào.
+
+| Mức | Nghĩa là | Xử lý |
+|---|---|---|
+| `strong` | Có giá trị sai trong response bị phát hiện | Vào hàng đợi duyệt |
+| `status_only` | Chỉ mã trạng thái sai mới bị phát hiện | Hỏi sau cùng, duyệt theo lô |
+| `vacuous` | Không gì bị phát hiện | Không đưa vào duyệt, có ghi lý do |
+
+Ví dụ `vacuous`: so một giá trị với chính nó, hoặc kiểm độ dài danh sách không âm. Ca **mâu thuẫn** không bao giờ bị cổng này loại.
+
+Thực nghiệm so sánh các nhánh nằm ở [experiments/evaluation](../experiments/evaluation/README.md).

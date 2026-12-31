@@ -24,9 +24,8 @@ REPO = Path(__file__).resolve().parents[5]
 ID = re.compile(r"^qairline-[a-f0-9]{12}$")
 
 
-def source_digest():
+def source_digest(backend=REPO / "QAirline/backend"):
     digest = hashlib.sha256()
-    backend = REPO / "QAirline/backend"
     files = [
         *backend.glob("controllers/*.js"),
         *backend.glob("models/*.js"),
@@ -165,11 +164,59 @@ def reset(
         return summary
 
 
+class ResetLoop:
+    """Many resets of one environment that `reset` has verified, without a new process each time."""
+
+    def __init__(self, environment):
+        self.environment = environment
+        self.process = None
+
+    def __enter__(self):
+        env = {
+            **os.environ,
+            "QAIRLINE_SEED_MONGO_URI": verified_uri(self.environment.manifest),
+            "QAIRLINE_SEED_PASSWORD": secrets.token_urlsafe(24),
+            "APITEST_SEED_CLOCK": self.environment.clock,
+            "APITEST_ENVIRONMENT_ID": self.environment.identifier,
+            "APITEST_ISOLATED_MONGO_VERIFIED": "true",
+        }
+        self.process = subprocess.Popen(
+            ["node", str(REPO / "tool/examples/qairline/reset-seed.cjs"), "--serve"],
+            cwd=REPO,
+            env=env,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        return self
+
+    def __call__(self):
+        self.process.stdin.write("\n")
+        self.process.stdin.flush()
+        line = self.process.stdout.readline()
+        if not line:
+            raise RuntimeError("Seed process stopped")
+        return json.loads(line)
+
+    def __exit__(self, *args):
+        self.process.stdin.close()
+        try:
+            self.process.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            self.process.kill()
+            self.process.wait()
+        self.process.stdout.close()
+
+
 class IsolatedQAirline:
-    def __init__(self, directory=DATA_DIR, clock=None, *, mutant=None):
+    def __init__(self, directory=DATA_DIR, clock=None, *, mutant=None, backend_source=None):
+        """`backend_source` runs another copy of QAirline/backend; the seed stays the original."""
         if mutant not in (None, "booking-price", "cancel-seats", "passenger-shape"):
             raise ValueError("Unknown controlled test mutant")
+        if mutant and backend_source:
+            raise ValueError("A mutant preload always wraps the original backend")
         self.mutant = mutant
+        self.backend_source = Path(backend_source or REPO / "QAirline/backend")
         self.directory = Path(directory)
         self.clock = (
             clock
@@ -219,7 +266,7 @@ class IsolatedQAirline:
                 "container": self.container,
                 "mongo_uri": f"mongodb://127.0.0.1:{int(mapping.rsplit(':', 1)[1])}/qairline",
                 "base_url": f"http://127.0.0.1:{port}",
-                "source_digest": source_digest(),
+                "source_digest": source_digest(self.backend_source),
             }
             if self.mutant:
                 preload = REPO / "tool/fixtures/qairline-mutants.cjs"
@@ -253,7 +300,7 @@ class IsolatedQAirline:
                 ]
             self.backend = subprocess.Popen(
                 command,
-                cwd=REPO / "QAirline/backend",
+                cwd=self.backend_source,
                 env=env,
                 stdout=self.log,
                 stderr=self.log,

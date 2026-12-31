@@ -25,6 +25,7 @@ from app.obligations.evaluate import (
     sensitive,
 )
 from app.obligations.model import value_references, value_source
+from app.obligations.mutate import Sensitivity, sensitivity
 from app.runtime.request import concrete_request
 
 READ_METHODS = {"GET", "HEAD", "OPTIONS"}
@@ -51,6 +52,8 @@ class TrialResult(BaseModel):
     # Steps answered with 5xx. Reported even when the spec documents a 500.
     server_errors: list[str] = Field(default_factory=list)
     delivery_unknown: list[str] = Field(default_factory=list)
+    # Gate 3. Measured on the first consistent run; None when nothing agreed.
+    sensitivity: Sensitivity | None = None
     runs: list[TrialRun] = Field(default_factory=list)
 
 
@@ -257,6 +260,8 @@ class TrialSession:
         if reason and outcome != "conflict":
             # A violation seen before the stop is real; anything else was not fully exercised.
             outcome = "not_run"
+        if outcome == "consistent" and result.sensitivity is None:
+            result.sensitivity = sensitivity(obligation, observations, self.profile.fixtures)
         run = TrialRun(outcome=outcome, reason=reason, checks=checks, traces=traces)
         hidden = sorted((s for s in hidden if len(s) >= 4), key=len, reverse=True)
         return scrubbed(run, hidden)

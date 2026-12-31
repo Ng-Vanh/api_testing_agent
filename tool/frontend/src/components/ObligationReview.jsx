@@ -238,7 +238,7 @@ export default function ObligationReview({ setId, queue, busy, decide }) {
 
       {!!queue.waiting.length && (
         <details className="case-card">
-          <summary>{queue.waiting.length} nghĩa vụ chưa có kết quả để duyệt</summary>
+          <summary>{queue.waiting.length} nghĩa vụ không đưa vào duyệt</summary>
           {queue.waiting.map((member) => (
             <div key={member.id}>
               <span className="badge">{OUTCOMES[member.outcome]}</span>

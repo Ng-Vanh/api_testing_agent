@@ -1,6 +1,6 @@
 # Plan triển khai phương pháp dựa trên nghĩa vụ kiểm thử
 
-Ngày 2026-12-30. Nhánh `dev/vanh-obligation-method`, tách từ `docs/method-evaluation-metrics`. Trạng thái: **xong giai đoạn 0–5, đã đạt mốc A và B** ngày 2026-12-31 ([mốc so sánh](evidence/obligation-baseline.md), nghiệm thu [giai đoạn 1](evidence/obligation-p1.md), [giai đoạn 2](evidence/obligation-p2.md), [giai đoạn 3](evidence/obligation-p3.md), [giai đoạn 4](evidence/obligation-p4.md) và [giai đoạn 5](evidence/obligation-p5.md)); tiếp theo là giai đoạn 6.
+Ngày 2026-12-30. Nhánh `dev/vanh-obligation-method`, tách từ `docs/method-evaluation-metrics`. Trạng thái: **xong giai đoạn 0–5, đã đạt mốc A và B** ngày 2026-12-31 ([mốc so sánh](evidence/obligation-baseline.md), nghiệm thu [giai đoạn 1](evidence/obligation-p1.md), [giai đoạn 2](evidence/obligation-p2.md), [giai đoạn 3](evidence/obligation-p3.md), [giai đoạn 4](evidence/obligation-p4.md) và [giai đoạn 5](evidence/obligation-p5.md)). Giai đoạn 6 đã xong phần không cần đáp án độc lập ([biên bản](evidence/obligation-p6.md)); còn chờ nhãn, lỗi giữ kín và lượt chạy chính thức.
 
 Cơ sở là [phương pháp đề xuất](../docs/research/07-research-gap-and-proposed-method.md) và [bộ metric](../docs/research/06-method-evaluation-and-metrics.md). Plan này thực hiện P4 và P5 trong [checklist V2](todo-api-testing-v2.md) theo hướng mới.
 
@@ -164,6 +164,18 @@ Lỗi 5xx khi chạy thử luôn được đánh dấu riêng, kể cả khi spe
 
 Trước mỗi commit chạy `pytest`, `ruff` và build frontend. Mốc hiện tại là 111 test backend đạt.
 
+### Lịch tới hạn nộp 9/1/2027
+
+| Ngày | Việc | Ai làm |
+|---|---|---|
+| 31/12 | Cổng 3, lỗi công khai, các nhánh so sánh, script chấm | Việt Anh |
+| 2/1 | Hạn mọi bài nộp trong [hướng dẫn](../benchmark/qairline/huong-dan-dap-an-doc-lap.md) | Bốn thành viên |
+| 3–4/1 | Chốt ngưỡng, mã và prompt; chạy đủ các lượt LLM; hai người gán nhãn mâu thuẫn | Việt Anh; Minh Thành, Quang Hưng |
+| 5/1 | Mở lỗi giữ kín, chạy mọi nhánh một lần | Việt Anh, Đức An |
+| 6/1 | Chấm, viết kết quả RQ1–RQ4 | Cả nhóm |
+| 7–8/1 | Gộp báo cáo, cập nhật slide, tập trình bày | Cả nhóm |
+| 9/1 | Nộp | |
+
 ## 6. Rủi ro
 
 | Rủi ro | Cách xử lý |
@@ -206,17 +218,30 @@ Mục này chốt câu hỏi nghiên cứu, baseline và dataset. Ngưỡng bác
 - Mức bằng chứng do LLM tự gắn, nên phải đo thêm tỷ lệ gắn đúng.
 - 30 lỗi chỉ đủ thấy chênh lệch khoảng 20 điểm phần trăm; ngưỡng 10 điểm cần khoảng 60 lỗi.
 
+#### Ngưỡng kết luận
+
+**Đề xuất ngày 2026-12-31, cần nhóm chốt trước khi mở lỗi giữ kín.** Mỗi RQ có ba khả năng: ủng hộ, bác bỏ, hoặc chưa đủ dữ liệu.
+
+| RQ | Ủng hộ khi | Bác bỏ khi |
+|---|---|---|
+| RQ1 | Ở cùng **400 request**, P hơn cả B3 và B4 ít nhất 10 điểm phần trăm tỷ lệ phát hiện, và khoảng tin cậy 95% không chứa 0. Kết quả không giới hạn request được báo thêm, không dùng để kết luận | P không hơn B3 |
+| RQ2 | So với hỏi người hết: giảm ít nhất 25% số câu hỏi, không mất lỗi thật nào, và không quá 10% số ca tự báo là báo nhầm | Mất lỗi thật, hoặc không giảm câu hỏi |
+| RQ3 | Sau 10 câu đầu, số lỗi xác nhận ít nhất gấp 1,5 lần thứ tự ngẫu nhiên | Không hơn thứ tự ngẫu nhiên |
+| RQ4 | Cổng 3 loại ít nhất 5% nghĩa vụ và không mất lỗi | Mất lỗi. Loại dưới 5% thì kết luận là ít tác dụng |
+
+Báo riêng kết quả trên lỗi công khai và lỗi giữ kín. Chỉ lỗi giữ kín được dùng để kết luận RQ1. Với 18 lỗi giữ kín, chỉ chênh lệch lớn mới thấy được.
+
 ### 9.2. Baseline
 
 | Ký hiệu | Baseline | Trả lời |
 |---|---|---|
 | B1 | Ngẫu nhiên: giá trị ngẫu nhiên đúng kiểu | Có hơn mức sàn không |
-| B2 | Tool tại commit `ccdc754`, chế độ schema-only | Cải thiện bao nhiêu so với điểm xuất phát |
+| B2 | Tool tại commit `3e3e6be`, chế độ schema-only | Cải thiện bao nhiêu so với điểm xuất phát |
 | B3 | Luật mạnh, sau giai đoạn 3 | LLM có thêm giá trị ngoài luật không |
 | B4 | LLM trực tiếp: đọc spec, tự viết test và expected một lượt | Lợi ích đến từ phương pháp hay từ model |
 | B5 | Schemathesis 4.36.5, đã chạy thử được với QAirline; thêm EvoMaster hoặc AutoRestTest nếu kịp | Có hơn công cụ sẵn có không |
 | B6 | Thủ công trong thời gian giới hạn, trên một nhóm API nhỏ | Có tiết kiệm công người không |
-| **P** | Luật + LLM + cổng sàng + người duyệt | |
+| **P** | Luật + LLM + cổng sàng + người duyệt. Thứ tự chạy cố định từ 2026-12-31: đề xuất của LLM, luật nhiều bước, ca một request | |
 
 Các nhánh dùng cùng số request (tính cả bước chuẩn bị) và cùng dữ liệu ban đầu. B4 dùng cùng model và ngân sách token với P, và có thêm một bản được người lọc với cùng số phút duyệt.
 

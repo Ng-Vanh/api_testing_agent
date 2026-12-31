@@ -26,7 +26,7 @@ Nguyễn Việt Anh phát triển tool nên **không** viết, duyệt hay phân
 | **M4. Hòa giải** | Bàn các dòng lệch | Bàn các dòng lệch | Niêm phong, gửi mã SHA-256 | Phân xử, viết biên bản | [điền] |
 | **M5. Đưa vào repo** | Xem lại biên bản | Xem lại biên bản | Giữ kín bộ lỗi | Ghi phê duyệt, commit | [điền] |
 
-M2 phải xong trước M3. Tiến Thành điền cột Hạn khi bắt đầu.
+**Hạn cuối của mọi bài nộp: thứ Bảy 2/1/2027.** M2 phải xong trước M3. Tiến Thành chia hạn cho từng mốc trong khoảng này.
 
 ### Bảng nộp bài
 

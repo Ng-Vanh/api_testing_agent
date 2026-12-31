@@ -70,19 +70,17 @@ def report(result):
     }
 
 
-def ask(name):
-    from dotenv import load_dotenv
-
-    load_dotenv(REPO / "tool/backend/.env")
+def request(config, **options):
+    """One round of proposals. `options` go to the client: a recorder, or a recorded transport."""
     started = time.monotonic()
-    config = LLMConfig.from_env().model_copy(update={"output_limit": OUTPUT_LIMIT})
-    client = LLMClient(config, max_calls=30, token_budget=400_000, **client_settings())
+    config = config.model_copy(update={"output_limit": OUTPUT_LIMIT})
+    client = LLMClient(config, max_calls=30, token_budget=400_000, **client_settings(), **options)
     endpoints = analyze(SPEC)
     rules, _ = derive(endpoints)
     result = propose(
         endpoints, json.loads(SPEC.read_text()), client=client, fixtures=FIXTURES, known=rules
     )
-    document = {
+    return {
         "model": config.model,
         "reasoning_effort": config.reasoning_effort,
         "prompt_version": result.prompt_version,
@@ -92,6 +90,13 @@ def ask(name):
         "gate1": report(result),
         "raw": result.raw,
     }
+
+
+def ask(name):
+    from dotenv import load_dotenv
+
+    load_dotenv(REPO / "tool/backend/.env")
+    document = request(LLMConfig.from_env())
     stored(name).write_text(json.dumps(document, ensure_ascii=False, indent=1) + "\n")
     print(
         json.dumps({k: v for k, v in document.items() if k != "raw"}, ensure_ascii=False, indent=1)

@@ -30,7 +30,7 @@ from app.obligations.model import (
     value_references,
 )
 
-PROMPT_VERSION = "obligations-v2"
+PROMPT_VERSION = "obligations-v3"
 MAX_ITEMS = 8
 MAX_CONTEXT = 24_000  # LLMClient refuses larger contexts.
 OUTPUT_LIMIT = 4096
@@ -92,7 +92,8 @@ EFFECTS = (
     'Propose only effects of the write operations in "focus" on OTHER resources. Go through each '
     'write operation and each resource in "supporting": read that resource, perform the write, '
     "read it again, and compare the fields that the write should change or must leave alone. "
-    "Cover the reverse operation too when there is one."
+    "Cover the reverse operation too when there is one. When an effect depends on a count or an "
+    "amount, use a value greater than one, so that a mistake per item shows."
 )
 WRITES = ("POST ", "PUT ", "PATCH ", "DELETE ")
 

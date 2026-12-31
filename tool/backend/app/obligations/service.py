@@ -36,6 +36,12 @@ VERDICTS = {
 }
 
 
+def blind(trial):
+    if (trial.get("sensitivity") or {}).get("level") == "vacuous":
+        return "Phép kiểm không nhận ra response sai nào, nên không dùng làm test được"
+    return ""
+
+
 class SetInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     spec_id: str = Field(pattern="^[0-9a-f]{64}$")
@@ -140,7 +146,8 @@ class ObligationService:
                 "evidence": document["obligation"]["evidence"],
                 "warnings": document["warnings"],
                 "outcome": trial["outcome"],
-                "reason": trial["reason"],
+                "reason": trial["reason"] or blind(trial),
+                "sensitivity": (trial.get("sensitivity") or {}).get("level"),
                 "repeat": trial["repeat"],
                 "server_errors": trial["server_errors"],
                 "checks": run["checks"],
