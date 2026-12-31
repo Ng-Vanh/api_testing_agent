@@ -10,9 +10,10 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.engine.coverage.targets import body_schema, fields_for, targets_for
+from app.engine.coverage.targets import OBJECT_ID, body_schema, fields_for, targets_for
 from app.engine.generation.case_generator import example_value, mutate
-from app.engine.generation.intent_validator import validate_intent, validator_for
+from app.engine.generation.intent_validator import request_errors, validate_intent, validator_for
+from app.engine.spec.merge import SchemaConflict, merge_all_of, merged_or_original
 from app.generation.constraints import NoWitness, UnsupportedConstraint, numeric_outside
 from app.storage import SENSITIVE
 
@@ -40,7 +41,9 @@ def plan(endpoints, options):
     by_intent = {kind: deque() for kind in ("valid", "invalid", "boundary")}
     for op in dict.fromkeys(options.operations or indexed):
         candidates = [
-            t for t in targets_for([indexed[op]]) if t.selectable and t.intent in options.kinds
+            t
+            for t in targets_for([indexed[op]], unknown_resources=True)
+            if t.selectable and t.intent in options.kinds
         ]
         candidates.sort(
             key=lambda t: (
@@ -95,16 +98,23 @@ def sample(
         raise ValueError("Request mẫu quá lớn")
     if depth > 12 or "$ref" in schema:
         raise UnsupportedConstraint("Schema đệ quy cần chuẩn bị dữ liệu thủ công")
+    original = schema
+    try:
+        schema = merge_all_of(schema)
+    except SchemaConflict as exc:
+        raise UnsupportedConstraint(str(exc)) from exc
     kind = schema.get("type")
-    if (reference or fixture_name(name)) and kind in ("integer", "string"):
-        # A witness is used only for local validation. The artifact carries a variable.
+    refers = reference or fixture_name(name) or schema.get("pattern") == OBJECT_ID
+    if refers and kind in ("integer", "string"):
+        # A witness is used only for local validation. The artifact carries a variable, even
+        # when the spec gives an example: an example ID need not exist in the environment.
         variables[name] = kind
-    if any(k in schema for k in ("oneOf", "anyOf", "allOf", "not", "if")) or isinstance(kind, list):
+    if any(k in schema for k in ("oneOf", "anyOf", "not", "if")) or isinstance(kind, list):
         raise UnsupportedConstraint("Schema kết hợp cần review thủ công")
     candidates = [schema[k] for k in ("example", "default", "const") if k in schema]
     candidates += list(schema.get("examples", [])) + list(schema.get("enum", []))
     for value in candidates:
-        if validator_for(endpoint, schema).is_valid(value):
+        if validator_for(endpoint, original).is_valid(value):
             return copy.deepcopy(value)
     if kind == "object" or "properties" in schema:
         properties = schema.get("properties", {})
@@ -112,7 +122,7 @@ def sample(
         obj = {
             k: sample(endpoint, v, k, variables, depth=depth + 1, budget=budget)
             for k, v in properties.items()
-            if k in required and not v.get("readOnly")
+            if k in required and not merged_or_original(v).get("readOnly")
         }
         minimum = schema.get("minProperties", 0)
         if len(obj) >= minimum:
@@ -120,7 +130,7 @@ def sample(
         # Prefer the field selected for mutation so a single-property PATCH/PUT stays isolated.
         for k in sorted(properties, key=lambda key: key != preferred_property):
             prop = properties[k]
-            if k in obj or not isinstance(prop, dict) or prop.get("readOnly"):
+            if k in obj or not isinstance(prop, dict) or merged_or_original(prop).get("readOnly"):
                 continue
             optional_variables = {}
             try:
@@ -147,12 +157,13 @@ def sample(
                 schema.get("items", {}),
                 name + "Item",
                 variables,
+                reference=bool(re.search(r"(?:IDs|Ids|_ids)$", name)),
                 depth=depth + 1,
                 budget=budget,
             )
             for _ in range(n)
         ]
-    if name in variables and schema.get("pattern") == "^[0-9a-fA-F]{24}$":
+    if name in variables and schema.get("pattern") == OBJECT_ID:
         return "0" * 24
     if kind in ("integer", "number"):
         step = Decimal(str(schema.get("multipleOf", 1 if kind == "integer" else 0.01)))
@@ -200,7 +211,7 @@ def build_base(e, target):
             or p.get("style", "simple" if loc in ("path", "header") else "form")
             not in ("simple", "form")
             or "content" in p
-            or p.get("schema", {}).get("type") in ("object", "array")
+            or merged_or_original(p.get("schema", {})).get("type") in ("object", "array")
         ):
             raise UnsupportedConstraint("Serialization tham số này cần review thủ công")
         if p.get("required") or target.selector.get("field") == name:
@@ -213,7 +224,47 @@ def build_base(e, target):
     return base, variables
 
 
+def absent_value(endpoint, target):
+    """A schema-valid identifier that is very unlikely to exist, stable for one target.
+
+    Offline generation cannot prove absence; the case carries a precondition saying so.
+    """
+    location, name = target.selector["location"], target.selector["field"]
+    schema = next(s for loc, key, s, _ in fields_for(endpoint) if (loc, key) == (location, name))
+    digest = hashlib.sha256(f"absent:{target.target_id}".encode()).hexdigest()
+    if schema["type"] == "integer":
+        # The largest documented value, within a signed 32-bit database key.
+        top = {"type": "integer", "maximum": 2**31 - 1} | {
+            k: schema[k]
+            for k in ("maximum", "exclusiveMaximum", "multipleOf")
+            if k in schema and not (k == "maximum" and schema[k] > 2**31 - 1)
+        }
+        candidates = [sample(endpoint, top, "", {})]
+    else:
+        candidates = [
+            "missing-" + digest[:12],
+            digest[:24],
+            f"{digest[:8]}-{digest[8:12]}-4{digest[13:16]}-8{digest[17:20]}-{digest[20:32]}",
+            str(int(digest[:12], 16)),
+        ]
+        size = schema.get("maxLength", 1000)
+        candidates += [value[:size] for value in (digest, candidates[-1])]
+    for value in candidates:
+        if validator_for(endpoint, schema).is_valid(value):
+            return value
+    raise UnsupportedConstraint("Chưa tự tạo được ID không tồn tại đúng với schema")
+
+
 def quality(e, t, request, base):
+    if t.selector.get("mutation") == "unknown_resource":
+        errors = request_errors(e, request)
+        section = request.get(t.selector["location"])
+        intended = isinstance(section, dict) and section.get(t.selector["field"]) == absent_value(
+            e, t
+        )
+        valid = not errors and intended
+        reason = "" if valid else "Request phải đúng schema và chỉ dùng ID không tồn tại đã chọn"
+        return {"valid": valid, "errors": errors, "reason": reason}
     check = validate_intent(t, e, request, reference=base, strict=True)
     if check["valid"] and t.intent == "boundary":
         s = t.selector
@@ -230,10 +281,13 @@ def quality(e, t, request, base):
 
 def generate_request(endpoint, target, base):
     request = copy.deepcopy(base)
-    mutate(request, target, endpoint)
     location, name, mutation = (
         target.selector.get(key) for key in ("location", "field", "mutation")
     )
+    if mutation == "unknown_resource":
+        request.setdefault(location, {})[name] = absent_value(endpoint, target)
+        return request
+    mutate(request, target, endpoint)
     if mutation in ("outside_minimum", "outside_maximum"):
         schema = next(
             s for loc, key, s, _ in fields_for(endpoint) if (loc, key) == (location, name)
@@ -271,7 +325,7 @@ def fixture_bindings(value, variables, location=()):
     if isinstance(value, dict):
         for key, child in value.items():
             child_location = (*location, key)
-            if key in variables or fixture_name(key):
+            if key in variables or key + "Item" in variables or fixture_name(key):
                 yield child_location, child
             else:
                 yield from fixture_bindings(child, variables, child_location)
@@ -379,17 +433,25 @@ def build_case(e, t, proposal=None):
         if not check["valid"]:
             raise ValueError(check.get("reason", "Không xác minh được mục tiêu"))
 
-        def symbolize(obj):
+        location = t.selector.get("location")
+        chosen = ("headers" if location == "header" else location, t.selector.get("field"))
+
+        def symbolize(obj, parent=()):
             if isinstance(obj, dict):
                 for k, v in obj.items():
-                    if k in variables and k != t.selector.get("field"):
+                    if k in variables and (*parent, k) != chosen:
                         obj[k] = "{{" + k + "}}"
                         case["variables"][k] = variables[k]
                     else:
-                        symbolize(v)
+                        symbolize(v, (*parent, k))
             elif isinstance(obj, list):
-                for v in obj:
-                    symbolize(v)
+                name = str(parent[-1]) + "Item"
+                for i, v in enumerate(obj):
+                    if name in variables and not isinstance(v, (dict, list)):
+                        obj[i] = "{{" + name + "}}"
+                        case["variables"][name] = variables[name]
+                    else:
+                        symbolize(v, (*parent, None))
 
         symbolize(req)
         if case["variables"]:
@@ -402,6 +464,15 @@ def build_case(e, t, proposal=None):
             f"Điền {k} ({kind}) bằng dữ liệu của môi trường kiểm thử."
             for k, kind in case["variables"].items()
         ]
+        if t.selector.get("mutation") == "unknown_resource":
+            value = req[t.selector["location"]][t.selector["field"]]
+            case["preconditions"].append(
+                f"Xác nhận {t.selector['field']} = {value} không tồn tại trong môi trường kiểm thử."
+            )
+            if "404" not in e.responses:
+                case["warnings"].append(
+                    "Spec không khai báo 404 cho operation này; cần xác nhận expected."
+                )
         case.update(
             request=req, readiness="needs_input" if case["variables"] or e.security else "ready"
         )

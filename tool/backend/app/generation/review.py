@@ -8,6 +8,8 @@ from jsonschema import Draft7Validator
 from jsonschema.exceptions import SchemaError
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
+from app.generation.patterns import check_pattern
+
 
 class ReviewInput(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
@@ -23,6 +25,8 @@ class ReviewAssertion(BaseModel):
     kind: Literal["status", "content_type", "schema"]
     expected: int | str | dict[str, Any] | bool
     source: str
+    # Parts of the documented schema that this assertion deliberately does not check.
+    unchecked: list[str] = Field(default_factory=list)
 
 
 class CaseVersion(BaseModel):
@@ -36,8 +40,13 @@ class CaseVersion(BaseModel):
     assertions: list[ReviewAssertion] = Field(default_factory=list)
 
 
-def portable_schema(schema):
-    """Keep the first exporter subset aligned with Draft 7 and OpenAPI."""
+def portable_schema(schema, unchecked=None, path=""):
+    """Keep the exporter subset aligned with Draft 7 and OpenAPI.
+
+    `format` is dropped because the runner and Postman enforce different formats. Each
+    dropped one is appended to `unchecked` so the reviewer sees what is not verified.
+    """
+    unchecked = [] if unchecked is None else unchecked
     annotations = {"description", "title", "example", "examples", "default", "deprecated"}
     scalar = {
         "type",
@@ -57,15 +66,29 @@ def portable_schema(schema):
     if isinstance(schema, bool):
         return schema
     if not isinstance(schema, dict) or set(schema) - annotations - scalar - schema_fields - {
-        "properties"
+        "properties",
+        "allOf",
+        "pattern",
+        "format",
     }:
         raise ValueError("Response schema vượt phạm vi assertion Postman hiện hỗ trợ")
     result = {key: value for key, value in schema.items() if key in scalar}
     for key in schema_fields & schema.keys():
-        result[key] = portable_schema(schema[key])
+        result[key] = portable_schema(
+            schema[key], unchecked, path + ("/*" if key == "items" else f"/{key}")
+        )
+    if "pattern" in schema:
+        result["pattern"] = check_pattern(schema["pattern"])
+    if "format" in schema:
+        note = f"format {schema['format']} tại {path or '/'}"
+        if note not in unchecked:
+            unchecked.append(note)
+    if "allOf" in schema:
+        result["allOf"] = [portable_schema(branch, unchecked, path) for branch in schema["allOf"]]
     if "properties" in schema:
         result["properties"] = {
-            name: portable_schema(value) for name, value in schema["properties"].items()
+            name: portable_schema(value, unchecked, f"{path}/{name}")
+            for name, value in schema["properties"].items()
         }
     return result
 
@@ -90,7 +113,8 @@ def approve(original, endpoint, review, revision):
         schema = content.get(media, {}).get("schema")
         if schema is None or (media != "application/json" and not (media or "").endswith("+json")):
             raise ValueError("Response đã chọn không có schema JSON để kiểm")
-        schema = portable_schema(schema)
+        unchecked = []
+        schema = portable_schema(schema, unchecked)
         try:
             Draft7Validator.check_schema(schema)
         except SchemaError as exc:
@@ -101,6 +125,7 @@ def approve(original, endpoint, review, revision):
                 kind="schema",
                 expected=schema,
                 source=f"{endpoint.provenance}/responses/{response_key}/content/{media.replace('/', '~1')}/schema",
+                unchecked=unchecked,
             )
         )
     return CaseVersion(

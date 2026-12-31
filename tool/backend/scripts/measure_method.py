@@ -11,6 +11,7 @@ describes capability limits; it is not an official score.
 import argparse
 import json
 import re
+import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 from types import SimpleNamespace
@@ -70,7 +71,36 @@ def as_trace(endpoint, request):
     }
 
 
-def reached(targets, requests, obligations, definitions):
+def seeded_records():
+    """Every record QAirline's own seed builder produces, IDs included. Needs Node.js."""
+    script = (
+        "const {buildSeedData} = require('./backend/seed/build-seed');"
+        "console.log(JSON.stringify(buildSeedData(require('./seed/data.json'))));"
+    )
+    return subprocess.run(
+        ["node", "-e", script],
+        cwd=REPO / "QAirline",
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=30,
+    ).stdout
+
+
+def absent_resources(case, seed_text):
+    """Fields holding a literal ID that the seeded records do not contain.
+
+    Decided from the seed builder, not from the generator's label. A `{{variable}}` is bound to
+    an existing fixture, so it never counts as absent.
+    """
+    if case["selector"].get("mutation") != "unknown_resource":
+        return {}
+    location, field = case["selector"]["location"], case["selector"]["field"]
+    value = str(case["request"][location][field])
+    return {f"{location}.{field}": not value.startswith("{{") and value not in seed_text}
+
+
+def reached(targets, requests, obligations, definitions, absent):
     """Upper bound: every fixture exists, references are valid and snapshots are recorded."""
     found = defaultdict(list)
     for endpoint, target in targets:
@@ -88,7 +118,8 @@ def reached(targets, requests, obligations, definitions):
             } or {"any": 1}
             facts = {
                 "fixtures": FIXTURES,
-                "references_valid": True,
+                "references_valid": not absent[target.target_id],
+                "resource_absent": absent[target.target_id],
                 "state_before": state,
                 "state_after": dict(state),
             }
@@ -232,7 +263,9 @@ def main():
     targets = ordered_targets(endpoints, args.seeds[0], "breadth")
     cases = [build_case(e, t) for e, t in targets]
     requests = concrete_requests(targets)
-    found = reached(targets, requests, obligations, definitions)
+    seed_text = seeded_records()
+    absent = {case["case_id"]: absent_resources(case, seed_text) for case in cases}
+    found = reached(targets, requests, obligations, definitions, absent)
 
     groups = defaultdict(lambda: {"total": 0, "reached": 0, "judgeable": 0})
     for item in obligations:
@@ -291,6 +324,7 @@ def main():
                             requests,
                             obligations,
                             definitions,
+                            absent,
                         )
                     )
                     for seed in args.seeds

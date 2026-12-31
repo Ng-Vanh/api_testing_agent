@@ -6,11 +6,13 @@ import hashlib
 from app.contracts import AbstractTestCase, ExecutionPlan, PlanStep, TestObjective
 from app.engine.coverage.targets import body_schema, fields_for
 from app.engine.execution.resource_registry import ResourceRegistry
+from app.engine.spec.merge import merge_all_of
 
 
 def example_value(schema, name="", depth=0):
     if depth > 12 or "$ref" in schema:
         raise ValueError("Recursive or unresolved input schema requires a request template")
+    schema = merge_all_of(schema)
     if schema.get("enum"):
         return copy.deepcopy(schema["enum"][0])
     if name.lower().endswith(("id", "ids")) or schema.get("pattern") == "^[0-9a-fA-F]{24}$":

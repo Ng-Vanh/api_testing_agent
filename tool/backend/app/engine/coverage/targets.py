@@ -1,6 +1,8 @@
 import hashlib
+import re
 
 from app.contracts import CoverageTarget
+from app.engine.spec.merge import merged_or_original
 
 
 def fields_for(endpoint):
@@ -11,12 +13,13 @@ def fields_for(endpoint):
                 (
                     parameter["in"],
                     parameter["name"],
-                    parameter.get("schema", {}),
+                    merged_or_original(parameter.get("schema", {})),
                     parameter.get("required", False),
                 )
             )
-    schema = body_schema(endpoint)
+    schema = merged_or_original(body_schema(endpoint))
     for key, value in schema.get("properties", {}).items():
+        value = merged_or_original(value)
         if not value.get("readOnly"):
             fields.append(("body", key, value, key in schema.get("required", [])))
     return fields
@@ -43,7 +46,26 @@ def make_target(operation_id, dimension, intent="valid", selector=None, *, selec
     )
 
 
-def targets_for(endpoints, scenarios=()):
+OBJECT_ID = "^[0-9a-fA-F]{24}$"
+
+
+def names_resource(location, field, schema):
+    """Whether a value selects an existing resource, judged from the contract alone.
+
+    A closed value set (enum/const) cannot be given a value that is both valid and absent.
+    A body's own `id` belongs to the resource being written, so it is not a reference.
+    """
+    if schema.get("type") not in ("string", "integer") or {"enum", "const"} & schema.keys():
+        return False
+    if location == "path":
+        return True
+    return location == "body" and (
+        bool(re.search(r".(?:ID|Id|_id)$", field)) or schema.get("pattern") == OBJECT_ID
+    )
+
+
+def targets_for(endpoints, scenarios=(), *, unknown_resources=False):
+    """`unknown_resources` stays off for the M4 research flow so its numbers stay comparable."""
     result = []
     for endpoint in endpoints:
         op = endpoint.operation_id
@@ -55,6 +77,10 @@ def targets_for(endpoints, scenarios=()):
             result.append(make_target(op, "parameter", selector=base, selectable=False))
             if required and location != "path":
                 result.append(make_target(op, "intent", "invalid", {**base, "mutation": "missing"}))
+            if unknown_resources and names_resource(location, field, schema):
+                result.append(
+                    make_target(op, "intent", "invalid", {**base, "mutation": "unknown_resource"})
+                )
             if schema.get("type") and location == "body":
                 result.append(make_target(op, "intent", "invalid", {**base, "mutation": "type"}))
             if schema.get("enum"):

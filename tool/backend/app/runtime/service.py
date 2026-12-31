@@ -285,6 +285,12 @@ class Runner:
             missing = case["variables"].keys() - values.keys()
             if missing:
                 return {**result, "reason": "Thiếu giá trị cho biến " + ", ".join(sorted(missing))}
+            if (
+                target.selector.get("mutation") == "unknown_resource"
+                and case["request"][target.selector["location"]][target.selector["field"]]
+                in profile.fixtures.values()
+            ):
+                raise ValueError("ID dùng cho ca không tồn tại lại có trong fixture của môi trường")
             request = bind_inputs(case, values)
             original, _ = build_base(endpoint, target)
             if not quality(endpoint, target, request, original)["valid"]:

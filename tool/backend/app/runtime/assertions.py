@@ -3,8 +3,20 @@
 import json
 
 from jsonschema import Draft7Validator
+from jsonschema.exceptions import ValidationError
+from jsonschema.validators import extend
 
 from app.contracts import Oracle, ValidationResult
+from app.generation.patterns import runner_pattern
+
+
+def _pattern(_validator, pattern, instance, _schema):
+    if isinstance(instance, str) and not runner_pattern(pattern).search(instance):
+        yield ValidationError("Value does not match the documented pattern")
+
+
+# Approved schemas contain only patterns accepted by check_pattern.
+ResponseValidator = extend(Draft7Validator, {"pattern": _pattern})
 
 
 def evaluate_assertions(version, trace):
@@ -41,7 +53,7 @@ def evaluate_assertions(version, trace):
                 body = json.loads(response["body"])
                 actual = [
                     {"path": list(error.path), "keyword": error.validator}
-                    for error in Draft7Validator(expected).iter_errors(body)
+                    for error in ResponseValidator(expected).iter_errors(body)
                 ]
                 passed = not actual
             except (ValueError, TypeError, RecursionError):

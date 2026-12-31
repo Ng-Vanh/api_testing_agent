@@ -27,7 +27,9 @@ Mở http://127.0.0.1:5173. Upload spec, chọn operation, loại ca và số ca
 
 Kết quả feasibility gồm `SAT` khi có mẫu qua kiểm intent, `UNSAT` khi chứng minh được không có giá trị trong miền hỗ trợ, `UNKNOWN` khi chưa tìm được mẫu, và `UNSUPPORTED` cho dạng ngoài phạm vi. Ca `SAT` vẫn có thể `needs_input` nếu kiểm intent mới dùng dữ liệu mẫu. Dùng `POST /api/generations/{id}/cases/{case_id}/validate-inputs` với JSON tên biến và giá trị có kiểu để kiểm lại request sau khi điền dữ liệu. Ví dụ body `{"resourceId": 5}` cho biến số nguyên. Route này kiểm nội bộ và trả kết quả intent.
 
-Trong chi tiết ca đã xác minh, mở **Duyệt expected**, điền HTTP status, người duyệt và căn cứ, rồi bấm **Xác nhận expected**. Có thể chọn content type và response schema phù hợp từ spec. Export Collection sau khi duyệt để nhận assertion của revision mới nhất. Ca chưa duyệt vẫn có thể tải về dưới dạng request. Phạm vi kiểm JSON schema ở P2 gồm kiểu, trường bắt buộc, enum/const, cận số và độ dài, properties, items và additionalProperties cơ bản.
+Trong chi tiết ca đã xác minh, mở **Duyệt expected**, điền HTTP status, người duyệt và căn cứ, rồi bấm **Xác nhận expected**. Có thể chọn content type và response schema phù hợp từ spec. Export Collection sau khi duyệt để nhận assertion của revision mới nhất. Ca chưa duyệt vẫn có thể tải về dưới dạng request. Phạm vi kiểm JSON schema ở P2 gồm kiểu, trường bắt buộc, enum/const, cận số và độ dài, properties, items, additionalProperties cơ bản, `allOf` và `pattern` thuộc phần cú pháp Python và JavaScript hiểu giống nhau. `format` không được kiểm; phiên bản duyệt ghi rõ những format bị bỏ qua.
+
+Tool cũng sinh ca **ID không tồn tại** cho tham số path và ID tham chiếu trong body. ID này đúng định dạng nhưng tool không chứng minh được nó vắng mặt, nên hãy xác nhận theo mục điều kiện trước của ca. Mọi ID tham chiếu khác là biến cần điền, kể cả khi spec có ví dụ.
 
 Để chạy ngay trên UI và lưu actual response cùng verdict, xem [hướng dẫn runtime V2](runtime-v2.md).
 

@@ -60,6 +60,9 @@ export default function CaseReview({ generationId, testCase, onApproved }) {
               {assertion.kind} ·{" "}
               {assertion.kind === "schema" ? "JSON Schema" : assertion.expected}
               <small> ({assertion.source})</small>
+              {!!assertion.unchecked?.length && (
+                <p className="field-hint">Không kiểm: {assertion.unchecked.join("; ")}</p>
+              )}
             </li>
           ))}
         </ul>
