@@ -197,6 +197,10 @@ class IsolatedQAirline:
                     f"apitesting.environment={self.identifier}",
                     "-p",
                     "127.0.0.1::27017",
+                    # Each reset leaves files open until a checkpoint; at the default of 1024
+                    # mongod aborts after about 65 resets. 64000 is MongoDB's own advice.
+                    "--ulimit",
+                    "nofile=64000:64000",
                     "mongo:7",
                 ],
                 check=True,

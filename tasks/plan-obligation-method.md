@@ -1,6 +1,6 @@
 # Plan triển khai phương pháp dựa trên nghĩa vụ kiểm thử
 
-Ngày 2026-12-30. Nhánh `dev/vanh-obligation-method`, tách từ `docs/method-evaluation-metrics`. Trạng thái: **xong giai đoạn 0–4, đã đạt mốc A** ngày 2026-12-31 ([mốc so sánh](evidence/obligation-baseline.md), nghiệm thu [giai đoạn 1](evidence/obligation-p1.md), [giai đoạn 2](evidence/obligation-p2.md), [giai đoạn 3](evidence/obligation-p3.md) và [giai đoạn 4](evidence/obligation-p4.md)); tiếp theo là giai đoạn 5.
+Ngày 2026-12-30. Nhánh `dev/vanh-obligation-method`, tách từ `docs/method-evaluation-metrics`. Trạng thái: **xong giai đoạn 0–5, đã đạt mốc A và B** ngày 2026-12-31 ([mốc so sánh](evidence/obligation-baseline.md), nghiệm thu [giai đoạn 1](evidence/obligation-p1.md), [giai đoạn 2](evidence/obligation-p2.md), [giai đoạn 3](evidence/obligation-p3.md), [giai đoạn 4](evidence/obligation-p4.md) và [giai đoạn 5](evidence/obligation-p5.md)); tiếp theo là giai đoạn 6.
 
 Cơ sở là [phương pháp đề xuất](../docs/research/07-research-gap-and-proposed-method.md) và [bộ metric](../docs/research/06-method-evaluation-and-metrics.md). Plan này thực hiện P4 và P5 trong [checklist V2](todo-api-testing-v2.md) theo hướng mới.
 

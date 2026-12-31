@@ -17,7 +17,8 @@ class Product(ProductInput):
     number: int
 
 
-def create_app():
+def create_app(*, keep_deleted=False):
+    """`keep_deleted` seeds one defect: a delete that reports success and removes nothing."""
     app = FastAPI(title="Independent Catalog API", version="1.0.0")
     products = {}
     serial = 0
@@ -56,10 +57,13 @@ def create_app():
         responses={404: {"description": "Product does not exist"}},
     )
     def remove_product(number: int):
-        if products.pop(number, None) is None:
+        if number not in products:
             raise HTTPException(404, "Product does not exist")
+        if not keep_deleted:
+            del products[number]
 
     return app
 
 
 app = create_app()
+faulty = create_app(keep_deleted=True)

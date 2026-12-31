@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { api } from "./api/client";
 import EnvironmentProfiles from "./components/EnvironmentProfiles";
 import GenerationWorkspace from "./components/GenerationWorkspace";
+import ObligationWorkspace from "./components/ObligationWorkspace";
+import SpecPicker from "./components/SpecPicker";
 
 const post = (body) => ({ method: "POST", body: JSON.stringify(body) });
 
@@ -25,6 +27,9 @@ export default function App() {
     new URLSearchParams(location.search).get("generation") || "",
   );
   const [result, setResult] = useState(null);
+  const [view, setView] = useState(
+    new URLSearchParams(location.search).has("obligations") ? "obligations" : "cases",
+  );
   const [manageProfiles, setManageProfiles] = useState(false);
   const [profileRevision, setProfileRevision] = useState(0);
   const options = {
@@ -101,11 +106,31 @@ export default function App() {
       setBusy(false);
     }
   }
+  function show(next) {
+    setView(next);
+    history.replaceState({}, "", next === "obligations"
+      ? "?obligations"
+      : id ? "?generation=" + encodeURIComponent(id) : location.pathname);
+  }
+  const picker = (
+    <SpecPicker specs={specs} spec={spec} disabled={busy} act={act} onChoose={setSpec}
+      onUploaded={(added) => {
+        setSpecs((old) => [added, ...old.filter((item) => item.id !== added.id)]);
+        setSpec(added.id);
+      }}
+    />
+  );
   return (
     <main>
       <header className="page-header">
         <div>
-          <h1>Sinh testcase từ OpenAPI</h1>
+          <h1>{view === "cases" ? "Sinh testcase từ OpenAPI" : "Nghĩa vụ kiểm thử"}</h1>
+          <nav className="actions" aria-label="Chế độ kiểm thử">
+            <button type="button" aria-current={view === "cases" ? "page" : undefined}
+              onClick={() => show("cases")}>Testcase một request</button>
+            <button type="button" aria-current={view === "obligations" ? "page" : undefined}
+              onClick={() => show("obligations")}>Nghĩa vụ nhiều bước</button>
+          </nav>
         </div>
         <div className="actions header-actions">
           <span>Worker {worker ? "đang hoạt động" : "chưa sẵn sàng"}</span>
@@ -117,7 +142,11 @@ export default function App() {
           {error}
         </p>
       )}
-      <div className="workspace">
+      {view === "obligations" && (
+        <ObligationWorkspace spec={spec} picker={picker} model={model}
+          profileRevision={profileRevision} onManage={() => setManageProfiles(true)} />
+      )}
+      {view === "cases" && <div className="workspace">
         <aside>
           <form
             className="panel run-form"
@@ -128,38 +157,7 @@ export default function App() {
               );
             }}
           >
-            <label htmlFor="upload">Tải OpenAPI JSON hoặc YAML</label>
-            <input
-              id="upload"
-              type="file"
-              accept=".json,.yaml,.yml"
-              disabled={busy}
-              onChange={(e) => {
-                const file = e.target.files[0];
-                if (file)
-                  act(async () => {
-                    const s = await api(
-                      "/specs",
-                      post({ name: file.name, content: await file.text() }),
-                    );
-                    setSpecs((old) => [s, ...old.filter((x) => x.id !== s.id)]);
-                    setSpec(s.id);
-                  });
-              }}
-            />
-            <label htmlFor="spec">Đặc tả</label>
-            <select
-              id="spec"
-              value={spec}
-              onChange={(e) => setSpec(e.target.value)}
-            >
-              {!specs.length && <option>Chưa có đặc tả</option>}
-              {specs.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
+            {picker}
             <label htmlFor="op">Phạm vi</label>
             <select
               id="op"
@@ -289,7 +287,7 @@ export default function App() {
             <p>{id ? "Đang tải lượt sinh…" : "Chọn một lượt sinh hoặc tải đặc tả để bắt đầu."}</p>
           </section>
         )}
-      </div>
+      </div>}
       {manageProfiles && (
         <EnvironmentProfiles onClose={() => setManageProfiles(false)}
           onSaved={() => setProfileRevision((revision) => revision + 1)} />

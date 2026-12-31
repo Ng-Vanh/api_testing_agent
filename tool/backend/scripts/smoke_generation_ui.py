@@ -25,19 +25,24 @@ def main():
             sock.bind(("127.0.0.1", 0))
             target_port = sock.getsockname()[1]
         target = f"http://127.0.0.1:{target_port}"
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            faulty_port = sock.getsockname()[1]
+        faulty = f"http://127.0.0.1:{faulty_port}"
         profiles = Path(directory) / "generation/environments"
         profiles.mkdir(parents=True)
-        (profiles / "catalog-fixture.json").write_text(
-            json.dumps(
-                {
-                    "base_url": target,
-                    "allowed_origins": [target],
-                    "allowed_ips": ["127.0.0.1"],
-                    "probe_path": "/health",
-                    "allow_writes": True,
-                }
+        for name, origin in (("catalog-fixture", target), ("faulty-catalog", faulty)):
+            (profiles / f"{name}.json").write_text(
+                json.dumps(
+                    {
+                        "base_url": origin,
+                        "allowed_origins": [origin],
+                        "allowed_ips": ["127.0.0.1"],
+                        "probe_path": "/health",
+                        "allow_writes": True,
+                    }
+                )
             )
-        )
         env = {
             **os.environ,
             "APITEST_DATA_DIR": directory,
@@ -60,6 +65,14 @@ def main():
                 "--port",
                 str(target_port),
             ],
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "fixtures.catalog_api:faulty",
+                "--port",
+                str(faulty_port),
+            ],
         ):
             proc = subprocess.Popen(cmd, env=env)
             cleanup.callback(proc.wait)
@@ -69,13 +82,14 @@ def main():
                 if (
                     httpx.get(url + "/health").json()["worker"]["active"]
                     and httpx.get(target + "/health").is_success
+                    and httpx.get(faulty + "/health").is_success
                 ):
                     break
             except httpx.ConnectError:
                 pass
             time.sleep(0.1)
         subprocess.run(
-            ["npm", "run", "test:e2e", "--", "generation.spec.js"],
+            ["npm", "run", "test:e2e", "--", "generation.spec.js", "obligations.spec.js"],
             cwd=frontend,
             env=env,
             check=True,

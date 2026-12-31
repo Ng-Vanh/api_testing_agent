@@ -5,6 +5,23 @@ import json
 from app.engine.reporting import read_report
 
 
+def reset_function(directory, profile):
+    """A callable that restores the seeded state, or None when the target cannot be reset.
+
+    Only environments this tool created itself qualify; the adapter verifies ownership again.
+    """
+    identifier = profile.environment_id or ""
+    if not profile.reset_available or not identifier.startswith("qairline-"):
+        return None
+    from app.adapters.qairline.environment import reset
+
+    manifest = directory / "environments" / f"{identifier}.json"
+    if not manifest.is_file():
+        return None
+    clock = json.loads(manifest.read_text(encoding="utf-8"))["seed"]["clock"]
+    return lambda: reset(directory, identifier, clock)
+
+
 def prepare_reset(manager, run_id, profile, payload):
     if not payload["suite"].get("reset_before_run"):
         return None

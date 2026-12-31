@@ -157,7 +157,7 @@ def test_catalog_runs_every_derived_obligation(tmp_path):
 
 
 def test_a_correct_shop_has_no_conflict(tmp_path):
-    results = trial(shop(), tmp_path, {"warehouse_id": "w1"})
+    results = trial(shop(), tmp_path, {"warehouse.id": "w1"})
     assert {r.outcome for r in results.values()} == {"consistent"}, results
     kinds = {key.split("-orders")[0] for key in results}
     assert len(kinds) > 3
@@ -172,7 +172,7 @@ def test_a_correct_shop_has_no_conflict(tmp_path):
     ],
 )
 def test_each_shop_fault_is_found_by_the_matching_template(tmp_path, fault, expected):
-    found = conflicts(trial(shop(fault), tmp_path, {"warehouse_id": "w1"}))
+    found = conflicts(trial(shop(fault), tmp_path, {"warehouse.id": "w1"}))
     assert found
     assert all(key.endswith(expected) for key in found), found
 

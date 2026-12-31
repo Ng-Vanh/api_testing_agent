@@ -4,6 +4,7 @@ import CaseExecution from "./CaseExecution";
 import CaseExport from "./CaseExport";
 import CaseReport from "./CaseReport";
 import CaseReview from "./CaseReview";
+import WorkflowTabs from "./WorkflowTabs";
 import { Badge } from "./Badge";
 
 const tabs = [
@@ -24,11 +25,10 @@ function CaseSearch({ filter, setFilter }) {
 
 export default function GenerationWorkspace({ result, onCancel, profileRevision, onManage }) {
   const [tab, setTab] = useState("cases");
-  const [focusedTab, setFocusedTab] = useState(null);
   const [selected, setSelected] = useState([]);
   const [filter, setFilter] = useState("");
   const [reviews, setReviews] = useState({});
-  const tablist = useRef(null);
+  const control = useRef(null);
   const running = ["queued", "running"].includes(result.status);
   const completed = result.status === "completed";
   const run = useCaseRuns(completed ? result.id : null, selected, tab === "report", profileRevision);
@@ -47,28 +47,7 @@ export default function GenerationWorkspace({ result, onCancel, profileRevision,
       .join(" ").toLowerCase().includes(query)
   ));
 
-  function focusTab(id) {
-    tablist.current?.querySelector(`#workflow-tab-${id}`)?.focus();
-  }
-
-  function goTo(id) {
-    setTab(id);
-    focusTab(id);
-  }
-
-  function handleTabKeys(event, index) {
-    const destinations = {
-      ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    };
-    const next = destinations[event.key];
-    if (typeof next === "number") {
-      event.preventDefault();
-      focusTab(tabs[next][0]);
-    }
-  }
+  const goTo = (id) => control.current.goTo(id);
 
   function toggleCase(id) {
     setSelected((previous) => previous.includes(id)
@@ -167,27 +146,8 @@ export default function GenerationWorkspace({ result, onCancel, profileRevision,
         {running && <button type="button" onClick={onCancel}>Hủy</button>}
       </div>
       {result.error && <p role="alert" className="error">{result.error}</p>}
-      <div className="workflow-tabs" role="tablist" aria-label="Quy trình kiểm thử" ref={tablist}
-        onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusedTab(null); }}
-      >
-        {tabs.map(([id, label], index) => (
-          <button key={id} type="button" id={`workflow-tab-${id}`} role="tab"
-            aria-selected={tab === id} aria-controls={`workflow-panel-${id}`}
-            tabIndex={(focusedTab ?? tab) === id ? 0 : -1}
-            onFocus={() => setFocusedTab(id)} onClick={() => setTab(id)}
-            onKeyDown={(event) => handleTabKeys(event, index)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      {tabs.map(([id]) => (
-        <section key={id} id={`workflow-panel-${id}`} role="tabpanel" tabIndex={0}
-          aria-labelledby={`workflow-tab-${id}`} hidden={tab !== id}
-        >
-          {panels[id]}
-        </section>
-      ))}
+      <WorkflowTabs tabs={tabs} tab={tab} setTab={setTab} label="Quy trình kiểm thử"
+        panels={panels} control={control} />
     </section>
   );
 }

@@ -1,6 +1,6 @@
 # Nghĩa vụ kiểm thử
 
-Một nghĩa vụ là một hành vi cần đúng, gồm chuỗi request, các phép kiểm và mức bằng chứng. Mã nằm trong `tool/backend/app/obligations`. Hiện phần này là thư viện: chưa có API, giao diện hay nơi lưu (giai đoạn 5 trong [plan](../../tasks/plan-obligation-method.md)).
+Một nghĩa vụ là một hành vi cần đúng, gồm chuỗi request, các phép kiểm và mức bằng chứng. Mã nằm trong `tool/backend/app/obligations`, giao diện ở mục **Nghĩa vụ nhiều bước**, API dưới `/api/obligations`.
 
 | Module | Việc |
 |---|---|
@@ -10,6 +10,31 @@ Một nghĩa vụ là một hành vi cần đúng, gồm chuỗi request, các p
 | `trial.py` | Cổng 2: chạy chuỗi request trên môi trường test |
 | `templates.py` | Luật sinh nghĩa vụ nhiều bước từ OpenAPI, không gọi LLM |
 | `propose.py` | LLM đề xuất quy tắc nghiệp vụ, mỗi nhóm tài nguyên một lời gọi |
+| `triage.py` | Gom nhóm và xếp thứ tự câu hỏi cho người duyệt |
+| `store.py`, `service.py`, `api.py` | Lưu trữ, luồng công việc và endpoint |
+
+## Dùng trên giao diện
+
+Khởi động API, worker và UI theo [README](../README.md), rồi mở **Nghĩa vụ nhiều bước**.
+
+1. **Đề xuất:** chọn đặc tả, đánh dấu dùng LLM nếu muốn, bấm **Tạo bộ nghĩa vụ**. Khi dùng LLM, nội dung đặc tả được gửi tới model đã cấu hình.
+2. **Chạy thử:** chọn môi trường test cho phép ghi, điền ID của dữ liệu có sẵn (ví dụ `user.id`), bấm **Chạy thử**. Bước này tạo, sửa và xóa dữ liệu.
+3. **Duyệt:** trả lời lần lượt từng nhóm. Mâu thuẫn hiện trước. Mỗi câu trả lời cần tên người duyệt và lý do.
+4. **Hồi quy:** bấm **Chạy chính thức**. Chỉ nghĩa vụ đã chấp nhận mới có `PASS` hoặc `FAIL`. **Chạy hồi quy** giữ nguyên bộ nghĩa vụ và quyết định của lượt gốc.
+
+| Quyết định | Khi nào chọn | Có vào test hồi quy không |
+|---|---|---|
+| Quy tắc đúng, dùng làm test | Quy tắc đúng, kể cả khi API đang làm trái | Có. Nếu API sai, lượt chạy sẽ `FAIL` |
+| Quy tắc sai hoặc không cần | Đề xuất hiểu sai hệ thống | Không |
+| Spec thiếu hoặc sai | API đúng, tài liệu cần sửa | Không |
+| Dữ liệu thử sai | Dữ liệu mẫu không phù hợp | Không |
+| Để sau | Chưa đủ căn cứ | Không, câu hỏi vẫn còn trong danh sách |
+
+Thứ tự hỏi: mâu thuẫn `explicit`, mâu thuẫn `hypothesis`, mâu thuẫn `structural`, phù hợp có kiểm nội dung, phù hợp chỉ kiểm mã trạng thái. Hai nghĩa vụ chỉ vào chung nhóm khi trái với API theo cùng một cách; còn nghi ngờ thì tách. Thời gian duyệt chỉ tính khi câu hỏi đang mở và tab đang hiện.
+
+Hai người cùng sửa một quyết định thì người lưu sau nhận lỗi 409 và phải tải lại. Lịch sử quyết định được giữ đủ.
+
+**Đặt lại dữ liệu:** với QAirline cô lập do tool tạo (`python -m app.adapters.qairline.environment serve`), chép `tool/data/profiles/<id>.json` vào `tool/data/generation/environments/<tên>.json`. Tool sẽ đặt lại dữ liệu và chạy mỗi nghĩa vụ hai lần. Môi trường khác chỉ chạy một lần.
 
 ## Ví dụ
 
@@ -55,7 +80,7 @@ Một nghĩa vụ là một hành vi cần đúng, gồm chuỗi request, các p
 | Tạo → xóa → đọc, liệt kê | Đọc lại trả 404 hoặc 410, danh sách không còn mục đó |
 | Chụp → request sai → chụp lại | Request bị từ chối, danh sách và tài nguyên liên quan không đổi |
 
-Các ID tham chiếu lấy từ fixture trùng tên trường, ví dụ `userID`; phần tử của mảng `passengerIDs` lấy từ `passengerIDsItem`. Chuỗi tự do luôn được sinh mới, kể cả khi spec có ví dụ, vì ví dụ thường là bản ghi đã tồn tại.
+Các ID tham chiếu lấy từ fixture đặt tên theo tài nguyên, giống đề xuất của LLM: `user.id`, hoặc `airport.id` và `airport2.id` khi một request cần hai sân bay. Trường không rõ thuộc tài nguyên nào thì giữ nguyên tên trường. Chuỗi tự do luôn được sinh mới, kể cả khi spec có ví dụ, vì ví dụ thường là bản ghi đã tồn tại.
 
 ## LLM đề xuất
 

@@ -1,0 +1,15 @@
+{
+ "note": "The 29 pilot conflicts as grouped by hand in report 07, section 5.1. Not independently reviewed.",
+ "groups": {
+  "password hash exposed": ["1:user-create-no-password", "1:user-get-no-password", "2:user-no-password-in-responses", "3:user-password-not-exposed", "3:user-list-no-password"],
+  "booking for an unknown user": ["1:booking-unknown-user", "2:booking-unknown-user", "3:booking-unknown-user"],
+  "flight with an unknown airport or aircraft": ["1:flight-unknown-airport", "2:flight-unknown-airport", "3:flight-unknown-departure", "3:flight-unknown-aircraft"],
+  "negative fare accepted": ["1:flight-negative-fare", "2:flight-negative-price"],
+  "invalid content type": ["3:content-invalid-type"],
+  "duplicate flight code": ["1:flight-code-unique", "2:flight-code-unique", "3:flight-duplicate-code"],
+  "same departure and arrival airport": ["1:flight-same-airports", "2:flight-same-airports", "3:flight-same-airports"],
+  "airport in use deleted": ["1:airport-delete-referenced", "3:airport-delete-in-use"],
+  "booking read back expanded": ["1:booking-persisted", "2:booking-read-back", "3:booking-create-read"],
+  "aircraft type without records": ["1:aircraft-type-filter", "2:aircraft-by-type", "3:aircraft-type-filter"]
+ }
+}

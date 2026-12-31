@@ -151,3 +151,18 @@ a { color: #126258; text-underline-offset: 3px; }
 .execution-url { margin: 8px 0; }
 .execution-request summary { cursor: pointer; margin-top: 8px; font-size: .85rem; }
 .execution-request label:last-child { margin-bottom: 0; }
+
+nav button[aria-current=page] { color: var(--accent); border-color: var(--accent); background: #eff5f4; }
+.obligation-group { border: 1px solid var(--border); border-radius: 6px; margin-top: 12px; }
+.obligation-group > h4 { margin: 0; }
+.obligation-group > h4 > button { width: 100%; border: 0; text-align: left; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.obligation-group .group-body { padding: 0 16px 16px; }
+.obligation-member { border-top: 1px solid var(--border); padding: 12px 0; }
+.obligation-member blockquote { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--border); color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.obligation-member td { overflow-wrap: anywhere; }
+.decision-form { border-top: 1px solid var(--border); padding-top: 4px; }
+.decision-form textarea, .workflow input[type=text] { display: block; width: 100%; margin-top: 8px; border: 1px solid #a5b7c2; border-radius: 6px; padding: 8px; color: inherit; background: var(--surface); font: inherit; }
+.decision-form .choices label, .group-select { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-weight: 400; }
+.badge.conflict { color: #942f29; background: #fbe8e6; }
+.badge.consistent, .badge.accepted { color: #135a3b; background: #e1f2e9; }
+.fixture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }

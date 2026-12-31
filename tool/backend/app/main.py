@@ -19,6 +19,8 @@ from app.generation.core import Options
 from app.generation.export import collection, csv_text
 from app.generation.review import ReviewInput
 from app.generation.store import Library
+from app.obligations.api import routes as obligation_routes
+from app.obligations.service import ObligationService
 from app.runtime.api import routes
 from app.runtime.service import Runner
 
@@ -44,7 +46,9 @@ def create_app(manager=None, *, directory=None):
         + os.getenv("APITEST_UI_ORIGIN", "").split(","),
     )
 
-    app.include_router(routes(Runner(library)))
+    runner = Runner(library)
+    app.include_router(routes(runner))
+    app.include_router(obligation_routes(ObligationService(library, runner)))
 
     @app.exception_handler(KeyError)
     async def missing(request, exc):

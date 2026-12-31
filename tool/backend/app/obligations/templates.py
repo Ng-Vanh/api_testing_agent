@@ -76,18 +76,19 @@ def free_text(schema):
 class Body:
     """A valid request body in which references, secrets and unique text are placeholders."""
 
-    def __init__(self, endpoint, target=None):
+    def __init__(self, endpoint, target=None, *, alias=dict):
         self.endpoint = endpoint
         target = target or make_target(endpoint.operation_id, "intent")
         self.witness, self.variables = build_base(endpoint, target)
         self.moments = 0
+        self.names = alias(self.variables)  # Field name to fixture name.
 
     def template(self, value, schema, name=""):
         schema = plain(schema)
         if name in self.variables and not isinstance(value, (dict, list)):
             if secret_name(name):
                 return {"generate": "password"} if name.lower() == "password" else value
-            return {"fixture": name}
+            return {"fixture": self.names.get(name, name)}
         if isinstance(value, dict):
             properties = schema.get("properties") or {}
             filled = {k: self.template(v, properties.get(k, {}), k) for k, v in value.items()}
@@ -118,7 +119,7 @@ class Body:
         for section in ("path", "query"):
             for name in request.get(section, {}):
                 if name in self.variables:
-                    request[section][name] = {"fixture": name}
+                    request[section][name] = {"fixture": self.names.get(name, name)}
         section, name = keep
         if name in original.get(section, {}):
             request[section][name] = original[section][name]
@@ -151,6 +152,18 @@ def value_at(value, pointer):
             return None
         value = value[name]
     return value
+
+
+def describe(selector):
+    """The broken condition in words, for the reviewer."""
+    field, mutation = selector["field"], selector["mutation"]
+    phrases = {
+        "missing": f"thiếu {field}",
+        "type": f"{field} sai kiểu dữ liệu",
+        "enum": f"{field} nằm ngoài danh sách cho phép",
+        "unknown_resource": f"{field} không tồn tại",
+    }
+    return phrases.get(mutation) or f"{field} vượt giới hạn {mutation.removeprefix('outside_')}"
 
 
 def step(name, endpoint, role, **request):
@@ -218,8 +231,28 @@ class Deriver:
 
     # Building blocks
 
+    def owner(self, name):
+        """The readable resource an ID field points to, judged by the end of its name."""
+        word = singular(re.sub(r"_?(?:IDs?|Ids?|ids?)$", "", name.removesuffix("Item")) or name)
+        return next(
+            (r for r in self.resources if r.read and r.noun and word.endswith(r.noun)), None
+        )
+
+    def aliases(self, variables):
+        """Name fixtures by resource (`user.id`, `user2.id`), as model proposals do."""
+        names, used = {}, {}
+        for name in variables:
+            owner = self.owner(name)
+            if owner:
+                used[owner.noun] = number = used.get(owner.noun, 0) + 1
+                names[name] = f"{owner.noun}{number if number > 1 else ''}.id"
+        return names
+
+    def body(self, endpoint, target=None):
+        return Body(endpoint, target, alias=self.aliases)
+
     def created(self, resource, role="setup"):
-        request = Body(resource.create).request()
+        request = self.body(resource.create).request()
         return step("create", resource.create, role, **request), request
 
     def item(self, resource, name, endpoint, role, source="create", **request):
@@ -325,7 +358,7 @@ class Deriver:
     def update_read(self, resource):
         make_step, created = self.created(resource)
         name, value = self.changed(resource, created)
-        body = Body(
+        body = self.body(
             resource.update,
             make_target(
                 resource.update.operation_id, "intent", selector={"location": "body", "field": name}
@@ -407,16 +440,8 @@ class Deriver:
             source = value_source(value)
             if name == chosen or not source or source[0] != "fixture":
                 continue
-            word = singular(re.sub(r"_?[iI][dD]$", "", name))
-            owner = next(
-                (
-                    r
-                    for r in self.resources
-                    if r.read and r.noun and word.endswith(r.noun) and not r.gaps
-                ),
-                None,
-            )
-            if owner:
+            owner = self.owner(name)
+            if owner and not owner.gaps:
                 found.append((owner, value))
         return found[:MAX_RELATED]
 
@@ -437,7 +462,7 @@ class Deriver:
             )
 
     def failure(self, resource, endpoint, target, label):
-        body = Body(endpoint, target)
+        body = self.body(endpoint, target)
         concrete = generate_request(endpoint, target, body.witness)
         if not quality(endpoint, target, concrete, body.witness)["valid"]:
             raise UnsupportedConstraint("Không cô lập được điều kiện sai trong request")
@@ -464,7 +489,8 @@ class Deriver:
         ]
         return make(
             f"{slug(endpoint.operation_id)}-unchanged-{slug(label)}"[:100].strip("-"),
-            f"{endpoint.operation_id}: request sai ({label}) phải bị từ chối và không đổi dữ liệu",
+            f"{endpoint.operation_id}: khi {describe(target.selector)}, request phải bị từ chối "
+            "và dữ liệu giữ nguyên",
             endpoint,
             steps,
             checks,

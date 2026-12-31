@@ -56,12 +56,15 @@ class Library:
             db.execute("INSERT OR IGNORE INTO specs VALUES(?,?,?)", (key, name, raw))
         return dict(id=key, name=name, operation_count=len(ops))
 
-    def endpoints(self, key):
+    def content(self, key):
         with self.db() as db:
             row = db.execute("SELECT content FROM specs WHERE id=?", (key,)).fetchone()
         if not row:
             raise KeyError(key)
-        return self.parse(row[0])
+        return row[0]
+
+    def endpoints(self, key):
+        return self.parse(self.content(key))
 
     def touch(self):
         with self.db() as db:
