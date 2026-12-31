@@ -1,6 +1,6 @@
 # Plan triển khai phương pháp dựa trên nghĩa vụ kiểm thử
 
-Ngày 2026-12-30. Nhánh `dev/vanh-obligation-method`, tách từ `docs/method-evaluation-metrics`. Trạng thái: **xong giai đoạn 0–3, đạt mốc A** ngày 2026-12-31 ([mốc so sánh](evidence/obligation-baseline.md), nghiệm thu [giai đoạn 1](evidence/obligation-p1.md), [giai đoạn 2](evidence/obligation-p2.md) và [giai đoạn 3](evidence/obligation-p3.md)); tiếp theo là giai đoạn 4.
+Ngày 2026-12-30. Nhánh `dev/vanh-obligation-method`, tách từ `docs/method-evaluation-metrics`. Trạng thái: **xong giai đoạn 0–4, đã đạt mốc A** ngày 2026-12-31 ([mốc so sánh](evidence/obligation-baseline.md), nghiệm thu [giai đoạn 1](evidence/obligation-p1.md), [giai đoạn 2](evidence/obligation-p2.md), [giai đoạn 3](evidence/obligation-p3.md) và [giai đoạn 4](evidence/obligation-p4.md)); tiếp theo là giai đoạn 5.
 
 Cơ sở là [phương pháp đề xuất](../docs/research/07-research-gap-and-proposed-method.md) và [bộ metric](../docs/research/06-method-evaluation-and-metrics.md). Plan này thực hiện P4 và P5 trong [checklist V2](todo-api-testing-v2.md) theo hướng mới.
 
@@ -183,7 +183,7 @@ Upload file, luồng đăng nhập cần mật khẩu có sẵn, xuất chuỗi 
 
 | Quyết định | Cần trước | Mặc định nếu chưa chọn |
 |---|---|---|
-| Model và ngân sách token cho thực nghiệm | Lượt thử thật ở cuối giai đoạn 4 | Model đang cấu hình trong `tool/backend/.env`, chưa kiểm còn hoạt động không. Nếu không gọi được thì dùng đề xuất đã lưu |
+| Model và ngân sách token cho thực nghiệm | Lượt thử thật ở cuối giai đoạn 4 | `glm-5.3` với `reasoning_effort=low`, đã gọi được ngày 2026-12-31; một lượt QAirline tốn khoảng 61.000 token |
 | Xác nhận phân công đáp án độc lập | Giai đoạn 6 | Minh Thành và Quang Hưng duyệt, Đức An viết lỗi giữ kín, Tiến Thành phân xử, theo [hướng dẫn](../benchmark/qairline/huong-dan-dap-an-doc-lap.md). Thiếu người thì không được kết luận |
 | Dataset ngoài QAirline | Giai đoạn 6 | RESTestBench. Nếu không chạy được thì báo cáo QAirline như một nghiên cứu trường hợp |
 

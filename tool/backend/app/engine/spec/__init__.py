@@ -99,6 +99,8 @@ def analyze(path: Path) -> list[EndpointSpec]:
                     operation_id=op_id,
                     method=method.upper(),
                     path=route,
+                    summary=operation.get("summary") or "",
+                    description=operation.get("description") or "",
                     tags=operation.get("tags", []),
                     parameters=list(params.values()),
                     request_body=operation.get("requestBody"),

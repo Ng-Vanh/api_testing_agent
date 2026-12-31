@@ -27,6 +27,8 @@ class EndpointSpec(Contract):
     operation_id: str
     method: str
     path: str
+    summary: str = ""
+    description: str = ""
     tags: list[str] = Field(default_factory=list)
     parameters: list[dict[str, Any]] = Field(default_factory=list)
     request_body: dict[str, Any] | None = None

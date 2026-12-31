@@ -9,6 +9,7 @@ Một nghĩa vụ là một hành vi cần đúng, gồm chuỗi request, các p
 | `evaluate.py` | Chấm các phép kiểm trên response đã ghi, không gọi mạng |
 | `trial.py` | Cổng 2: chạy chuỗi request trên môi trường test |
 | `templates.py` | Luật sinh nghĩa vụ nhiều bước từ OpenAPI, không gọi LLM |
+| `propose.py` | LLM đề xuất quy tắc nghiệp vụ, mỗi nhóm tài nguyên một lời gọi |
 
 ## Ví dụ
 
@@ -55,6 +56,19 @@ Một nghĩa vụ là một hành vi cần đúng, gồm chuỗi request, các p
 | Chụp → request sai → chụp lại | Request bị từ chối, danh sách và tài nguyên liên quan không đổi |
 
 Các ID tham chiếu lấy từ fixture trùng tên trường, ví dụ `userID`; phần tử của mảng `passengerIDs` lấy từ `passengerIDsItem`. Chuỗi tự do luôn được sinh mới, kể cả khi spec có ví dụ, vì ví dụ thường là bản ghi đã tồn tại.
+
+## LLM đề xuất
+
+`propose(endpoints, document, client=...)` gửi từng nhóm tài nguyên cho model và chỉ giữ đề xuất qua cổng 1.
+
+- **Model thấy gì:** đường dẫn, mô tả, tham số, schema và tên fixture. Không thấy kết quả chạy thử, dữ liệu thật hay đáp án benchmark. Trường tên `password` và các trường nhạy cảm khác bị che.
+- **Giới hạn:** tối đa 8 đề xuất và 4.096 token trả về mỗi lời gọi, ngữ cảnh dưới 24.000 byte. Nhóm lớn được chia nhỏ.
+- **JSON hỏng:** mỗi đề xuất được đọc riêng. Tool tự sửa dấu ngoặc đặt sai, không đổi tên hay giá trị.
+- **Sửa một lần:** đề xuất bị cổng 1 loại được gửi lại kèm lý do, đúng một lần. Kết quả chạy thử không bao giờ được gửi.
+- **Phát lại:** lưu `result.raw`, rồi gọi `propose(..., saved=raw)` để chạy lại mọi cổng mà không cần model.
+- Operation chỉ nhận file bị bỏ qua và liệt kê trong `unsupported`.
+
+Cấu hình trong `tool/backend/.env`. Với model suy luận như `glm-5.3`, `APITEST_LLM_ENABLE_THINKING=false` không có tác dụng; hãy đặt `APITEST_LLM_REASONING_EFFORT=low`, nếu không model có thể dùng hết token để suy luận và không trả kết quả.
 
 ## Kết quả chạy thử
 

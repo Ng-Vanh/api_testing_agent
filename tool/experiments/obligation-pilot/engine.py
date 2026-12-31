@@ -32,6 +32,10 @@ REFERENCES = {
     "departureAirport": "a1" + "1".zfill(22),
     "arrivalAirport": "a1" + "2".zfill(22),
     "aircraft": "a2" + "1".zfill(22),
+    "aircraft2.id": "a2" + "2".zfill(22),
+    "user2.id": "a3" + "3".zfill(22),
+    "booking.id": "a6" + "1".zfill(22),
+    "booking2.id": "a6" + "2".zfill(22),
 }
 WORKERS = int(os.getenv("WORKERS", "6"))
 

@@ -66,22 +66,36 @@ def normal(text):
     return " ".join(unicodedata.normalize("NFC", text).split())
 
 
-def strings(node, depth=0):
+def strings(document, node, visited=frozenset()):
+    """Every string under a node, following each local $ref once."""
     if isinstance(node, str):
         yield node
-    elif isinstance(node, (dict, list)) and depth < 40:
-        for child in node.values() if isinstance(node, dict) else node:
-            yield from strings(child, depth + 1)
+    elif isinstance(node, list):
+        for child in node:
+            yield from strings(document, child, visited)
+    elif isinstance(node, dict):
+        reference = node.get("$ref")
+        if isinstance(reference, str) and reference not in visited:
+            try:
+                target = locate_plain(document, reference)
+            except (KeyError, IndexError, ValueError, TypeError):
+                target = None
+            yield from strings(document, target, visited | {reference})
+        for key, child in node.items():
+            if key != "$ref":
+                yield from strings(document, child, visited)
 
 
-def quoted(node, quote):
+def quoted(document, node, quote):
     """A scalar must be quoted whole; text may be quoted in part when the part is not trivial."""
     quote = normal(quote)
     if isinstance(node, str) and normal(node) == quote:
         return True
     if node is None or isinstance(node, (bool, int, float)):
         return json.dumps(node) == quote
-    return len(quote) >= MIN_QUOTE and any(quote in normal(text) for text in strings(node))
+    return len(quote) >= MIN_QUOTE and any(
+        quote in normal(text) for text in strings(document, node)
+    )
 
 
 def described(schema, path, depth=0):
@@ -173,7 +187,12 @@ def ground(obligation, endpoints, document):
         except (KeyError, IndexError, ValueError, TypeError):
             error("unknown_source", f"Spec không có vị trí {evidence.pointer[:200]}")
         else:
-            if evidence.quote.strip() and not quoted(node, evidence.quote):
+            place = tokens(evidence.pointer)
+            if len(place) == 3 and place[0] == "paths" and isinstance(node, dict):
+                # Parameters shared by a path belong to each of its operations.
+                shared = document["paths"][place[1]].get("parameters", [])
+                node = {"operation": node, "parameters": shared}
+            if evidence.quote.strip() and not quoted(document, node, evidence.quote):
                 error("wrong_quote", "Trích dẫn không khớp nguyên văn tại vị trí đã nêu")
 
     if result.errors:

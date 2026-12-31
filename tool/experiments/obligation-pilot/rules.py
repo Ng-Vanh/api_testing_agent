@@ -23,7 +23,7 @@ def explain(result):
     if not result["runs"]:
         return result["reason"]
     shown = result["runs"][0]
-    return "; ".join(
+    found = "; ".join(
         filter(
             None,
             [
@@ -36,6 +36,7 @@ def explain(result):
             ],
         )
     )
+    return found or result["reason"]
 
 
 def main():

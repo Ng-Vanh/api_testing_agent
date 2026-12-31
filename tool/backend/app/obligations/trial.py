@@ -290,6 +290,8 @@ def conclude(result):
     first = result.runs[0]
     result.outcome = first.outcome
     result.reason = first.reason or result.reason
+    if not result.reason and result.outcome in ("inconclusive", "not_triggered"):
+        result.reason = next(c.reason for c in first.checks if c.outcome == result.outcome)
     if len(result.runs) > 1:
         if result.runs[-1].traces and result.runs[-1].traces[-1]["response"] is None:
             # The second run was cut off by the transport: it neither confirms nor contradicts.

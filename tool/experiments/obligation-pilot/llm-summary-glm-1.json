@@ -1,0 +1,247 @@
+{
+ "note": "Development data only. Conflicts are not independently reviewed.",
+ "gate1": {
+  "received": 76,
+  "passed_first_time": 69,
+  "of_which_brackets_mended": 14,
+  "passed_after_repair": 6,
+  "duplicates": 0,
+  "accepted": 75,
+  "levels": {
+   "structural": 47,
+   "hypothesis": 9,
+   "explicit": 19
+  },
+  "rejected": [
+   {
+    "group": "content",
+    "id": "delete-removes-content",
+    "problems": [
+     "checks.2.not_contains.right: Value error, Unknown expression 'from'"
+    ]
+   }
+  ],
+  "failed_groups": {}
+ },
+ "outcomes": {
+  "consistent": 57,
+  "inconclusive": 2,
+  "conflict": 3,
+  "not_run": 13
+ },
+ "repeat": {
+  "verified": 62,
+  "unverified": 13
+ },
+ "server_errors": [
+  "delete-file-by-id",
+  "delete-nonexistent-file-404",
+  "deleted-file-get-404",
+  "deleted-file-gone-from-list",
+  "deleted-image-404",
+  "get-file-by-filename",
+  "image-served-by-filename"
+ ],
+ "not_consistent": {
+  "create-content-appears-in-list": {
+   "outcome": "conflict",
+   "level": "structural",
+   "why": "exists: expected có trường, actual không có trường"
+  },
+  "create-content-gettable-by-id": {
+   "outcome": "not_run",
+   "level": "structural",
+   "why": "Bước create không trả /_id"
+  },
+  "create-default-isactive": {
+   "outcome": "not_run",
+   "level": "hypothesis",
+   "why": "Bước create không trả /_id"
+  },
+  "create-rejects-duplicate-email": {
+   "outcome": "conflict",
+   "level": "hypothesis",
+   "why": "status: expected 400, actual 201"
+  },
+  "delete-airport-removes-from-list": {
+   "outcome": "inconclusive",
+   "level": "structural",
+   "why": "Bước delete: / không phải danh sách"
+  },
+  "delete-file-by-id": {
+   "outcome": "not_run",
+   "level": "explicit",
+   "why": "Bước chuẩn bị list trả HTTP 500"
+  },
+  "delete-nonexistent-file-404": {
+   "outcome": "not_run",
+   "level": "explicit",
+   "why": "Bước chuẩn bị list trả HTTP 500"
+  },
+  "delete-then-list-excludes": {
+   "outcome": "not_run",
+   "level": "structural",
+   "why": "Bước create không trả /_id"
+  },
+  "deleted-file-get-404": {
+   "outcome": "not_run",
+   "level": "structural",
+   "why": "Bước chuẩn bị list trả HTTP 500"
+  },
+  "deleted-file-gone-from-list": {
+   "outcome": "not_run",
+   "level": "structural",
+   "why": "Bước chuẩn bị list trả HTTP 500"
+  },
+  "deleted-image-404": {
+   "outcome": "not_run",
+   "level": "structural",
+   "why": "Bước chuẩn bị list trả HTTP 500"
+  },
+  "get-file-by-filename": {
+   "outcome": "not_run",
+   "level": "explicit",
+   "why": "Bước chuẩn bị list trả HTTP 500"
+  },
+  "image-served-by-filename": {
+   "outcome": "not_run",
+   "level": "structural",
+   "why": "Bước chuẩn bị list trả HTTP 500"
+  },
+  "list-returns-only-active-by-default": {
+   "outcome": "not_run",
+   "level": "hypothesis",
+   "why": "Bước createActive không trả /_id"
+  },
+  "update-changes-fields-2": {
+   "outcome": "not_run",
+   "level": "structural",
+   "why": "Bước create không trả /_id"
+  },
+  "update-flight-changes-flight-id": {
+   "outcome": "conflict",
+   "level": "structural",
+   "why": "compare: expected eq \"a50000000000000000000006\", actual {\"flightClass\": {\"economy\": {\"price\": 1580000, \"seatsAvailable\": 179}, \"business\": {\"price\": 3350000, \"seatsAvailable\": 40}}, \"_id\": \"a50000000000000000000006\", \"fl"
+  },
+  "update-isactive-toggle": {
+   "outcome": "not_run",
+   "level": "structural",
+   "why": "Bước create không trả /_id"
+  },
+  "update-type-reflected-in-filter": {
+   "outcome": "inconclusive",
+   "level": "structural",
+   "why": "Bước filterOld: / không phải danh sách"
+  }
+ },
+ "faults_detected": 8,
+ "faults": {
+  "booking-price": [
+   "total-price-from-class"
+  ],
+  "cancel-seats": [],
+  "passenger-shape": [
+   "list-returns-passenger-fields"
+  ],
+  "price-ignores-count": [
+   "total-price-from-class"
+  ],
+  "no-seat-hold": [],
+  "accept-count-mismatch": [
+   "passenger-count-mismatch-rejected"
+  ],
+  "accept-bad-times": [
+   "create-arrival-before-departure-rejected"
+  ],
+  "delete-airport-noop": [
+   "delete-twice-second-404",
+   "deleted-airport-404",
+   "update-deleted-airport-404"
+  ],
+  "update-aircraft-lost": [
+   "update-changes-fields"
+  ],
+  "update-booking-stale-price": [
+   "update-class-recomputes-price"
+  ],
+  "user-link-missing": [],
+  "search-wrong-destination": []
+ },
+ "control": {
+  "create-appears-in-list": "consistent",
+  "filter-by-type-only": "consistent",
+  "delete-removes-from-list": "consistent",
+  "update-changes-fields": "consistent",
+  "update-partial-preserves-fields": "consistent",
+  "update-type-reflected-in-filter": "inconclusive",
+  "get-by-id-returns-created-data": "consistent",
+  "list-includes-fixtures": "consistent",
+  "create-airport-appears-in-list": "consistent",
+  "delete-airport-removes-from-list": "inconclusive",
+  "deleted-airport-404": "consistent",
+  "update-airport-persists": "consistent",
+  "update-deleted-airport-404": "consistent",
+  "delete-twice-second-404": "consistent",
+  "create-airport-returns-full-object": "consistent",
+  "update-partial-keeps-other-fields": "consistent",
+  "passenger-count-mismatch-rejected": "consistent",
+  "total-price-from-class": "consistent",
+  "update-class-recomputes-price": "consistent",
+  "update-flight-changes-flight-id": "conflict",
+  "delete-booking-removes-from-user-list": "consistent",
+  "user-bookings-filtered-by-user": "consistent",
+  "create-booking-appears-in-list": "consistent",
+  "passengers-saved-in-booking": "consistent",
+  "create-content-appears-in-list": "conflict",
+  "create-content-gettable-by-id": "not_run",
+  "create-default-isactive": "not_run",
+  "update-changes-fields-2": "not_run",
+  "list-returns-only-active-by-default": "not_run",
+  "delete-then-list-excludes": "not_run",
+  "update-isactive-toggle": "not_run",
+  "get-file-by-filename": "not_run",
+  "delete-file-by-id": "not_run",
+  "deleted-file-get-404": "not_run",
+  "deleted-image-404": "not_run",
+  "image-served-by-filename": "not_run",
+  "deleted-file-gone-from-list": "not_run",
+  "delete-nonexistent-file-404": "not_run",
+  "create-arrival-before-departure-rejected": "consistent",
+  "create-then-findable-by-code": "consistent",
+  "create-appears-in-list-2": "consistent",
+  "delete-removes-from-list-and-code": "consistent",
+  "delete-twice-404": "consistent",
+  "update-partial-keeps-other-fields-2": "consistent",
+  "search-filters-by-city-and-date": "consistent",
+  "update-arrival-before-departure-rejected": "consistent",
+  "create-then-list-contains": "consistent",
+  "create-returns-passenger": "consistent",
+  "list-returns-passenger-fields": "consistent",
+  "get-existing-passenger": "consistent",
+  "create-rejects-duplicate-email": "conflict",
+  "create-rejects-missing-name": "consistent",
+  "get-fixture-passenger-in-list": "consistent",
+  "statistics-total-bookings-increases": "consistent",
+  "statistics-total-users-increases": "consistent",
+  "statistics-revenue-increases-by-booking-price": "consistent",
+  "statistics-fields-non-negative": "consistent",
+  "statistics-total-bookings-matches-list": "consistent",
+  "statistics-total-users-matches-list": "consistent",
+  "statistics-revenue-sum-of-booking-prices": "consistent",
+  "statistics-revenue-increases-after-new-booking": "consistent",
+  "create-user-default-role": "consistent",
+  "create-user-explicit-admin-role": "consistent",
+  "login-success-returns-user": "consistent",
+  "login-wrong-password": "consistent",
+  "login-unknown-username": "consistent",
+  "update-password-requires-new-password": "consistent",
+  "update-role-takes-effect": "consistent",
+  "delete-user-removes-from-list": "consistent",
+  "start-scheduler-shows-running": "consistent",
+  "stop-scheduler-shows-stopped": "consistent",
+  "start-then-stop-transitions": "consistent",
+  "stop-when-stopped-still-stopped": "consistent",
+  "start-when-running-still-running": "consistent",
+  "restart-after-stop": "consistent"
+ }
+}

@@ -4,6 +4,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from app.engine.spec import analyze
+from app.obligations.propose import propose
+
 PILOT = Path(__file__).resolve().parents[2] / "experiments/obligation-pilot"
 
 
@@ -51,3 +54,19 @@ def test_rule_templates_meet_milestone_a():
     orphan = "create-booking-unchanged-unknown-resource-body-user-id"
     assert summary["control"][orphan] == "conflict"
     assert set(summary["repeat"]) == {"verified"}
+
+
+def test_saved_model_replies_replay_through_gate_1_without_a_model():
+    repo = PILOT.parents[2]
+    spec = repo / "QAirline/specs/qairline_openapi.json"
+    saved = json.loads((PILOT / "proposals-glm-1.json").read_text())
+    kinds = ("aircraft", "airport", "booking", "flight", "passenger", "user")
+    result = propose(
+        analyze(spec),
+        json.loads(spec.read_text()),
+        saved=saved["raw"],
+        fixtures=[f"{kind}{number}.id" for kind in kinds for number in ("", "2")],
+    )
+    assert (len(result.accepted), len(result.rejected)) == (75, 1)
+    summary = json.loads((PILOT / "llm-summary-glm-1.json").read_text())
+    assert {a.obligation.id for a in result.accepted} == summary["control"].keys()
