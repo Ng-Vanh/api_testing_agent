@@ -31,3 +31,13 @@ def test_development_faults_are_the_twelve_already_seen():
     faults = json.loads((PILOT / "results-summary.json").read_text())["faults"]
     assert len(faults) == 12
     assert sum(bool(f["detected_by"]) for f in faults.values()) == 9
+
+
+def test_product_engine_reproduces_the_harness():
+    """engine-summary.json is written by engine.py from live runs of app.obligations."""
+    harness = json.loads((PILOT / "results-summary.json").read_text())
+    engine = json.loads((PILOT / "engine-summary.json").read_text())
+    names = {"PASS": "consistent", "FAIL": "conflict", "BLOCKED": "not_run"}
+    assert engine["control"] == {k: names[v["verdict"]] for k, v in harness["control"].items()}
+    for fault, result in harness["faults"].items():
+        assert engine["faults"][fault]["detected_by"] == sorted(result["detected_by"]), fault

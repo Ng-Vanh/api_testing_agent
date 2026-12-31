@@ -1,0 +1,256 @@
+{
+ "outcomes": {
+  "consistent": 81,
+  "conflict": 29,
+  "not_run": 1
+ },
+ "repeat": {
+  "verified": 110,
+  "unverified": 1
+ },
+ "server_errors": [
+  "1:booking-unknown-user",
+  "1:flight-unknown-airport",
+  "2:booking-unknown-user",
+  "2:flight-unknown-airport",
+  "3:booking-unknown-user",
+  "3:content-invalid-type",
+  "3:flight-unknown-aircraft",
+  "3:flight-unknown-departure"
+ ],
+ "differences_from_harness": {},
+ "control": {
+  "1:booking-count-mismatch-rejected": "consistent",
+  "1:booking-mismatch-no-seat-change": "consistent",
+  "1:booking-unknown-user": "conflict",
+  "1:booking-unknown-flight": "consistent",
+  "1:booking-unknown-passenger": "consistent",
+  "1:booking-total-price": "consistent",
+  "1:booking-persisted": "conflict",
+  "1:booking-decrements-seats": "consistent",
+  "1:booking-overbook-rejected": "consistent",
+  "1:booking-cancel-restores-seats": "consistent",
+  "1:booking-cancel-then-not-found": "consistent",
+  "1:booking-class-change-reprices": "consistent",
+  "1:booking-class-change-moves-seats": "consistent",
+  "1:booking-added-to-user": "consistent",
+  "1:user-bookings-only-own": "consistent",
+  "1:statistics-reflect-booking": "consistent",
+  "1:flight-arrival-before-departure": "consistent",
+  "1:flight-update-arrival-before-departure": "consistent",
+  "1:flight-unknown-airport": "conflict",
+  "1:flight-same-airports": "conflict",
+  "1:flight-negative-fare": "conflict",
+  "1:flight-code-unique": "conflict",
+  "1:flight-lookup-by-code": "consistent",
+  "1:flight-search-seat-filter": "consistent",
+  "1:username-unique": "consistent",
+  "1:airport-code-unique": "consistent",
+  "1:airport-partial-update": "consistent",
+  "1:airport-empty-update-rejected": "consistent",
+  "1:airport-delete-referenced": "conflict",
+  "1:aircraft-type-filter": "conflict",
+  "1:user-create-no-password": "conflict",
+  "1:user-get-no-password": "conflict",
+  "1:login-after-password-change": "consistent",
+  "1:user-delete-lifecycle": "consistent",
+  "1:content-update-unknown-not-found": "consistent",
+  "1:scheduler-state": "consistent",
+  "2:booking-total-price": "consistent",
+  "2:booking-passenger-count-mismatch": "consistent",
+  "2:booking-unknown-user": "conflict",
+  "2:booking-unknown-flight": "consistent",
+  "2:booking-unknown-passenger": "consistent",
+  "2:booking-seats-decrease": "consistent",
+  "2:booking-no-oversell": "consistent",
+  "2:booking-read-back": "conflict",
+  "2:booking-added-to-user": "consistent",
+  "2:user-bookings-filtered": "consistent",
+  "2:booking-cancel-gone": "consistent",
+  "2:booking-cancel-restores-seats": "consistent",
+  "2:booking-double-cancel": "consistent",
+  "2:booking-upgrade-price": "consistent",
+  "2:booking-upgrade-moves-seats": "consistent",
+  "2:booking-change-flight-seats": "consistent",
+  "2:flight-arrival-after-departure": "consistent",
+  "2:flight-update-arrival-order": "consistent",
+  "2:flight-unknown-airport": "conflict",
+  "2:flight-same-airports": "conflict",
+  "2:flight-negative-price": "conflict",
+  "2:flight-code-unique": "conflict",
+  "2:flight-lookup-by-code": "consistent",
+  "2:flight-duration-recomputed": "consistent",
+  "2:flight-delete-gone": "consistent",
+  "2:search-excludes-insufficient-seats": "consistent",
+  "2:user-no-password-in-responses": "conflict",
+  "2:user-username-unique": "consistent",
+  "2:user-default-role": "consistent",
+  "2:user-wrong-password": "consistent",
+  "2:user-password-change-login": "consistent",
+  "2:user-delete-gone": "consistent",
+  "2:airport-code-unique": "consistent",
+  "2:airport-partial-update": "consistent",
+  "2:airport-empty-update": "consistent",
+  "2:aircraft-by-type": "conflict",
+  "2:passenger-unknown-id": "consistent",
+  "2:statistics-after-booking": "consistent",
+  "2:scheduler-start-stop": "consistent",
+  "3:booking-total-price-economy": "consistent",
+  "3:booking-total-price-business": "consistent",
+  "3:booking-passenger-count-mismatch": "consistent",
+  "3:booking-unknown-user": "conflict",
+  "3:booking-unknown-flight": "consistent",
+  "3:booking-unknown-passenger": "consistent",
+  "3:booking-takes-seats": "consistent",
+  "3:booking-overbooking-rejected": "not_run",
+  "3:booking-cancel-restores-seats": "consistent",
+  "3:booking-cancel-then-not-found": "consistent",
+  "3:booking-create-read": "conflict",
+  "3:booking-change-class-reprices": "consistent",
+  "3:booking-change-flight-moves-seats": "consistent",
+  "3:user-bookings-only-own": "consistent",
+  "3:flight-arrival-after-departure": "consistent",
+  "3:flight-update-keeps-time-order": "consistent",
+  "3:flight-unknown-departure": "conflict",
+  "3:flight-unknown-aircraft": "conflict",
+  "3:flight-same-airports": "conflict",
+  "3:flight-duplicate-code": "conflict",
+  "3:flight-by-code": "consistent",
+  "3:flight-search-capacity": "consistent",
+  "3:flight-search-zero-passengers": "consistent",
+  "3:user-password-not-exposed": "conflict",
+  "3:user-list-no-password": "conflict",
+  "3:user-username-unique": "consistent",
+  "3:user-default-role": "consistent",
+  "3:user-login-lifecycle": "consistent",
+  "3:airport-code-unique": "consistent",
+  "3:airport-partial-update": "consistent",
+  "3:airport-empty-update": "consistent",
+  "3:airport-delete-lifecycle": "consistent",
+  "3:airport-delete-in-use": "conflict",
+  "3:aircraft-type-filter": "conflict",
+  "3:content-invalid-type": "conflict",
+  "3:statistics-reflect-booking": "consistent"
+ },
+ "note": "Development data only. Proposals and faults are not independently reviewed.",
+ "faults": {
+  "booking-price": {
+   "rerun": 40,
+   "detected_by": [
+    "1:booking-total-price",
+    "2:booking-total-price",
+    "3:booking-total-price-business",
+    "3:booking-total-price-economy"
+   ],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  },
+  "cancel-seats": {
+   "rerun": 7,
+   "detected_by": [
+    "1:booking-cancel-restores-seats",
+    "2:booking-cancel-restores-seats",
+    "2:booking-double-cancel",
+    "3:booking-cancel-restores-seats"
+   ],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  },
+  "passenger-shape": {
+   "rerun": 0,
+   "detected_by": [],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  },
+  "price-ignores-count": {
+   "rerun": 40,
+   "detected_by": [
+    "1:booking-total-price",
+    "2:booking-total-price",
+    "3:booking-total-price-business",
+    "3:booking-total-price-economy"
+   ],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  },
+  "no-seat-hold": {
+   "rerun": 40,
+   "detected_by": [
+    "1:booking-cancel-restores-seats",
+    "1:booking-class-change-moves-seats",
+    "1:booking-decrements-seats",
+    "2:booking-cancel-restores-seats",
+    "2:booking-change-flight-seats",
+    "2:booking-double-cancel",
+    "2:booking-seats-decrease",
+    "2:booking-upgrade-moves-seats",
+    "3:booking-cancel-restores-seats",
+    "3:booking-change-flight-moves-seats",
+    "3:booking-takes-seats"
+   ],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  },
+  "accept-count-mismatch": {
+   "rerun": 40,
+   "detected_by": [
+    "1:booking-count-mismatch-rejected",
+    "1:booking-mismatch-no-seat-change",
+    "2:booking-passenger-count-mismatch",
+    "3:booking-passenger-count-mismatch"
+   ],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  },
+  "accept-bad-times": {
+   "rerun": 25,
+   "detected_by": [
+    "1:flight-arrival-before-departure",
+    "2:flight-arrival-after-departure",
+    "3:flight-arrival-after-departure"
+   ],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  },
+  "delete-airport-noop": {
+   "rerun": 1,
+   "detected_by": [
+    "3:airport-delete-lifecycle"
+   ],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  },
+  "update-aircraft-lost": {
+   "rerun": 0,
+   "detected_by": [],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  },
+  "update-booking-stale-price": {
+   "rerun": 7,
+   "detected_by": [
+    "1:booking-class-change-reprices",
+    "2:booking-upgrade-price",
+    "3:booking-change-class-reprices"
+   ],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  },
+  "user-link-missing": {
+   "rerun": 40,
+   "detected_by": [
+    "1:booking-added-to-user",
+    "2:booking-added-to-user"
+   ],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  },
+  "search-wrong-destination": {
+   "rerun": 4,
+   "detected_by": [],
+   "newly_detected_by": [],
+   "no_longer_detected_by": []
+  }
+ },
+ "faults_detected": 9
+}

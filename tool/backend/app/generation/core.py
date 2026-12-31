@@ -365,6 +365,19 @@ def bind_inputs(case, values):
     return bind(case["request"])
 
 
+def security_schemes(endpoint):
+    declared = endpoint.components.get("securitySchemes", {})
+    return {
+        name: {
+            k: v
+            for k, v in (declared.get(name) or {}).items()
+            if k in ("type", "in", "name", "scheme")
+        }
+        for alternative in endpoint.security
+        for name in alternative
+    }
+
+
 def build_case(e, t, proposal=None):
     case = dict(
         case_id=t.target_id,
@@ -381,15 +394,7 @@ def build_case(e, t, proposal=None):
             "review": "Đối chiếu điều kiện của ca với response được mô tả trong spec.",
         },
         security=e.security,
-        security_schemes={
-            name: {
-                k: v
-                for k, v in (e.components.get("securitySchemes", {}).get(name) or {}).items()
-                if k in ("type", "in", "name", "scheme")
-            }
-            for alternative in e.security
-            for name in alternative
-        },
+        security_schemes=security_schemes(e),
         servers=[s.get("url", "") for s in e.servers],
         preconditions=[],
         validation={"checked": False},

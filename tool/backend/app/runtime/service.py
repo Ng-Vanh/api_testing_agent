@@ -6,19 +6,18 @@ import os
 import time
 from collections import Counter
 from pathlib import Path
-from urllib.parse import quote
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 
 from app.config import TargetProfile
-from app.contracts import ConcreteRequest, case_verdict
+from app.contracts import case_verdict
 from app.engine.execution.http_executor import execute, public_trace
 from app.engine.preflight import check
 from app.generation.core import Options, bind_inputs, build_base, plan, quality
-from app.generation.export import scalar
 from app.runtime.assertions import evaluate_assertions
 from app.runtime.profiles import IDENTIFIER, ProfileStore
+from app.runtime.request import concrete_request
 from app.storage import redact
 from app.storage.locking import ProcessLock
 
@@ -295,7 +294,15 @@ class Runner:
             original, _ = build_base(endpoint, target)
             if not quality(endpoint, target, request, original)["valid"]:
                 raise ValueError("Bound request fails intent check")
-            concrete = self._request(case, request, profile, authorization)
+            concrete = concrete_request(
+                method=case["method"],
+                path=case["path"],
+                request=request,
+                base_url=profile.base_url,
+                security=case["security"],
+                security_schemes=case["security_schemes"],
+                authorization=authorization,
+            )
         except ValueError as exc:
             result["reason"] = str(exc)
             return result
@@ -316,41 +323,3 @@ class Runner:
             "verdict": case_verdict(setup_ok=True, assertions=checks),
             "assertions": [a.model_dump(mode="json") for a in checks],
         }
-
-    @staticmethod
-    def _request(case, request, profile, authorization):
-        path = case["path"]
-        if not path.startswith("/") or path.startswith("//") or any(c in path for c in "\r\n?#"):
-            raise ValueError("Invalid operation path")
-        for name, value in request.get("path", {}).items():
-            rendered = scalar(value)
-            if rendered in ("", ".", ".."):
-                raise ValueError("Path parameter must be a resource segment")
-            path = path.replace("{" + name + "}", quote(rendered, safe=""))
-        if "{" in path or "}" in path:
-            raise ValueError("Unresolved path parameter")
-        if "body" in request and request["body"] is None:
-            raise ValueError("Explicit null request body is outside the executor's scope")
-        headers = {key: scalar(value) for key, value in request.get("headers", {}).items()}
-        if case["security"] and {} not in case["security"]:
-            bearer = any(
-                len(group) == 1
-                and all(
-                    case["security_schemes"].get(name, {}).get("scheme", "").lower() == "bearer"
-                    for name in group
-                )
-                for group in case["security"]
-            )
-            if not bearer or not authorization.lower().startswith("bearer "):
-                raise ValueError("Ca này cần Bearer token đã cấu hình trong profile")
-            headers = {
-                key: value for key, value in headers.items() if key.lower() != "authorization"
-            }
-            headers["Authorization"] = authorization
-        return ConcreteRequest(
-            method=case["method"],
-            url=profile.base_url.rstrip("/") + path,
-            headers=headers,
-            query={key: scalar(value) for key, value in request.get("query", {}).items()},
-            body=request.get("body"),
-        )

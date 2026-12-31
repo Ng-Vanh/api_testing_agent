@@ -1,6 +1,6 @@
 # Plan triển khai phương pháp dựa trên nghĩa vụ kiểm thử
 
-Ngày 2026-12-30. Nhánh `dev/vanh-obligation-method`, tách từ `docs/method-evaluation-metrics`. Trạng thái: **xong giai đoạn 0 và 1** ngày 2026-12-31 ([mốc so sánh](evidence/obligation-baseline.md), [nghiệm thu giai đoạn 1](evidence/obligation-p1.md)); tiếp theo là giai đoạn 2.
+Ngày 2026-12-30. Nhánh `dev/vanh-obligation-method`, tách từ `docs/method-evaluation-metrics`. Trạng thái: **xong giai đoạn 0, 1 và 2** ngày 2026-12-31 ([mốc so sánh](evidence/obligation-baseline.md), nghiệm thu [giai đoạn 1](evidence/obligation-p1.md) và [giai đoạn 2](evidence/obligation-p2.md)); tiếp theo là giai đoạn 3.
 
 Cơ sở là [phương pháp đề xuất](../docs/research/07-research-gap-and-proposed-method.md) và [bộ metric](../docs/research/06-method-evaluation-and-metrics.md). Plan này thực hiện P4 và P5 trong [checklist V2](todo-api-testing-v2.md) theo hướng mới.
 
@@ -20,7 +20,7 @@ Tester upload OpenAPI, nhận danh sách nghĩa vụ do luật và LLM đề xu�
 
 | # | Quyết định | Lý do |
 |---|---|---|
-| D1 | Kết quả chạy thử dùng từ riêng: `consistent`, `conflict`, `not_triggered`, `not_run`. Chỉ nghĩa vụ đã duyệt mới có `PASS`/`FAIL`. | `ValidationResult` đã bắt buộc PASS/FAIL phải có oracle tin cậy. Giữ nguyên nguyên tắc đó. |
+| D1 | Kết quả chạy thử dùng từ riêng: `consistent`, `conflict`, `not_triggered`, `inconclusive`, `not_run`. Chỉ nghĩa vụ đã duyệt mới có `PASS`/`FAIL`. | `ValidationResult` đã bắt buộc PASS/FAIL phải có oracle tin cậy. Giữ nguyên nguyên tắc đó. |
 | D2 | Viết bộ chạy chuỗi mới, nhỏ, trong `app/obligations`. Dùng lại `execute()`, preflight và phần dựng request của `Runner`. | `scenario_executor` gắn với kho dữ liệu nghiên cứu và logic oracle cũ. |
 | D3 | Phép kiểm là dữ liệu có cấu trúc, không chạy mã do LLM viết. | An toàn, kiểm tĩnh được và đột biến được. |
 | D4 | Chấm trên response gốc trong bộ nhớ, chỉ lưu trace đã che. | Nếu chấm sau khi che thì không kiểm được việc lộ mật khẩu. |
@@ -53,7 +53,7 @@ frontend/src/components/ObligationReview.jsx
 Luồng trạng thái của một nghĩa vụ:
 
 ```text
-proposed ─ cổng 1 ─→ grounded ─ chạy thử ─→ consistent | conflict | not_triggered | not_run
+proposed ─ cổng 1 ─→ grounded ─ chạy thử ─→ consistent | conflict | not_triggered | inconclusive | not_run
     └→ rejected (kèm lý do)                          ↓ người duyệt
                               accepted | rejected | spec_gap | bad_data | deferred
                                   ↓
