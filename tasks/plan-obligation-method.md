@@ -1,6 +1,6 @@
 # Plan triển khai phương pháp dựa trên nghĩa vụ kiểm thử
 
-Ngày 2026-12-30. Nhánh `dev/vanh-obligation-method`, tách từ `docs/method-evaluation-metrics`. Trạng thái: **kế hoạch, chưa viết mã**.
+Ngày 2026-12-30. Nhánh `dev/vanh-obligation-method`, tách từ `docs/method-evaluation-metrics`. Trạng thái: **xong giai đoạn 0** ngày 2026-12-31 ([mốc so sánh](evidence/obligation-baseline.md)); tiếp theo là giai đoạn 1.
 
 Cơ sở là [phương pháp đề xuất](../docs/research/07-research-gap-and-proposed-method.md) và [bộ metric](../docs/research/06-method-evaluation-and-metrics.md). Plan này thực hiện P4 và P5 trong [checklist V2](todo-api-testing-v2.md) theo hướng mới.
 
@@ -142,10 +142,10 @@ Lỗi 5xx khi chạy thử luôn được đánh dấu riêng, kể cả khi spe
 | ID | Việc | Cỡ | Xong khi |
 |---|---|---|---|
 | 6.1 | `mutate.py`: gắn nhãn mạnh, chỉ nhạy với status, hoặc rỗng | M | Loại đủ ba phép kiểm rỗng cài thử |
-| 6.2 | Script chạy các nhánh RQ1–RQ4, lưu kết quả từng lượt | L | Một lệnh chạy lại được từ manifest |
-| 6.3 | Ít nhất 30 lỗi, trong đó khoảng 1/3 do người khác viết và giữ kín | L | Mỗi lỗi có ca chuẩn bắt được và bản đối chứng sạch |
+| 6.2 | Script chạy các nhánh ở mục 9, lưu kết quả từng lượt | L | Một lệnh chạy lại được từ manifest |
+| 6.3 | 40–60 lỗi trên QAirline, trong đó khoảng 1/3 do người khác viết và giữ kín | L | Mỗi lỗi có ca chuẩn bắt được và bản đối chứng sạch |
 | 6.4 | Hai người duyệt độc lập nhãn benchmark | M | Có Cohen's κ và biên bản hòa giải |
-| 6.5 | Thêm ít nhất hai API, chạy 10 lượt mỗi nhánh LLM | L | Báo khoảng tin cậy và cả kết quả không có lợi |
+| 6.5 | Chạy 10 lượt mỗi nhánh có LLM hoặc ngẫu nhiên trên QAirline, rồi chạy một lần cấu hình đã chốt trên RESTestBench | L | Báo khoảng tin cậy, tách riêng từng dataset, và cả kết quả không có lợi |
 
 **Mốc C.**
 
@@ -185,6 +185,50 @@ Upload file, luồng đăng nhập cần mật khẩu có sẵn, xuất chuỗi 
 |---|---|---|
 | Model và ngân sách token cho thực nghiệm | Lượt thử thật ở cuối giai đoạn 4 | Model đang cấu hình trong `tool/backend/.env`, chưa kiểm còn hoạt động không. Nếu không gọi được thì dùng đề xuất đã lưu |
 | Xác nhận phân công đáp án độc lập | Giai đoạn 6 | Minh Thành và Quang Hưng duyệt, Đức An viết lỗi giữ kín, Tiến Thành phân xử, theo [hướng dẫn](../benchmark/qairline/huong-dan-dap-an-doc-lap.md). Thiếu người thì không được kết luận |
-| Hai API bổ sung | Giai đoạn 6 | Chọn từ WFD hoặc RESTestBench |
+| Dataset ngoài QAirline | Giai đoạn 6 | RESTestBench. Nếu không chạy được thì báo cáo QAirline như một nghiên cứu trường hợp |
 
 Giai đoạn 0–3 không phụ thuộc quyết định nào ở bảng này.
+
+## 9. Thiết kế thực nghiệm
+
+Mục này chốt câu hỏi nghiên cứu, baseline và dataset. Ngưỡng bác bỏ bằng số phải được ghi vào đây **trước** khi mở lỗi giữ kín.
+
+### 9.1. Câu hỏi nghiên cứu
+
+| RQ | Câu hỏi | Gap | So sánh | Đo | Bác bỏ khi |
+|---|---|---|---|---|---|
+| **RQ1. Hiệu quả** | Cùng ngân sách request, phương pháp có tìm được nhiều lỗi hơn luật mạnh, LLM trực tiếp và công cụ sẵn có không? | G2 | B1–B6 và P | Tỷ lệ lỗi phát hiện, tỷ lệ báo nhầm | Không hơn luật mạnh quá ngưỡng đã chốt |
+| **RQ2. Mâu thuẫn (trọng tâm)** | Khi expected do LLM đề xuất trái với API đang chạy, mức bằng chứng có giúp phân biệt lỗi thật với đề xuất sai không? | G1 | Loại hết, báo lỗi hết, LLM phân xử, hỏi người hết, theo mức bằng chứng | Lỗi thật giữ được, báo nhầm, số câu hỏi người | Không giảm số câu hỏi, hoặc mất lỗi so với hỏi người hết |
+| **RQ3. Công người** | Gom nhóm và xếp hạng có giúp xác nhận nhiều lỗi hơn mỗi phút duyệt không? | G4 | Thứ tự đề xuất với thứ tự ngẫu nhiên | Lỗi xác nhận mỗi 10 phút | Không hơn ngẫu nhiên |
+| **RQ4. Độ nhạy (phụ)** | Đột biến response có loại được phép kiểm yếu mà không làm mất lỗi không? | G3 | Có và không có cổng 3 | Số ca phải duyệt, lỗi bị mất | Không giảm ca, hoặc làm mất lỗi |
+
+- RQ2 làm trước. "Loại hết" chỉ là mốc sàn; đối thủ đáng so là LLM phân xử và hỏi người hết.
+- Mức bằng chứng do LLM tự gắn, nên phải đo thêm tỷ lệ gắn đúng.
+- 30 lỗi chỉ đủ thấy chênh lệch khoảng 20 điểm phần trăm; ngưỡng 10 điểm cần khoảng 60 lỗi.
+
+### 9.2. Baseline
+
+| Ký hiệu | Baseline | Trả lời |
+|---|---|---|
+| B1 | Ngẫu nhiên: giá trị ngẫu nhiên đúng kiểu | Có hơn mức sàn không |
+| B2 | Tool tại commit `ccdc754`, chế độ schema-only | Cải thiện bao nhiêu so với điểm xuất phát |
+| B3 | Luật mạnh, sau giai đoạn 3 | LLM có thêm giá trị ngoài luật không |
+| B4 | LLM trực tiếp: đọc spec, tự viết test và expected một lượt | Lợi ích đến từ phương pháp hay từ model |
+| B5 | Schemathesis; thêm EvoMaster hoặc AutoRestTest nếu kịp | Có hơn công cụ sẵn có không |
+| B6 | Thủ công trong thời gian giới hạn, trên một nhóm API nhỏ | Có tiết kiệm công người không |
+| **P** | Luật + LLM + cổng sàng + người duyệt | |
+
+Các nhánh dùng cùng số request (tính cả bước chuẩn bị) và cùng dữ liệu ban đầu. B4 dùng cùng model và ngân sách token với P, và có thêm một bản được người lọc với cùng số phút duyệt.
+
+### 9.3. Dataset
+
+| RQ | QAirline (chính) | Dataset ngoài |
+|---|---|---|
+| RQ1 | 40–60 lỗi cài, mọi baseline | RESTestBench, chỉ B3, B4 và P |
+| RQ2 | 29 mâu thuẫn đã có để phát triển; mâu thuẫn mới trên lỗi giữ kín để kết luận | RESTestBench |
+| RQ3 | Hàng đợi duyệt của QAirline | Không cần |
+| RQ4 | Trace đã ghi từ QAirline | Không cần |
+
+- **12 lỗi hiện có là tập phát triển.** Ba lỗi nằm trong `tool/fixtures/qairline-mutants.cjs`, chín lỗi trong `tool/experiments/obligation-pilot/extra-faults.cjs`. Không dùng chúng để kết luận cuối.
+- Không chỉnh prompt hay luật theo RESTestBench. Không cộng chung kết quả hai dataset.
+- Khi đáp án được duyệt xong, đo lại cả B2 và phiên bản mới trên cùng bộ nhãn.
