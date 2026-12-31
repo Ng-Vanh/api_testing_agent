@@ -41,3 +41,13 @@ def test_product_engine_reproduces_the_harness():
     assert engine["control"] == {k: names[v["verdict"]] for k, v in harness["control"].items()}
     for fault, result in harness["faults"].items():
         assert engine["faults"][fault]["detected_by"] == sorted(result["detected_by"]), fault
+
+
+def test_rule_templates_meet_milestone_a():
+    """rules-summary.json is written by rules.py from live runs; no model is involved."""
+    summary = json.loads((PILOT / "rules-summary.json").read_text())
+    assert summary["faults"]["update-aircraft-lost"]
+    assert summary["faults"]["delete-airport-noop"]
+    orphan = "create-booking-unchanged-unknown-resource-body-user-id"
+    assert summary["control"][orphan] == "conflict"
+    assert set(summary["repeat"]) == {"verified"}

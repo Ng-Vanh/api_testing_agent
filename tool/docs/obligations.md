@@ -8,6 +8,7 @@ Một nghĩa vụ là một hành vi cần đúng, gồm chuỗi request, các p
 | `grounding.py` | Cổng 1: operation, tham số và trích dẫn phải có thật trong spec |
 | `evaluate.py` | Chấm các phép kiểm trên response đã ghi, không gọi mạng |
 | `trial.py` | Cổng 2: chạy chuỗi request trên môi trường test |
+| `templates.py` | Luật sinh nghĩa vụ nhiều bước từ OpenAPI, không gọi LLM |
 
 ## Ví dụ
 
@@ -41,6 +42,19 @@ Một nghĩa vụ là một hành vi cần đúng, gồm chuỗi request, các p
 **Phép kiểm:** `status`, `compare`, `absent`, `exists`, `forall`, `contains`, `not_contains`. Biểu thức: `literal`, `response`, `request`, `fixture`, `len`, `add`, `sub`, `mul`.
 
 **Mức bằng chứng:** `explicit` bắt buộc có trích dẫn đúng nguyên văn tại vị trí đã nêu; `structural`; `hypothesis`.
+
+## Luật sinh sẵn
+
+`derive(endpoints)` trả về danh sách nghĩa vụ và danh sách phần bỏ qua kèm lý do. Tài nguyên được nhận ra từ đường dẫn (`/items` và `/items/{id}`) và schema, không dựa vào tên operation.
+
+| Mẫu | Kiểm điều gì |
+|---|---|
+| Tạo → đọc | Dữ liệu đọc lại đúng với dữ liệu vừa gửi. ID tham chiếu tách thành nghĩa vụ riêng |
+| Tạo → sửa → đọc | Trường vừa sửa có giá trị mới |
+| Tạo → xóa → đọc, liệt kê | Đọc lại trả 404 hoặc 410, danh sách không còn mục đó |
+| Chụp → request sai → chụp lại | Request bị từ chối, danh sách và tài nguyên liên quan không đổi |
+
+Các ID tham chiếu lấy từ fixture trùng tên trường, ví dụ `userID`; phần tử của mảng `passengerIDs` lấy từ `passengerIDsItem`. Chuỗi tự do luôn được sinh mới, kể cả khi spec có ví dụ, vì ví dụ thường là bản ghi đã tồn tại.
 
 ## Kết quả chạy thử
 

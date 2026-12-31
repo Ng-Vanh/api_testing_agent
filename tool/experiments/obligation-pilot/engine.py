@@ -24,6 +24,15 @@ from harness import EXTRA, ORIG, REPO, SCR, TOUCH, fixtures  # noqa: E402
 
 SUMMARY = HERE / "engine-summary.json"
 MATCH = {"PASS": "consistent", "FAIL": "conflict", "BLOCKED": "not_run"}
+# Names the rule templates use for references; IDs come from QAirline's build-seed.js.
+REFERENCES = {
+    "userID": "a3" + "2".zfill(22),
+    "flightID": "a5" + "1".zfill(22),
+    "passengerIDsItem": "a4" + "1".zfill(22),
+    "departureAirport": "a1" + "1".zfill(22),
+    "arrivalAirport": "a1" + "2".zfill(22),
+    "aircraft": "a2" + "1".zfill(22),
+}
 WORKERS = int(os.getenv("WORKERS", "6"))
 
 
@@ -35,9 +44,13 @@ def saved():
     }
 
 
+def shard(items, index, count):
+    return dict(list(items.items())[index::count])
+
+
 def worker(job):
-    """Run some obligations on one environment. Returns (variant, {key: TrialResult dict})."""
-    variant, keys, repeats = job
+    """Run obligations ({key: dict}) on one environment. Returns (variant, {key: result})."""
+    variant, items, repeats = job
     os.environ.pop("PILOT_FAULT", None)
     os.environ.pop("NODE_OPTIONS", None)
     if variant in EXTRA:
@@ -49,7 +62,6 @@ def worker(job):
     from app.obligations.model import Obligation
     from app.obligations.trial import TrialSession
 
-    items = saved()
     endpoints = analyze(REPO / "QAirline/specs/qairline_openapi.json")
     mutant = variant if variant in ORIG else None
     with IsolatedQAirline(SCR / "environments", mutant=mutant) as api:
@@ -60,7 +72,7 @@ def worker(job):
             allowed_ips=["127.0.0.1"],
             probe_path="/api/airports",
             allow_writes=True,
-            fixtures=fixtures(base),
+            fixtures=fixtures(base) | REFERENCES,
             request_budget=5000,
             time_budget_seconds=600,
         )
@@ -71,8 +83,8 @@ def worker(job):
             repeats=repeats,
         )
         return variant, {
-            key: session.run(Obligation.model_validate(items[key])).model_dump(mode="json")
-            for key in keys
+            key: session.run(Obligation.model_validate(item)).model_dump(mode="json")
+            for key, item in items.items()
         }
 
 
@@ -85,8 +97,9 @@ def run(jobs):
 
 
 def control():
-    keys = list(saved())
-    results = run([("control", keys[i::WORKERS], 2) for i in range(WORKERS)])["control"]
+    items = saved()
+    keys = list(items)
+    results = run([("control", shard(items, i, WORKERS), 2) for i in range(WORKERS)])["control"]
     old = json.loads((HERE / "results-summary.json").read_text())["control"]
     differences = {
         key: {
@@ -102,28 +115,41 @@ def control():
         for key in keys
         if MATCH[old[key]["verdict"]] != results[key]["outcome"]
     }
+    outcomes = {key: results[key]["outcome"] for key in keys}
+    previous = json.loads(SUMMARY.read_text()) if SUMMARY.exists() else {}
+    # Fault results stay valid only while the control outcomes they were based on do.
+    kept = (
+        {k: previous[k] for k in ("faults", "faults_detected") if k in previous}
+        if previous.get("control") == outcomes
+        else {}
+    )
     return {
         "outcomes": dict(collections.Counter(r["outcome"] for r in results.values())),
         "repeat": dict(collections.Counter(r["repeat"] for r in results.values())),
         "server_errors": sorted(key for key, r in results.items() if r["server_errors"]),
         "differences_from_harness": differences,
-        "control": {key: results[key]["outcome"] for key in keys},
+        "control": outcomes,
+        **kept,
     }, results
+
+
+def run_faults(items, control):
+    """Rerun, on every faulty variant, the consistent obligations that touch its operation."""
+    jobs = []
+    for variant in [*ORIG, *EXTRA]:
+        kept = {
+            key: item
+            for key, item in items.items()
+            if control[key] == "consistent"
+            and any(step["operation_id"] == TOUCH[variant] for step in item["steps"])
+        }
+        jobs += [(variant, part, 1) for i in range(2) if (part := shard(kept, i, 2))]
+    return run(jobs)
 
 
 def faults():
     summary = json.loads(SUMMARY.read_text())
-    items = saved()
-    jobs = []
-    for variant in [*ORIG, *EXTRA]:
-        keys = [
-            key
-            for key, item in items.items()
-            if summary["control"][key] == "consistent"
-            and any(step["operation_id"] == TOUCH[variant] for step in item["steps"])
-        ]
-        jobs += [(variant, keys[i::2], 1) for i in range(2) if keys[i::2]]
-    found = run(jobs)
+    found = run_faults(saved(), summary["control"])
     old = json.loads((HERE / "results-summary.json").read_text())["faults"]
     summary["faults"] = {}
     for variant in [*ORIG, *EXTRA]:

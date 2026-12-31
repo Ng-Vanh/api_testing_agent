@@ -1,0 +1,166 @@
+{
+ "note": "Development data only. Conflicts are not independently reviewed.",
+ "derived": 60,
+ "skipped": [
+  {
+   "subject": "updateBooking",
+   "template": "failure-unchanged:type-body-flightClass",
+   "reason": "Không cô lập được điều kiện sai trong request"
+  },
+  {
+   "subject": "/api/content",
+   "template": "create-read",
+   "reason": "Response tạo mới không mô tả ID"
+  },
+  {
+   "subject": "/api/content",
+   "template": "update-read",
+   "reason": "Response tạo mới không mô tả ID"
+  },
+  {
+   "subject": "/api/content",
+   "template": "delete-read",
+   "reason": "Response tạo mới không mô tả ID"
+  },
+  {
+   "subject": "updateContent",
+   "template": "failure-unchanged",
+   "reason": "Response tạo mới không mô tả ID"
+  }
+ ],
+ "outcomes": {
+  "consistent": 56,
+  "conflict": 4
+ },
+ "repeat": {
+  "verified": 60
+ },
+ "server_errors": [
+  "create-aircraft-unchanged-enum-body-type",
+  "create-aircraft-unchanged-type-body-code",
+  "create-airport-unchanged-type-body-code",
+  "create-booking-unchanged-type-body-user-id",
+  "create-booking-unchanged-unknown-resource-body-user-id",
+  "create-content-unchanged-enum-body-content-type",
+  "create-content-unchanged-type-body-title",
+  "create-flight-unchanged-enum-body-flight-status",
+  "create-flight-unchanged-type-body-flight-code",
+  "create-flight-unchanged-unknown-resource-body-aircraft",
+  "create-flight-unchanged-unknown-resource-body-arrival-airport",
+  "create-flight-unchanged-unknown-resource-body-departure-airport",
+  "create-passenger-unchanged-type-body-name",
+  "create-user-unchanged-enum-body-role",
+  "create-user-unchanged-type-body-name",
+  "update-aircraft-unchanged-type-body-code",
+  "update-airport-unchanged-type-body-code",
+  "update-flight-unchanged-enum-body-flight-status",
+  "update-flight-unchanged-type-body-flight-code",
+  "update-flight-unchanged-unknown-resource-body-aircraft",
+  "update-flight-unchanged-unknown-resource-body-arrival-airport",
+  "update-flight-unchanged-unknown-resource-body-departure-airport",
+  "update-user-unchanged-enum-body-role",
+  "update-user-unchanged-type-body-name"
+ ],
+ "not_consistent": {
+  "create-booking-read-back-references": {
+   "outcome": "conflict",
+   "why": "compare: expected eq \"a50000000000000000000001\", actual {\"flightClass\": {\"economy\": {\"price\": 1650000, \"seatsAvailable\": 177}, \"business\": {\"price\": 3450000, \"seatsAvailable\": 39}}, \"_id\": \"a50000000000000000000001\", \"fl"
+  },
+  "create-booking-unchanged-unknown-resource-body-user-id": {
+   "outcome": "conflict",
+   "why": "compare: expected eq [{\"_id\": \"a60000000000000000000001\", \"userID\": \"a30000000000000000000002\", \"flightID\": \"a50000000000000000000001\", \"flightClass\": \"economy\", \"passengerCount\": 2, \"passengers\": [\"a40000000000000000000"
+  },
+  "create-flight-read-back-references": {
+   "outcome": "conflict",
+   "why": "compare: expected eq \"a10000000000000000000001\", actual {\"_id\": \"a10000000000000000000001\", \"code\": \"SGN\", \"name\": \"Tan Son Nhat International Airport\", \"city\": \"Ho Chi Minh City\", \"__v\": 0}; compare: expected eq \"a10000000000000000000002\", actual {\"_id\": \"a10000000000000000000002\", \"code\": \"HAN\", \"name\": \"Noi Bai International Airport\", \"city\": \"Ha Noi\", \"__v\": 0}; compare: expected eq \"a20000000000000000000001\", actual {\"_id\": \"a20000000000000000000001\", \"code\": \"QA-SEED-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"seats\": 180, \"type\": \"Narrow Body\", \"range\": 6100, \"cruiseSpee"
+  },
+  "update-aircraft-unchanged-enum-body-type": {
+   "outcome": "conflict",
+   "why": "status: expected 400 hoặc 401 hoặc 403 hoặc 404 hoặc 409 hoặc 422 hoặc 500, actual 200; compare: expected eq [{\"_id\": \"a20000000000000000000001\", \"code\": \"QA-SEED-01\", \"manufacturer\": \"Airbus\", \"model\": \"A320\", \"seats\": 180, \"type\": \"Narrow Body\", \"range\": 6100, \"cruiseSpeed\": 830, \"engineType\": \"Turbofan\","
+  }
+ },
+ "faults_detected": 3,
+ "faults": {
+  "booking-price": [],
+  "cancel-seats": [],
+  "passenger-shape": [],
+  "price-ignores-count": [],
+  "no-seat-hold": [],
+  "accept-count-mismatch": [
+   "create-booking-unchanged-outside-minimum-body-passenger-count"
+  ],
+  "accept-bad-times": [],
+  "delete-airport-noop": [
+   "delete-airport-gone"
+  ],
+  "update-aircraft-lost": [
+   "update-aircraft-read-back",
+   "update-aircraft-unchanged-type-body-code"
+  ],
+  "update-booking-stale-price": [],
+  "user-link-missing": [],
+  "search-wrong-destination": []
+ },
+ "control": {
+  "create-aircraft-read-back": "consistent",
+  "update-aircraft-read-back": "consistent",
+  "delete-aircraft-gone": "consistent",
+  "create-aircraft-unchanged-missing-body-code": "consistent",
+  "create-aircraft-unchanged-type-body-code": "consistent",
+  "create-aircraft-unchanged-enum-body-type": "consistent",
+  "update-aircraft-unchanged-unknown-resource-path-id": "consistent",
+  "update-aircraft-unchanged-type-body-code": "consistent",
+  "update-aircraft-unchanged-enum-body-type": "conflict",
+  "create-airport-read-back": "consistent",
+  "update-airport-read-back": "consistent",
+  "delete-airport-gone": "consistent",
+  "create-airport-unchanged-missing-body-code": "consistent",
+  "create-airport-unchanged-type-body-code": "consistent",
+  "update-airport-unchanged-unknown-resource-path-id": "consistent",
+  "update-airport-unchanged-type-body-code": "consistent",
+  "create-booking-read-back": "consistent",
+  "create-booking-read-back-references": "conflict",
+  "update-booking-read-back": "consistent",
+  "delete-booking-gone": "consistent",
+  "create-booking-unchanged-unknown-resource-body-user-id": "conflict",
+  "create-booking-unchanged-unknown-resource-body-flight-id": "consistent",
+  "create-booking-unchanged-missing-body-user-id": "consistent",
+  "create-booking-unchanged-type-body-user-id": "consistent",
+  "create-booking-unchanged-enum-body-flight-class": "consistent",
+  "create-booking-unchanged-outside-minimum-body-passenger-count": "consistent",
+  "update-booking-unchanged-unknown-resource-path-id": "consistent",
+  "update-booking-unchanged-unknown-resource-body-flight-id": "consistent",
+  "update-booking-unchanged-enum-body-flight-class": "consistent",
+  "create-content-unchanged-missing-body-title": "consistent",
+  "create-content-unchanged-type-body-title": "consistent",
+  "create-content-unchanged-enum-body-content-type": "consistent",
+  "create-flight-read-back": "consistent",
+  "create-flight-read-back-references": "conflict",
+  "update-flight-read-back": "consistent",
+  "delete-flight-gone": "consistent",
+  "create-flight-unchanged-unknown-resource-body-departure-airport": "consistent",
+  "create-flight-unchanged-unknown-resource-body-arrival-airport": "consistent",
+  "create-flight-unchanged-unknown-resource-body-aircraft": "consistent",
+  "create-flight-unchanged-missing-body-flight-code": "consistent",
+  "create-flight-unchanged-type-body-flight-code": "consistent",
+  "create-flight-unchanged-enum-body-flight-status": "consistent",
+  "update-flight-unchanged-unknown-resource-path-id": "consistent",
+  "update-flight-unchanged-unknown-resource-body-departure-airport": "consistent",
+  "update-flight-unchanged-unknown-resource-body-arrival-airport": "consistent",
+  "update-flight-unchanged-unknown-resource-body-aircraft": "consistent",
+  "update-flight-unchanged-type-body-flight-code": "consistent",
+  "update-flight-unchanged-enum-body-flight-status": "consistent",
+  "create-passenger-read-back": "consistent",
+  "create-passenger-unchanged-missing-body-name": "consistent",
+  "create-passenger-unchanged-type-body-name": "consistent",
+  "create-user-read-back": "consistent",
+  "update-user-read-back": "consistent",
+  "delete-user-gone": "consistent",
+  "create-user-unchanged-missing-body-name": "consistent",
+  "create-user-unchanged-type-body-name": "consistent",
+  "create-user-unchanged-enum-body-role": "consistent",
+  "update-user-unchanged-unknown-resource-path-id": "consistent",
+  "update-user-unchanged-type-body-name": "consistent",
+  "update-user-unchanged-enum-body-role": "consistent"
+ }
+}
