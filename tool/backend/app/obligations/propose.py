@@ -30,7 +30,7 @@ from app.obligations.model import (
     value_references,
 )
 
-PROMPT_VERSION = "obligations-v1"
+PROMPT_VERSION = "obligations-v2"
 MAX_ITEMS = 8
 MAX_CONTEXT = 24_000  # LLMClient refuses larger contexts.
 OUTPUT_LIMIT = 4096
@@ -84,6 +84,17 @@ Example from another domain (a help desk):
 {"id":"reply","operation_id":"addReply","role":"action","request":{"path":{"id":{"from":["open","/ticket/id"]}},"body":{"text":"hi"}}},
 {"id":"after","operation_id":"listReplies","role":"observe","request":{"path":{"id":{"from":["open","/ticket/id"]}}}}],
 "checks":[{"kind":"status","step":"reply","in":[409]},{"kind":"not_contains","step":"after","list":"/replies","item":"/text","right":{"literal":"hi"}}]}]}"""
+
+RULES = "Propose obligations"
+# Asked on its own because, in one combined request, the model spends every slot on stated rules
+# and on lists: 0 of 10 replies about bookings covered a change in a related resource.
+EFFECTS = (
+    'Propose only effects of the write operations in "focus" on OTHER resources. Go through each '
+    'write operation and each resource in "supporting": read that resource, perform the write, '
+    "read it again, and compare the fields that the write should change or must leave alone. "
+    "Cover the reverse operation too when there is one."
+)
+WRITES = ("POST ", "PUT ", "PATCH ", "DELETE ")
 
 REPAIR = (
     "Some of your obligations were refused before execution. Return corrected versions of the "
@@ -222,6 +233,15 @@ def referenced(endpoints, resources):
 
 def usable(endpoint):
     return not endpoint.request_body or bool(body_schema(endpoint))
+
+
+def tasks(endpoints, fixtures):
+    """(label, task, context) for every call of the first round."""
+    for name, context in contexts(endpoints, fixtures):
+        yield name, RULES, context
+        writes = any(item["request"].startswith(WRITES) for item in context["focus"])
+        if writes and any(item.get("response") for item in context["supporting"]):
+            yield f"{name}/effects", EFFECTS, context
 
 
 def contexts(endpoints, fixtures):
@@ -386,11 +406,11 @@ def ask(client, context):
     return client.complete(context, read_items, accept_truncated=True)
 
 
-def propose_group(name, context, endpoints, document, fixtures, client, saved):
+def propose_group(name, task, context, endpoints, document, fixtures, client, saved):
     """First reply, gate 1, then at most one repair that sees only gate 1 findings."""
     raw = {}
     if client:
-        raw["first"] = ask(client, {"task": "Propose obligations", **context})
+        raw["first"] = ask(client, {"task": task, **context})
     else:
         raw["first"] = saved.get("first", [])
     accepted, refused = [], []
@@ -458,15 +478,15 @@ def propose(endpoints, document, *, client=None, saved=None, fixtures=None, know
         raise ValueError("Give a client or saved replies, not both")
     fixtures = list(fixtures if fixtures is not None else fixture_names(endpoints))
     result = ProposalResult(unsupported=[e.operation_id for e in endpoints if not usable(e)])
-    jobs = contexts(endpoints, fixtures)
+    jobs = list(tasks(endpoints, fixtures))
     if saved is not None:
         jobs = [job for job in jobs if job[0] in saved]
 
     def work(job):
-        name, context = job
+        name, task, context = job
         try:
             return propose_group(
-                name, context, endpoints, document, fixtures, client, (saved or {}).get(name)
+                name, task, context, endpoints, document, fixtures, client, (saved or {}).get(name)
             )
         except (ValueError, TypeError, RecursionError) as exc:
             reason = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
@@ -475,7 +495,7 @@ def propose(endpoints, document, *, client=None, saved=None, fixtures=None, know
     with ThreadPoolExecutor(WORKERS if client else 1) as pool:
         answers = list(pool.map(work, jobs))
     seen, names = {o.digest() for o in known}, {o.id for o in known}
-    for (name, _), (accepted, rejected, raw, error) in zip(jobs, answers, strict=True):
+    for (name, _, _), (accepted, rejected, raw, error) in zip(jobs, answers, strict=True):
         if error:
             result.failed_groups[name] = error
         if raw:

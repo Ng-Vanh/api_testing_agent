@@ -30,7 +30,8 @@ if (id === 'booking-price') {
   const Flight = load('models/FlightModel');
   const original = controller.deleteBooking;
   controller.deleteBooking = async (req, res) => {
-    const booking = await Booking.findById(req.params.id).lean();
+    // A malformed ID must fail exactly as it does without the mutant.
+    const booking = await Booking.findById(req.params.id).lean().catch(() => null);
     const json = res.json.bind(res);
     res.json = async body => {
       if (res.statusCode === 200 && booking) {

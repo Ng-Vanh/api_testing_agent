@@ -12,6 +12,7 @@ from app.engine.spec import analyze
 from app.obligations import propose as module
 from app.obligations.model import Obligation
 from app.obligations.propose import (
+    EFFECTS,
     MAX_CONTEXT,
     SYSTEM,
     client_settings,
@@ -141,6 +142,8 @@ class Provider:
         self.contexts.append(context)
         focus = {item["operation_id"] for item in context["focus"]}
         stage = "repair" if "refused" in context else "first"
+        if context["task"] == EFFECTS:
+            stage = "effects"
         reply = self.replies.get(stage, []) if "createLoan" in focus else []
         if isinstance(reply, int):
             return httpx.Response(reply)
@@ -157,7 +160,24 @@ def test_accepts_a_grounded_rule(library, monkeypatch):
     assert (item.group, item.mended, item.repaired) == ("loans", False, False)
     assert result.rejected == [] and result.failed_groups == {}
     assert result.unsupported == ["uploadCover"]
-    assert result.usage["calls"] == len(provider.contexts) == 2
+    # Books, loans, and loans again for its effects on books.
+    assert result.usage["calls"] == len(provider.contexts) == 3
+
+
+def test_effects_on_related_resources_are_asked_separately(library, monkeypatch):
+    stated = obligation("stated", checks=[{"kind": "status", "step": "loan", "in": [201]}])
+    provider = Provider(monkeypatch, {"first": [stated], "effects": [obligation("effect")]})
+    result = propose(*library, client=provider.client)
+    assert {(a.group, a.obligation.id) for a in result.accepted} == {
+        ("loans", "stated"),
+        ("loans/effects", "effect"),
+    }
+    asked = [c for c in provider.contexts if c["task"] == EFFECTS]
+    assert len(asked) == 1  # Books refer to nothing, so there is no effect to ask about.
+    assert asked[0]["focus"][0]["operation_id"] == "createLoan"
+    assert asked[0]["supporting"]
+    assert not {"loan", "book", "seat", "stock"} & set(EFFECTS.lower().split())
+    assert propose(*library, saved=result.raw).accepted == result.accepted
 
 
 @pytest.mark.parametrize(

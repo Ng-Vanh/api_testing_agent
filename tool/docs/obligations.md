@@ -87,6 +87,7 @@ Các ID tham chiếu lấy từ fixture đặt tên theo tài nguyên, giống �
 `propose(endpoints, document, client=...)` gửi từng nhóm tài nguyên cho model và chỉ giữ đề xuất qua cổng 1.
 
 - **Model thấy gì:** đường dẫn, mô tả, tham số, schema và tên fixture. Không thấy kết quả chạy thử, dữ liệu thật hay đáp án benchmark. Trường tên `password` và các trường nhạy cảm khác bị che.
+- **Hai câu hỏi:** mỗi nhóm được hỏi về quy tắc nghiệp vụ. Nhóm có thao tác ghi và có tài nguyên liên quan được hỏi thêm một lần, chỉ về tác động lên tài nguyên khác.
 - **Giới hạn:** tối đa 8 đề xuất và 4.096 token trả về mỗi lời gọi, ngữ cảnh dưới 24.000 byte. Nhóm lớn được chia nhỏ.
 - **JSON hỏng:** mỗi đề xuất được đọc riêng. Tool tự sửa dấu ngoặc đặt sai, không đổi tên hay giá trị.
 - **Sửa một lần:** đề xuất bị cổng 1 loại được gửi lại kèm lý do, đúng một lần. Kết quả chạy thử không bao giờ được gửi.

@@ -214,7 +214,7 @@ Mục này chốt câu hỏi nghiên cứu, baseline và dataset. Ngưỡng bác
 | B2 | Tool tại commit `ccdc754`, chế độ schema-only | Cải thiện bao nhiêu so với điểm xuất phát |
 | B3 | Luật mạnh, sau giai đoạn 3 | LLM có thêm giá trị ngoài luật không |
 | B4 | LLM trực tiếp: đọc spec, tự viết test và expected một lượt | Lợi ích đến từ phương pháp hay từ model |
-| B5 | Schemathesis; thêm EvoMaster hoặc AutoRestTest nếu kịp | Có hơn công cụ sẵn có không |
+| B5 | Schemathesis 4.36.5, đã chạy thử được với QAirline; thêm EvoMaster hoặc AutoRestTest nếu kịp | Có hơn công cụ sẵn có không |
 | B6 | Thủ công trong thời gian giới hạn, trên một nhóm API nhỏ | Có tiết kiệm công người không |
 | **P** | Luật + LLM + cổng sàng + người duyệt | |
 
@@ -230,5 +230,5 @@ Các nhánh dùng cùng số request (tính cả bước chuẩn bị) và cùng
 | RQ4 | Trace đã ghi từ QAirline | Không cần |
 
 - **12 lỗi hiện có là tập phát triển.** Ba lỗi nằm trong `tool/fixtures/qairline-mutants.cjs`, chín lỗi trong `tool/experiments/obligation-pilot/extra-faults.cjs`. Không dùng chúng để kết luận cuối.
-- Không chỉnh prompt hay luật theo RESTestBench. Không cộng chung kết quả hai dataset.
+- Không chỉnh prompt hay luật theo RESTestBench. Không cộng chung kết quả hai dataset. Tool hiện thiếu bước đăng nhập trong chuỗi, trong khi 85/106 yêu cầu của bộ này nhắc tới tài khoản hoặc token; xem [kết quả chạy thử](evidence/obligation-pre-experiment.md).
 - Khi đáp án được duyệt xong, đo lại cả B2 và phiên bản mới trên cùng bộ nhãn.

@@ -94,8 +94,7 @@
    "delete-airport-gone"
   ],
   "update-aircraft-lost": [
-   "update-aircraft-read-back",
-   "update-aircraft-unchanged-type-body-code"
+   "update-aircraft-read-back"
   ],
   "update-booking-stale-price": [],
   "user-link-missing": [],
